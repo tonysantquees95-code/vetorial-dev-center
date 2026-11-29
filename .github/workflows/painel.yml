@@ -37,7 +37,7 @@ jobs:
         env:
           BASE_URL: /vetorial-dev-center/
           VITE_BUILD: ${{ github.run_number }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: apps/painel-dev/dist
 
