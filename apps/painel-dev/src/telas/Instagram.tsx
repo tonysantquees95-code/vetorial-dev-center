@@ -70,8 +70,8 @@ export function Instagram() {
     <div className="mx-auto max-w-3xl space-y-4">
       {aviso && <Aviso tom={aviso.tom}>{aviso.texto}</Aviso>}
       {!dado.conectado ? (
-        <Cartao titulo="Conectar a @vetorial_tech" descricao="Cole o token do login do Instagram (começa com IG). Ele é guardado cifrado no servidor e não volta a aparecer.">
-          <input type="password" autoComplete="off" aria-label="Token do Instagram" placeholder="Token que começa com IG" value={token} onChange={(e) => setToken(e.target.value)} className={`${campo} min-h-11`} />
+        <Cartao titulo="Conectar a @vetorial_tech" descricao="Cole o token do Instagram (começa com IG) ou o do Facebook (começa com EAA, o mesmo caminho da loja). Ele é guardado cifrado no servidor e não volta a aparecer.">
+          <input type="password" autoComplete="off" aria-label="Token do Instagram" placeholder="Token que começa com IG ou EAA" value={token} onChange={(e) => setToken(e.target.value)} className={`${campo} min-h-11`} />
           <Botao variante="primario" className="mt-3" disabled={!token.trim()} onClick={() => api.instagramConectar(token).then(() => { setToken(""); setAviso({ tom: "ok", texto: "Instagram conectado." }); recarregar(); }, falha)}>Conectar</Botao>
         </Cartao>
       ) : (
