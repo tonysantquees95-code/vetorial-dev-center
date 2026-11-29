@@ -21,6 +21,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 28/11/2026 | Análise de segurança do código (CodeQL) a cada mudança e toda segunda; os avisos ficam na aba Security. Não usa segredos nem publica | `.github/workflows/codeql.yml` |
 | 28/11/2026 | Dependabot ligado por arquivo: abre pedidos de atualização uma vez por mês; nada entra sozinho. Testar antes de aceitar, porque aceitar muda a main | `.github/dependabot.yml` |
 | 28/11/2026 | Barra lateral em dois níveis (menu agrupado + atalhos) no lugar da barra de baixo, um só botão de atualizar no topo, vidro sobre imagem de fundo escolhida em Ajustes, contadores e cartões "Precisa de atenção", lista "Hoje", minigráficos no BI e opção de desligar vidro e movimento | `apps/painel-dev/src/Barra.tsx`, `barra.css`, `resumo.ts`, `pendencias.tsx`, `atalhos.ts`, `aparencia.ts`, `fundos/` |
 | 28/11/2026 | Em Usuários: data em que o lojista assinou e mensagens de acompanhamento para copiar; aviso "Pós-venda" na faixa de avisos | `apps/painel-dev/src/telas/Usuarios.tsx` |

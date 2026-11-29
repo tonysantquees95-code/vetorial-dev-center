@@ -1,0 +1,36 @@
+name: Análise de segurança do código (CodeQL)
+
+# Procura falhas no código. Só lê e avisa (aba Security do GitHub): não usa segredos, não gera app e não publica nada.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1" # segundas, 3h17 de Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  analisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        alvo:
+          - { linguagem: javascript-typescript, modo: none }
+          - { linguagem: actions, modo: none }
+    name: ${{ matrix.alvo.linguagem }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.alvo.linguagem }}
+          build-mode: ${{ matrix.alvo.modo }}
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.alvo.linguagem }}
