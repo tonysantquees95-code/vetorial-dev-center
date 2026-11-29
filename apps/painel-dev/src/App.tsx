@@ -12,6 +12,7 @@ import { Login } from "./telas/Login";
 import { Projetos } from "./telas/Projetos";
 import { Trafego } from "./telas/Trafego";
 import { Visitas } from "./telas/Visitas";
+import { Instagram } from "./telas/Instagram";
 import { Assinaturas } from "./telas/Assinaturas";
 import { Icone } from "./ui";
 import { BarraLateral, type Atalho } from "./Barra";
@@ -70,6 +71,7 @@ const ABAS = [
   { id: "bi", rotulo: "BI", detalhe: "Números e gráficos", icone: "grafico", tela: Bi },
   { id: "ferramentas", rotulo: "Funções", detalhe: "IA e automações", icone: "chip", tela: Ferramentas },
   { id: "trafego", rotulo: "Tráfego", detalhe: "Uso e atividade", icone: "pulso", tela: Trafego },
+  { id: "instagram", rotulo: "Instagram", detalhe: "Aprovar, publicar e medir", icone: "camera", tela: Instagram },
   { id: "visitas", rotulo: "Visitas", detalhe: "Quem entrou no site e baixou", icone: "grafico", tela: Visitas },
   { id: "assinaturas", rotulo: "Assinaturas", detalhe: "Quem paga e quanto entrou", icone: "cartao", tela: Assinaturas },
   { id: "usuarios", rotulo: "Usuários", detalhe: "Quem usa cada aplicativo", icone: "pessoas", tela: Usuarios },
@@ -138,12 +140,18 @@ function Painel() {
         <BarraLateral areas={ABAS} aba={aba} ir={(id) => ir(id as Id)} atalhos={atalhos} email={email ?? ""} recolhida={recolhida} aoRecolher={() => aparencia.mudar({ recolhida: !recolhida })} />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="sticky top-0 z-20 px-3 md:px-4" style={{ paddingTop: "max(0.625rem, env(safe-area-inset-top))" }}>
+        <div className="z-20 px-3 md:sticky md:top-0 md:px-4" style={{ paddingTop: "max(0.625rem, env(safe-area-inset-top))" }}>
           <header className="topo flex min-h-14 items-center justify-between gap-2 rounded-2xl px-2.5 py-1.5 md:px-4">
-            <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog" aria-label="Abrir o menu" className="toque flex min-h-11 min-w-0 items-center gap-2.5 rounded-xl border border-borda bg-white/8 pl-2.5 pr-3 md:hidden">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="flex-none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-              <span className="truncate text-[15px] font-semibold">{ABAS.find((a) => a.id === aba)?.rotulo}</span>
-            </button>
+            {/* padrão da suíte no celular: a marca no canto de cima e o botão do menu logo abaixo dela */}
+            <div className="flex min-w-0 items-center gap-2.5 md:hidden">
+              <div className="flex flex-none flex-col items-center gap-1">
+                <LogoVivo tam={46} />
+                <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog" aria-label="Abrir o menu" className="toque flex h-10 w-12 items-center justify-center rounded-xl border border-borda bg-white/8">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                </button>
+              </div>
+              <div className="min-w-0 leading-tight"><div className="text-[11px] text-suave">Painel Dev</div><div className="truncate text-[17px] font-semibold">{ABAS.find((a) => a.id === aba)?.rotulo}</div></div>
+            </div>
             <h1 className="titulo-do-topo hidden min-w-0 truncate text-lg font-semibold md:block">{ABAS.find((a) => a.id === aba)?.rotulo}</h1>
             <div className="ml-auto flex flex-none items-center gap-2">
               <span className={`flex-none rounded-full border px-2.5 py-1 text-[11px] font-medium ${corDoAmbiente} ${recolhida ? "" : "md:hidden"}`}>{nomeDoAmbiente}</span>

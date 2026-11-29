@@ -19,6 +19,7 @@ const CAMINHOS: Record<string, string> = {
   conversa: "M4 5h16v11H9l-4 4v-4H4V5z",
   cartao: "M3 6h18v12H3zM3 10h18M7 15h3",
   livro: "M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11",
+  camera: "M4 8a2 2 0 0 1 2-2h1.5l1.2-2h6.6l1.2 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM12 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
   lixeira: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"
 };
 export function Icone({ nome, tam = 20 }: { nome: string; tam?: number }) {

@@ -10,7 +10,7 @@ export interface Atalho { rotulo: string; icone: string; fazer: () => void }
 
 const GRUPOS: [string, string[]][] = [
   ["Desenvolvimento", ["projetos", "links", "ferramentas"]],
-  ["Negócio", ["bi", "visitas", "assinaturas", "usuarios", "feedback"]],
+  ["Negócio", ["bi", "instagram", "visitas", "assinaturas", "usuarios", "feedback"]],
   ["Sistema", ["trafego", "cofre", "ajustes"]]
 ];
 const semAcento = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();

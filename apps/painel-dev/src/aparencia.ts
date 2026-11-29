@@ -5,6 +5,7 @@ import aurora from "./fundos/aurora.jpg";
 import cidade from "./fundos/cidade.jpg";
 
 export const FUNDOS = [
+  { id: "marca", rotulo: "Logo do app", imagem: `${import.meta.env.BASE_URL}icons/logo-v-dev.png` },
   { id: "entardecer", rotulo: "Entardecer", imagem: entardecer },
   { id: "aurora", rotulo: "Aurora", imagem: aurora },
   { id: "cidade", rotulo: "Cidade", imagem: cidade },
@@ -17,7 +18,7 @@ export interface Aparencia { fundo: Fundo; vidro: boolean; movimento: boolean; r
 const CHAVE = "vdev.aparencia";
 const CHAVE_DA_FOTO = "vdev.fundo-foto";
 const EVENTO = "pdev:aparencia";
-const PADRAO: Aparencia = { fundo: "entardecer", vidro: true, movimento: true, recolhida: null };
+const PADRAO: Aparencia = { fundo: "marca", vidro: true, movimento: true, recolhida: null };
 
 export function minhaFoto(): string {
   try {
@@ -40,6 +41,7 @@ function aplicar(a: Aparencia) {
   const raiz = document.documentElement;
   const imagem = a.fundo === "foto" ? minhaFoto() || entardecer : FUNDOS.find((f) => f.id === a.fundo)?.imagem ?? "";
   raiz.classList.toggle("com-fundo", !!imagem);
+  raiz.classList.toggle("com-marca", a.fundo === "marca");
   raiz.classList.toggle("com-foto", a.fundo === "foto" && !!minhaFoto());
   raiz.style.setProperty("--imagem-de-fundo", imagem ? `url("${imagem}")` : "none");
   raiz.classList.toggle("sem-vidro", !a.vidro);

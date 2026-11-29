@@ -31,6 +31,10 @@ const respostas = {
     { id: 2, criado: agora, tipo: "build", app: "vortex", titulo: "Build falhou: Vortex", detalhe: "App (interface e Windows) #98 · commit 84e0088", status: "novo" },
     { id: 1, criado: agora, tipo: "alta", app: "venus", titulo: "Erro em alta no Vênus", detalhe: "3 relatos de problema na última hora", status: "novo" },
   ] },
+  "/dev/instagram": { conectado: true, usuario: "vetorial_tech", renovado: agora, posts: [
+    { id: 2, tipo: "foto", midia: "https://venus-servidor.exemplo/ig/a.jpg", legenda: "Uma legenda bem comprida de exemplo para testar a quebra de linha no celular pequeno.", quando: agora + 86400000, status: "rascunho", link: "", erro: "", metricas: {}, metricasEm: 0, publicadoEm: null },
+    { id: 1, tipo: "reels", midia: "https://venus-servidor.exemplo/ig/b.mp4", legenda: "Publicado", quando: agora, status: "publicado", link: "https://instagram.com/reel/x", erro: "", metricas: { curtidas: 12, comentarios: 3, alcance: 240, salvos: 2, envios: 1, visualizacoes: 410 }, metricasEm: agora, publicadoEm: agora },
+  ] },
   "/dev/cache": { exato: true, semantico: true, acertos24h: 5, chamadas24h: 50, taxa: 0.1 },
   "/dev/telemetria": { agora, itens: [] },
   "/dev/cofre/estado": { configurado: true, bloqueadoAte: 0, sugeridas: [] },

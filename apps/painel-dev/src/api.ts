@@ -167,6 +167,19 @@ export function criarCliente(base: () => string, token: () => string, aoNegar: (
       }));
       return { ...lista, projetos };
     },
+    instagram: () => chamar<ResumoDoInstagram>("GET", "/dev/instagram"),
+    instagramConectar: (token: string) => chamar<{ usuario: string }>("POST", "/dev/instagram/conta", { token }),
+    instagramDesconectar: () => chamar<{ conectado: boolean }>("DELETE", "/dev/instagram/conta"),
+    instagramAgir: (id: number, d: { acao: "aprovar" | "editar" | "cancelar"; legenda?: string }) => chamar<PostDoInstagram>("POST", `/dev/instagram/posts/${id}`, d),
+    instagramMetricas: () => chamar<{ atualizados: number }>("POST", "/dev/instagram/metricas", {}),
+    /** O pacote da semana fica no site do servidor (ig/semana.json); importar não publica nada. */
+    instagramPacote: async () => {
+      const r = await fetch(`${base()}/ig/semana.json`, { cache: "no-store", signal: AbortSignal.timeout(25_000) });
+      if (!r.ok) throw new ErroApi(r.status, "sem_pacote", "Ainda não há pacote da semana.");
+      const d = await r.json().catch(() => null);
+      if (!d?.posts?.length) throw new ErroApi(0, "sem_pacote", "Ainda não há pacote da semana.");
+      return chamar<{ novos: number; repetidos: number }>("POST", "/dev/instagram/posts", { posts: d.posts });
+    },
     bi: (dias: number) => chamar<Bi>("GET", `/dev/bi?dias=${dias}`),
     ferramentas: () => chamar<Ferramentas>("GET", "/dev/ferramentas"),
     trafego: (desde = 0) => chamar<Trafego>("GET", `/dev/trafego?desde=${desde}&limite=80`),
@@ -207,6 +220,10 @@ export function criarCliente(base: () => string, token: () => string, aoNegar: (
   };
 }
 export type Cliente = ReturnType<typeof criarCliente>;
+
+/** Instagram da Vetorial Tech (fila com aprovação). */
+export type PostDoInstagram = { id: number; tipo: "foto" | "reels" | "story"; midia: string; legenda: string; quando: number | null; status: string; link: string; erro: string; metricas: Record<string, number>; metricasEm: number; publicadoEm: number | null };
+export type ResumoDoInstagram = { conectado: boolean; usuario: string; renovado: number; posts: PostDoInstagram[] };
 
 /** Avisos do Painel: build quebrado, erro relatado e erro em alta. */
 export type AlertaDev = { id: number; criado: number; tipo: "build" | "relato" | "alta" | "cadastro" | "download" | "pagamento" | "cobranca" | "acompanhamento"; app: string; titulo: string; detalhe: string; status: "novo" | "visto" | "resolvido" };
