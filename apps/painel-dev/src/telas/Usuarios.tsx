@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { ErroApi, type UsuarioDoPainel } from "../api";
 import { useApp } from "../estado";
+import { irAte, useAtalho } from "../atalhos";
+import { relerPendencias } from "../pendencias";
 import { useBusca } from "../hooks";
 import { haQuanto } from "../logica";
 import { Aviso, Botao, BotaoConfirmar, Cartao, Carregando, Indicador, Selo, Vazio } from "../ui";
@@ -19,6 +21,10 @@ export function Usuarios() {
   const [msg, setMsg] = useState("");
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const [busca, setBusca] = useState("");
+  useAtalho("usuarios", (a) => {
+    if (a === "buscar") irAte(() => document.querySelector<HTMLElement>('main input[placeholder^="Buscar por nome"]'), (e) => e.focus());
+    else setFiltro(a as Filtro);
+  });
   const lista = useMemo(() => {
     if (!dado) return [];
     const b = busca.trim().toLowerCase();
@@ -53,7 +59,7 @@ export function Usuarios() {
   }
   async function cortesia(id: string, dar: boolean) {
     setMsg("");
-    try { await api.cortesia(id, dar); void recarregar(); } catch (e) { setMsg(e instanceof ErroApi ? e.message : "Não deu certo."); }
+    try { await api.cortesia(id, dar); relerPendencias(); void recarregar(); } catch (e) { setMsg(e instanceof ErroApi ? e.message : "Não deu certo."); }
   }
   const filtros: [Filtro, string][] = [["todos", `Todos (${dado.total})`], ["pagantes", `Pagantes (${dado.pagantes})`], ["cortesia", `Cortesia (${dado.usuarios.filter((u) => u.situacao === "cortesia").length})`], ["teste", `Em teste (${dado.emTeste})`], ["gratis", `Só grátis (${dado.soGratis})`], ["agora", `Usando agora (${dado.usandoAgora})`]];
   return (

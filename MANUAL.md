@@ -21,6 +21,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 28/11/2026 | Barra lateral em dois níveis (menu agrupado + atalhos) no lugar da barra de baixo, um só botão de atualizar no topo, vidro sobre imagem de fundo escolhida em Ajustes, contadores e cartões "Precisa de atenção", lista "Hoje", minigráficos no BI e opção de desligar vidro e movimento | `apps/painel-dev/src/Barra.tsx`, `barra.css`, `resumo.ts`, `pendencias.tsx`, `atalhos.ts`, `aparencia.ts`, `fundos/` |
 | 28/11/2026 | Em Usuários: data em que o lojista assinou e mensagens de acompanhamento para copiar; aviso "Pós-venda" na faixa de avisos | `apps/painel-dev/src/telas/Usuarios.tsx` |
 | 2026-11-28 | Botão "Liberar 60 dias de Vênus" em Usuários (busque o e-mail do lojista), filtro Cortesia e indicador "Em cortesia" em Assinaturas. | `apps/painel-dev/src/telas/Usuarios.tsx`, `Assinaturas.tsx`, `api.ts` |
 | 2026-11-27 | Cartão "Backup das chaves dos APKs" na aba Cofre (gerar, copiar e restaurar; texto criptografado). Cenário `cofre-backup` no teste visual. | `apps/painel-dev/src/telas/Cofre.tsx`, `api.ts` |

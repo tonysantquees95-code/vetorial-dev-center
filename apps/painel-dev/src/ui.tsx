@@ -72,14 +72,25 @@ export function Barra({ valor, tom = "ok", alto = false, rotulo }: { valor: numb
   );
 }
 
-export function Botao({ variante = "suave", className = "", ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variante?: "primario" | "suave" | "perigo" }) {
+/** Se a ação devolver uma promessa, o botão mostra que está trabalhando e não aceita toque repetido. */
+export function Botao({ variante = "suave", className = "", onClick, disabled, children, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variante?: "primario" | "suave" | "perigo" }) {
+  const [ocupado, setOcupado] = useState(false);
+  const clicar = onClick && ((e: React.MouseEvent<HTMLButtonElement>) => {
+    const r: unknown = onClick(e);
+    if (r instanceof Promise) { setOcupado(true); void r.finally(() => setOcupado(false)); }
+  });
   const base = "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl px-3.5 text-sm font-medium transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50";
   const v = {
     primario: "bg-gradient-to-r from-ciano to-violeta text-[#04101c] font-semibold",
     suave: "border border-borda bg-white/5 hover:bg-white/10",
     perigo: "border border-erro/40 bg-erro/10 text-erro hover:bg-erro/20"
   }[variante];
-  return <button {...p} className={`${base} ${v} ${className}`} />;
+  return (
+    <button {...p} onClick={clicar} disabled={disabled || ocupado} aria-busy={ocupado || undefined} className={`${base} ${v} ${className}`}>
+      {ocupado && <span aria-hidden="true" className="h-3.5 w-3.5 flex-none animate-spin rounded-full border-2 border-current border-r-transparent" />}
+      {children}
+    </button>
+  );
 }
 
 /** Botão de duas etapas: o primeiro toque pede confirmação (sem janelas do navegador). */
@@ -105,16 +116,21 @@ export function Chave({ ligado, aoMudar, rotulo, desabilitado }: { ligado: boole
 }
 
 export function Aviso({ tom = "aviso", children }: { tom?: Tom; children: ReactNode }) {
-  return <div role={tom === "erro" ? "alert" : "status"} className={`rounded-xl border px-3 py-2 text-sm ${TOM[tom]}`}>{children}</div>;
+  return <div role={tom === "erro" ? "alert" : "status"} className={`aviso-caixa rounded-xl border px-3 py-2 text-sm ${tom === "erro" ? "treme" : ""} ${TOM[tom]}`}>{children}</div>;
 }
 
-export function Indicador({ rotulo, valor, detalhe, tom = "neutro" }: { rotulo: string; valor: string; detalhe?: string; tom?: Tom }) {
+export function Indicador({ rotulo, valor, detalhe, tom = "neutro", serie, largo = false }: { rotulo: string; valor: string; detalhe?: string; tom?: Tom; serie?: number[]; largo?: boolean }) {
   const cor = { ok: "text-ok", aviso: "text-aviso", erro: "text-erro", neutro: "text-texto" }[tom];
   return (
-    <div className="vidro rounded-2xl p-3.5">
+    <div className={`vidro min-w-0 rounded-2xl p-3.5 ${largo ? "col-span-2 lg:col-span-1" : ""}`}>
       <div className="text-xs text-suave">{rotulo}</div>
       <div className={`num mt-1 text-xl font-semibold leading-tight sm:text-2xl ${cor}`}>{valor}</div>
       {detalhe && <div className="mt-0.5 text-xs text-suave">{detalhe}</div>}
+      {serie && serie.length > 1 && (
+        <svg viewBox="0 0 120 28" preserveAspectRatio="none" className="mt-2 h-7 w-full" aria-hidden="true">
+          <path d={caminhoDaLinha(pontosDaSerie(serie, 120, 28, 2))} fill="none" stroke="var(--color-ciano)" strokeWidth="1.8" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+        </svg>
+      )}
     </div>
   );
 }

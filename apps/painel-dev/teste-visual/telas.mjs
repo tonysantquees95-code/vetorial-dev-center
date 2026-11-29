@@ -20,6 +20,9 @@ const TAMANHOS = [
   ["celular-grande", 412, 915],
   ["celular-deitado", 740, 360],
   ["tablet", 768, 1024],
+  ["tablet-grande", 820, 1180],
+  ["computador", 1366, 768],
+  ["monitor", 1920, 1080],
   ["janela-pequena", 800, 500],
   ["janela-windows", 1280, 720],
 ];
@@ -115,7 +118,7 @@ const ajuda = {
     else {
       const atalho = p.getByRole("navigation", { name: "Atalhos" }).getByRole("button", { name: rotulo, exact: true });
       if (await atalho.count() && await atalho.first().isVisible()) await atalho.first().click();
-      else { await p.getByRole("button", { name: /^(Abrir menu|Mais)$/ }).first().click(); await p.waitForTimeout(250); await exato(p.getByRole("navigation", { name: "Menu" })).click(); }
+      else { await p.getByRole("button", { name: /^(Abrir o menu|Abrir menu|Mais)$/ }).first().click(); await p.waitForTimeout(250); await exato(p.getByRole("navigation", { name: "Menu" })).click(); }
     }
     await p.waitForTimeout(350);
   },

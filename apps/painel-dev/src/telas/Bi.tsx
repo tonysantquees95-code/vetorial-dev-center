@@ -24,20 +24,20 @@ export function Bi() {
   return (
     <div className="space-y-4">
       {erro && <Aviso>{erro}</Aviso>}
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div role="radiogroup" aria-label="Período" className="inline-flex gap-1 rounded-xl border border-borda bg-white/5 p-1">
           {PERIODOS.map((p) => (
-            <button key={p} role="radio" aria-checked={dias === p} onClick={() => setDias(p)} className={`min-h-9 rounded-lg px-3 text-sm ${dias === p ? "bg-ciano/20 text-ciano" : "text-suave"}`}>{p} dias</button>
+            <button key={p} role="radio" aria-checked={dias === p} onClick={() => setDias(p)} className={`toque min-h-10 whitespace-nowrap rounded-lg px-2.5 text-sm sm:px-3 ${dias === p ? "bg-gradient-to-r from-ciano to-violeta font-semibold text-[#04101c]" : "text-suave"}`}>{dias === p ? "✓ " : ""}{p} dias</button>
           ))}
         </div>
         <span className="flex items-center gap-1.5 text-xs text-suave"><span className="ponto-vivo inline-block h-2 w-2 rounded-full bg-ok" />ao vivo</span>
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Indicador rotulo={`Faturamento · ${dias} dias`} valor={moeda(t.faturamentoPeriodoCentavos)} detalhe={v === null ? "sem base de comparação" : `${v >= 0 ? "+" : ""}${v}% vs. metade anterior`} tom={v !== null && v < 0 ? "aviso" : "ok"} />
+        <Indicador rotulo={`Faturamento · ${dias} dias`} valor={moeda(t.faturamentoPeriodoCentavos)} detalhe={v === null ? "sem base de comparação" : `${v >= 0 ? "+" : ""}${v}% vs. metade anterior`} tom={v !== null && v < 0 ? "aviso" : "ok"} serie={dado.faturamentoCentavos} largo />
         <Indicador rotulo="Lojas ativas" valor={String(t.lojasAtivas)} detalhe={`${t.pagantes} pagantes · ${t.lojas} cadastradas`} />
-        <Indicador rotulo="Novos lojistas" valor={String(novos)} detalhe={`${soma(dado.novasContas)} novas contas Vetorial ID`} />
-        <Indicador rotulo="Requisições às IAs" valor={compacto(t.requisicoesIA)} detalhe={`${compacto(t.tokensIA)} tokens · ${compacto(t.respostasDoCache)} do cache`} />
+        <Indicador rotulo="Novos lojistas" valor={String(novos)} detalhe={`${soma(dado.novasContas)} novas contas Vetorial ID`} serie={dado.novosLojistas} />
+        <Indicador rotulo="Requisições às IAs" valor={compacto(t.requisicoesIA)} detalhe={`${compacto(t.tokensIA)} tokens · ${compacto(t.respostasDoCache)} do cache`} serie={dado.dias.map((_, i) => PROV.reduce((s, p) => s + (dado.requisicoesIA[p]?.[i] ?? 0), 0))} />
       </div>
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">

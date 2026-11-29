@@ -34,7 +34,7 @@ export function FaixaDeAvisos() {
   if (!abertos.length) return null;
   const temNovo = d.novos > 0;
   return (
-    <section aria-label="Avisos do Painel" className={`mx-4 mt-3 rounded-2xl border p-3 md:mx-6 ${temNovo ? "border-erro/40 bg-erro/10" : "border-borda bg-white/5"}`}>
+    <section aria-label="Avisos do Painel" className={`aviso-caixa mx-4 mt-3 rounded-2xl border p-3 md:mx-6 ${temNovo ? "border-erro/40 bg-erro/10" : "border-borda bg-white/5"}`}>
       <div className="flex items-center justify-between gap-3">
         <button type="button" onClick={() => setAberta(!aberta)} aria-expanded={aberta} className="min-h-10 flex-1 text-left text-sm font-medium">
           {temNovo ? `⚠ ${d.novos} aviso${d.novos > 1 ? "s" : ""} novo${d.novos > 1 ? "s" : ""}` : `${abertos.length} aviso${abertos.length > 1 ? "s" : ""} em aberto`}

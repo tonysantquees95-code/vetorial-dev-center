@@ -1,8 +1,7 @@
-import { Component, useEffect, useState, type ReactNode } from "react";
+import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 import { useApp } from "./estado";
 import { Ajustes } from "./telas/Ajustes";
 import { AvisoDeAtualizacao, LinksDaVenus } from "./telas/Aplicativos";
-import { SeletorDeAmbiente } from "./telas/Ambiente";
 import { Bi } from "./telas/Bi";
 import { Cofre } from "./telas/Cofre";
 import { Usuarios } from "./telas/Usuarios";
@@ -15,6 +14,10 @@ import { Trafego } from "./telas/Trafego";
 import { Visitas } from "./telas/Visitas";
 import { Assinaturas } from "./telas/Assinaturas";
 import { Icone } from "./ui";
+import { BarraLateral, type Atalho } from "./Barra";
+import { comTexto, irAte, pedirAtalho } from "./atalhos";
+import { useAparencia } from "./aparencia";
+import { ListaDeHoje, PrecisaDeAtencao, ProvedorDePendencias } from "./pendencias";
 import { LogoVivo } from "./logo";
 
 /** Se uma tela receber do servidor algo fora do esperado, mostra um aviso e deixa tentar de novo, em vez de apagar o painel inteiro. */
@@ -55,7 +58,7 @@ function BotaoAtualizar({ className = "" }: { className?: string }) {
   return (
     <button type="button" aria-label="Atualizar a página" title="Atualizar" disabled={girando}
       onClick={() => { setGirando(true); void atualizarPagina(); }}
-      className={`flex h-10 w-10 flex-none items-center justify-center rounded-full border border-borda bg-white/5 text-suave transition hover:bg-white/10 hover:text-white ${className}`}>
+      className={`toque flex h-11 w-11 flex-none items-center justify-center rounded-full border border-borda bg-white/8 hover:bg-white/15 ${className}`}>
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={girando ? "animate-spin" : ""} aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><path d="M21 4v5h-5" /></svg>
     </button>
   );
@@ -74,14 +77,33 @@ const ABAS = [
   { id: "cofre", rotulo: "Cofre", detalhe: "Chaves e senhas das APIs", icone: "cadeado", tela: Cofre },
   { id: "ajustes", rotulo: "Ajustes", detalhe: "Conta, ambiente e cache", icone: "engrenagem", tela: Ajustes }
 ] as const;
-/** Os que ficam sempre à mão na barra de baixo; o resto está no menu. */
-const FIXAS: Id[] = ["projetos", "links", "bi"];
 type Id = (typeof ABAS)[number]["id"];
 
 const daHash = (): Id => (ABAS.find((a) => `#/${a.id}` === location.hash)?.id ?? "projetos") as Id;
 
+/** Tela estreita para a barra completa (tablet): começa recolhida, a menos que a pessoa escolha. */
+function useEstreita() {
+  const [e, setE] = useState(() => window.matchMedia("(max-width: 1099px)").matches);
+  useEffect(() => {
+    const m = window.matchMedia("(max-width: 1099px)");
+    const f = () => setE(m.matches);
+    m.addEventListener("change", f);
+    return () => m.removeEventListener("change", f);
+  }, []);
+  return e;
+}
+
 export function App() {
-  const { logado, email, g } = useApp();
+  const { logado } = useApp();
+  if (!logado) return <Login />;
+  return <ProvedorDePendencias><Painel /></ProvedorDePendencias>;
+}
+
+function Painel() {
+  const { email, g } = useApp();
+  const aparencia = useAparencia();
+  const estreita = useEstreita();
+  const recolhida = aparencia.recolhida ?? estreita;
   const [aba, setAba] = useState<Id>(daHash);
   const [menu, setMenu] = useState(false);
   useEffect(() => {
@@ -104,72 +126,85 @@ export function App() {
     setMenu(false);
     window.scrollTo({ top: 0 });
   };
-  if (!logado) return <Login />;
+  /** Leva para outra área e já pede a ação lá. */
+  const levar = (area: Id, acao: string) => { if (area !== aba) ir(area); pedirAtalho(area, acao); };
+  const atalhos = atalhosDa(aba, levar);
+  const nomeDoAmbiente = g.ambiente === "producao" ? "Produção" : g.ambiente === "homologacao" ? "Homologação" : "Teste local";
+  const corDoAmbiente = g.ambiente === "producao" ? "border-ok/30 bg-ok/15 text-ok" : g.ambiente === "homologacao" ? "border-aviso/30 bg-aviso/15 text-aviso" : "border-violeta/40 bg-violeta/20 text-violet-200";
   const Atual = (ABAS.find((a) => a.id === aba) ?? ABAS[0]).tela;
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-[1400px]">
-      <aside className="sticky top-0 hidden h-dvh w-56 flex-none flex-col gap-1 border-r border-borda p-4 md:flex">
-        <div className="mb-4 flex items-center gap-2"><LogoVivo tam={60} /><div><div className="text-sm font-semibold leading-tight">Painel Dev</div><div className="text-[11px] text-suave">Vetorial Tech</div></div></div>
-        {ABAS.map((a) => (
-          <button key={a.id} onClick={() => ir(a.id)} aria-current={aba === a.id ? "page" : undefined} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm transition ${aba === a.id ? "bg-ciano/15 text-ciano" : "text-suave hover:bg-white/5"}`}><Icone nome={a.icone} />{a.rotulo}</button>
-        ))}
-        <div className="mt-auto space-y-2"><SeletorDeAmbiente /><div className="truncate text-[11px] text-suave">{email}</div></div>
-      </aside>
+    <div className="palco mx-auto flex min-h-dvh w-full max-w-[1680px]">
+      <div className="sticky top-0 hidden h-dvh flex-none py-2.5 pl-2.5 md:flex">
+        <BarraLateral areas={ABAS} aba={aba} ir={(id) => ir(id as Id)} atalhos={atalhos} email={email ?? ""} recolhida={recolhida} aoRecolher={() => aparencia.mudar({ recolhida: !recolhida })} />
+      </div>
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-borda bg-fundo/85 px-4 py-2.5 backdrop-blur md:hidden" style={{ paddingTop: "max(0.625rem, env(safe-area-inset-top))" }}>
-          <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog" aria-label="Abrir o menu" className="-ml-1 flex min-h-10 min-w-0 items-center gap-2 rounded-xl px-1 active:bg-white/5"><LogoVivo tam={48} /><h1 className="truncate text-[15px] font-semibold">{ABAS.find((a) => a.id === aba)?.rotulo}</h1><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="flex-none text-suave" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>
-          <div className="flex flex-none items-center gap-2"><BotaoAtualizar className="h-9 w-9" />
-          <span className={`flex-none rounded-full border px-2.5 py-1 text-[11px] font-medium ${g.ambiente === "producao" ? "border-ok/30 bg-ok/15 text-ok" : g.ambiente === "homologacao" ? "border-aviso/30 bg-aviso/15 text-aviso" : "border-violeta/40 bg-violeta/20 text-violet-200"}`}>{g.ambiente === "producao" ? "Produção" : g.ambiente === "homologacao" ? "Homologação" : "Teste local"}</span></div>
-        </header>
-        <div className="fixed right-4 top-3 z-30 hidden md:block"><BotaoAtualizar /></div>
+        <div className="sticky top-0 z-20 px-3 md:px-4" style={{ paddingTop: "max(0.625rem, env(safe-area-inset-top))" }}>
+          <header className="topo flex min-h-14 items-center justify-between gap-2 rounded-2xl px-2.5 py-1.5 md:px-4">
+            <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog" aria-label="Abrir o menu" className="toque flex min-h-11 min-w-0 items-center gap-2.5 rounded-xl border border-borda bg-white/8 pl-2.5 pr-3 md:hidden">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="flex-none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+              <span className="truncate text-[15px] font-semibold">{ABAS.find((a) => a.id === aba)?.rotulo}</span>
+            </button>
+            <h1 className="titulo-do-topo hidden min-w-0 truncate text-lg font-semibold md:block">{ABAS.find((a) => a.id === aba)?.rotulo}</h1>
+            <div className="ml-auto flex flex-none items-center gap-2">
+              <span className={`flex-none rounded-full border px-2.5 py-1 text-[11px] font-medium ${corDoAmbiente} ${recolhida ? "" : "md:hidden"}`}>{nomeDoAmbiente}</span>
+              <BotaoAtualizar />
+            </div>
+          </header>
+        </div>
+        {atalhos.length > 0 && <div role="group" aria-label="Atalhos da área" className="rolagem-x flex gap-2 px-4 pt-3 md:hidden">
+          {atalhos.map((x) => <button key={x.rotulo} type="button" onClick={x.fazer} className="vidro toque flex min-h-10 flex-none items-center gap-1.5 rounded-full px-3.5 text-xs"><Icone nome={x.icone} tam={15} />{x.rotulo}</button>)}
+        </div>}
         <AvisoDeAtualizacao />
         <FaixaDeAvisos />
-        <main className="px-4 pb-28 pt-4 md:px-6 md:pb-10 md:pt-6">
-          <h1 className="mb-4 hidden text-xl font-semibold md:block">{ABAS.find((a) => a.id === aba)?.rotulo}</h1>
-          <ProtegeTela chave={aba}><Atual /></ProtegeTela>
+        <main className="px-4 pt-4 md:px-6" style={{ paddingBottom: "calc(2.5rem + env(safe-area-inset-bottom))" }}>
+          {aba === "projetos" ? (
+            <div className="flex flex-col gap-4 2xl:flex-row 2xl:items-start">
+              <div className="min-w-0 flex-1">
+                <PrecisaDeAtencao ir={(a) => ir(a as Id)} />
+                <div className="mb-4 2xl:hidden"><ListaDeHoje ir={(a) => ir(a as Id)} /></div>
+                <ProtegeTela chave={aba}><Atual /></ProtegeTela>
+              </div>
+              <div className="hidden 2xl:block"><ListaDeHoje ir={(a) => ir(a as Id)} /></div>
+            </div>
+          ) : <ProtegeTela chave={aba}><Atual /></ProtegeTela>}
         </main>
       </div>
-      <nav aria-label="Seções" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-borda bg-fundo/95 backdrop-blur md:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
-        {ABAS.filter((a) => FIXAS.includes(a.id)).map((a) => (
-          <button key={a.id} onClick={() => ir(a.id)} aria-current={aba === a.id ? "page" : undefined} className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 text-[11px] ${aba === a.id ? "text-ciano" : "text-suave"}`}><Icone nome={a.icone} tam={22} /><span className="max-w-full truncate px-1">{a.id === "links" ? "Links" : a.rotulo}</span></button>
-        ))}
-        <button onClick={() => setMenu(true)} aria-haspopup="dialog" className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 text-[11px] ${!FIXAS.includes(aba) ? "text-ciano" : "text-suave"}`}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>Menu</button>
-      </nav>
-      {menu && <MenuPopup aba={aba} ir={ir} fechar={() => setMenu(false)} email={email ?? ""} />}
+      {menu && <Gaveta fechar={() => setMenu(false)}><BarraLateral areas={ABAS} aba={aba} ir={(id) => ir(id as Id)} atalhos={atalhos.map((x) => ({ ...x, fazer: () => { setMenu(false); setTimeout(x.fazer, 150); } }))} email={email ?? ""} recolhida={false} aoFechar={() => setMenu(false)} className="gaveta-aberta relative h-full max-w-full shadow-2xl" /></Gaveta>}
     </div>
   );
 }
 
-/** Menu em pop-up: abre pela fotinho/título lá em cima ou pelo "Menu" embaixo e mostra todas as seções. */
-function MenuPopup({ aba, ir, fechar, email }: { aba: Id; ir: (id: Id) => void; fechar: () => void; email: string }) {
+/** Atalhos de cada área (no trilho da barra e, no celular, abaixo do topo). Todos fazem algo de verdade. */
+function atalhosDa(aba: Id, levar: (area: Id, acao: string) => void): Atalho[] {
+  const rolar = (rotulo: string, icone: string, achar: () => HTMLElement | null | undefined, depois?: (e: HTMLElement) => void): Atalho => ({ rotulo, icone, fazer: () => irAte(achar, depois) });
+  const pedir = (area: Id, rotulo: string, icone: string, acao: string): Atalho => ({ rotulo, icone, fazer: () => levar(area, acao) });
+  switch (aba) {
+    case "projetos": return [rolar("Baixar versão", "baixar", comTexto("main h3", "Baixar e abrir")), rolar("Manual", "livro", comTexto("main button", "Manual e movimentações"), (e) => { if (e.getAttribute("aria-expanded") !== "true") e.click(); })];
+    case "links": return [rolar("Copiar todos", "link", comTexto("main button", "Copiar todos"), (e) => e.click())];
+    case "assinaturas": return [pedir("usuarios", "Ver cortesias", "pessoas", "cortesia")];
+    case "usuarios": return [pedir("usuarios", "Buscar", "pessoas", "buscar"), pedir("usuarios", "Em teste", "pulso", "teste"), pedir("usuarios", "Pós-venda", "conversa", "cortesia")];
+    case "feedback": return [pedir("feedback", "Novos", "conversa", "novos"), pedir("feedback", "Erros", "pulso", "problema"), pedir("feedback", "Vai assinar?", "cartao", "assinatura")];
+    case "cofre": return [rolar("Senha", "cadeado", () => document.querySelector<HTMLElement>('main input[type="password"]'), (e) => e.focus())];
+    case "ajustes": return [rolar("Aparência", "engrenagem", comTexto("main h2", "Aparência")), rolar("Ambiente", "link", comTexto("main h2", "Ambiente do servidor")), rolar("Cache", "chip", comTexto("main h2", "Cache vetorial"))];
+    default: return [];
+  }
+}
+
+/** Menu no celular: a barra lateral entra pela esquerda, entre a barra de notificações e a de navegação. */
+function Gaveta({ fechar, children }: { fechar: () => void; children: ReactNode }) {
+  const f = useRef(fechar);
+  f.current = fechar;
   useEffect(() => {
-    const tecla = (e: KeyboardEvent) => { if (e.key === "Escape") fechar(); };
+    const tecla = (e: KeyboardEvent) => { if (e.key === "Escape") f.current(); };
     window.addEventListener("keydown", tecla);
     const antes = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => { window.removeEventListener("keydown", tecla); document.body.style.overflow = antes; };
-  }, [fechar]);
+  }, []);
   return (
-    <div className="fixed inset-0 z-40 flex items-end justify-center md:items-center" role="dialog" aria-modal="true" aria-label="Menu do Painel Dev">
-      <button type="button" aria-label="Fechar o menu" onClick={fechar} className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
-      <div className="relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-3xl border border-borda bg-fundo p-4 shadow-2xl md:rounded-3xl" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
-        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/15 md:hidden" aria-hidden="true" />
-        <div className="mb-3 flex items-center gap-3">
-          <LogoVivo tam={56} />
-          <div className="min-w-0 flex-1"><div className="text-[15px] font-semibold leading-tight">Painel Dev</div><div className="truncate text-xs text-suave">{email || "Vetorial Tech"}</div></div>
-          <button type="button" onClick={fechar} aria-label="Fechar" className="flex h-10 w-10 flex-none items-center justify-center rounded-full border border-borda bg-white/5 text-suave"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-        </div>
-        <div className="grid grid-cols-2 gap-2">
-          {ABAS.map((a) => (
-            <button key={a.id} type="button" onClick={() => ir(a.id)} aria-current={aba === a.id ? "page" : undefined}
-              className={`flex min-h-[84px] flex-col items-start justify-between gap-1 rounded-2xl border p-3 text-left transition active:scale-[0.98] ${aba === a.id ? "border-ciano/50 bg-ciano/10 text-ciano" : "border-borda bg-white/4 hover:bg-white/8"}`}>
-              <Icone nome={a.icone} tam={22} />
-              <span><span className="block text-sm font-medium leading-tight">{a.rotulo}</span><span className={`block text-[11px] leading-snug ${aba === a.id ? "text-ciano/70" : "text-suave"}`}>{a.detalhe}</span></span>
-            </button>
-          ))}
-        </div>
-        <div className="mt-3"><SeletorDeAmbiente compacto /></div>
-      </div>
+    <div className="fixed inset-0 z-40 md:hidden" role="dialog" aria-modal="true" aria-label="Menu do Painel Dev">
+      <button type="button" aria-label="Fechar o menu" onClick={fechar} className="absolute inset-0 bg-black/65" />
+      <div className="entra-lado absolute inset-y-0 left-0 flex max-w-[calc(100%-24px)] pl-2" style={{ paddingTop: "max(0.5rem, env(safe-area-inset-top))", paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}>{children}</div>
     </div>
   );
 }

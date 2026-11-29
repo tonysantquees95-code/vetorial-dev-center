@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { ErroApi, type Contagem, type Relato } from "../api";
 import { useApp } from "../estado";
+import { useAtalho } from "../atalhos";
+import { relerPendencias } from "../pendencias";
 import { useBusca } from "../hooks";
 import { haQuanto } from "../logica";
 import { Aviso, Botao, Cartao, Carregando, Indicador, Selo, Vazio } from "../ui";
@@ -33,13 +35,14 @@ export function Feedback() {
   const [filtro, setFiltro] = useState<Filtro>("novos");
   const { dado, erro, carregando, recarregar } = useBusca(() => api.feedback(), 15_000, endereco);
   const [msg, setMsg] = useState("");
+  useAtalho("feedback", (a) => setFiltro(a as Filtro));
   if (carregando && !dado) return <Carregando />;
   if (!dado) return <Aviso tom="erro">{erro || "Sem dados."}</Aviso>;
   const r = dado.resumo;
   const lista = dado.relatos.filter((x) => (filtro === "novos" ? x.status === "novo" : filtro === "todos" ? true : x.tipo === filtro));
   async function marcar(id: number, status: string) {
     setMsg("");
-    try { await api.marcarFeedback(id, status); void recarregar(); } catch (e) { setMsg(e instanceof ErroApi ? e.message : "Não deu certo."); }
+    try { await api.marcarFeedback(id, status); relerPendencias(); await recarregar(); } catch (e) { setMsg(e instanceof ErroApi ? e.message : "Não deu certo."); }
   }
   const filtros: [Filtro, string][] = [["novos", `Novos (${r.novos})`], ["problema", "Erros"], ["ideia", `Ideias (${r.ideias})`], ["elogio", `Elogios (${r.elogios})`], ["assinatura", `Vai assinar? (${r.assinaturas})`], ["pesquisa", `Pesquisas (${r.pesquisas})`], ["todos", `Todos (${r.total})`]];
   return (
@@ -110,9 +113,9 @@ export function Feedback() {
             {x.contato && <p className="mt-2 text-xs text-suave">Contato: <span className="text-texto">{x.contato}</span></p>}
             {x.aparelho && <p className="mt-1 break-words text-xs text-suave">{x.aparelho}</p>}
             <div className="mt-3 flex flex-wrap gap-2">
-              {x.status !== "visto" && x.status !== "resolvido" && <Botao onClick={() => void marcar(x.id, "visto")}>Marcar como visto</Botao>}
-              {x.status !== "resolvido" && <Botao variante="primario" onClick={() => void marcar(x.id, "resolvido")}>Resolvido</Botao>}
-              {x.status !== "novo" && <Botao onClick={() => void marcar(x.id, "novo")}>Reabrir</Botao>}
+              {x.status !== "visto" && x.status !== "resolvido" && <Botao onClick={() => marcar(x.id, "visto")}>Marcar como visto</Botao>}
+              {x.status !== "resolvido" && <Botao variante="primario" onClick={() => marcar(x.id, "resolvido")}>Resolvido</Botao>}
+              {x.status !== "novo" && <Botao onClick={() => marcar(x.id, "novo")}>Reabrir</Botao>}
             </div>
           </Cartao>
         ))}

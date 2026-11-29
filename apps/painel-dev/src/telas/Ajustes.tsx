@@ -7,6 +7,7 @@ import { AMBIENTES, compacto, haQuanto, nomeDoProvedor, restante } from "../logi
 import { Aviso, Barra, Botao, BotaoConfirmar, Cartao, Carregando, Chave, Selo } from "../ui";
 import { Aplicativos } from "./Aplicativos";
 import { SeletorDeAmbiente } from "./Ambiente";
+import { FUNDOS, guardarFoto, minhaFoto, useAparencia } from "../aparencia";
 
 interface LeituraLocal { bateria: { nivel: number | null; carregando: boolean; temperatura: null }; hardware: { modelo: string; so: string; ramMb: number | null; nucleos: number | null; armazenamentoLivreMb: number | null; rede: string } }
 
@@ -37,6 +38,7 @@ export function Ajustes() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
       <Aplicativos />
+      <CartaoAparencia />
       <CartaoAmbiente />
       <CartaoSessao />
       <CartaoIA />
@@ -44,6 +46,51 @@ export function Ajustes() {
       <CartaoEscuta />
       <CartaoHardware />
     </div>
+  );
+}
+
+function CartaoAparencia() {
+  const a = useAparencia();
+  const linha = (titulo: string, dica: string, ligado: boolean, mudar: (v: boolean) => void) => (
+    <div className="flex items-center justify-between gap-3 rounded-xl border border-borda bg-white/3 px-3 py-2.5">
+      <div className="text-sm">{titulo}<div className="text-xs text-suave">{dica}</div></div>
+      <Chave ligado={ligado} rotulo={titulo} aoMudar={mudar} />
+    </div>
+  );
+  const [falha, setFalha] = useState("");
+  async function escolher(arquivo: File | undefined) {
+    if (!arquivo) return;
+    setFalha("");
+    if (await guardarFoto(arquivo)) a.mudar({ fundo: "foto" });
+    else setFalha("Não consegui usar essa foto. Tente outra imagem.");
+  }
+  const moldura = (marcado: boolean) => `toque flex min-w-0 flex-col gap-1.5 rounded-2xl border-2 p-1.5 text-center text-xs ${marcado ? "border-ciano bg-ciano/15 font-semibold text-ciano" : "border-borda bg-white/5"}`;
+  return (
+    <Cartao titulo="Aparência" descricao="Vale só neste aparelho. A sua foto não é enviada ao servidor.">
+      <div role="radiogroup" aria-label="Imagem de fundo" className="mb-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+        {FUNDOS.map((f) => {
+          const marcado = a.fundo === f.id;
+          const imagem = f.id === "foto" ? minhaFoto() : f.imagem;
+          const miolo = (
+            <>
+              <span className="flex h-16 items-center justify-center rounded-xl bg-black bg-cover bg-center text-lg" style={imagem ? { backgroundImage: `url("${imagem}")` } : undefined}>{f.id === "foto" && !imagem ? "+" : ""}</span>
+              <span>{marcado ? "✓ " : ""}{f.rotulo}</span>
+            </>
+          );
+          return f.id === "foto" ? (
+            <label key={f.id} role="radio" aria-checked={marcado} className={`${moldura(marcado)} cursor-pointer focus-within:outline-2 focus-within:outline-ciano`}>
+              {miolo}
+              <input type="file" accept="image/*" className="sr-only" aria-label="Escolher minha foto de fundo" onChange={(e) => { void escolher(e.target.files?.[0]); e.target.value = ""; }} />
+            </label>
+          ) : <button key={f.id} type="button" role="radio" aria-checked={marcado} className={moldura(marcado)} onClick={() => a.mudar({ fundo: f.id })}>{miolo}</button>;
+        })}
+      </div>
+      {falha && <div className="mb-2"><Aviso tom="erro">{falha}</Aviso></div>}
+      <div className="space-y-2">
+        {linha("Vidro", "Desligue se o computador ficar lento.", a.vidro, (v) => a.mudar({ vidro: v }))}
+        {linha("Movimento", "Animações ao tocar e abrir.", a.movimento, (v) => a.mudar({ movimento: v }))}
+      </div>
+    </Cartao>
   );
 }
 
