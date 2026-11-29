@@ -153,6 +153,11 @@ export function LinksDaVenus() {
       { rotulo: "Vetorial Drive para Android", detalhe: "APK dos seus arquivos na nuvem.", url: `${base}/drive/android` },
       { rotulo: "Página de download do Vetorial Drive", detalhe: "Página curta com o botão de baixar.", url: `${base}/drive`, abrir: true },
     ] },
+    { titulo: "Vexperyon", itens: [
+      { rotulo: "Vexperyon para Android", detalhe: "APK do painel de testes na nuvem.", url: `${base}/vexperyon/android` },
+      { rotulo: "Vexperyon para Windows", detalhe: "Instalador do Vexperyon.", url: `${base}/vexperyon/windows` },
+      { rotulo: "Vexperyon (web)", detalhe: "Painel de testes no navegador. Só o administrador entra.", url: `${base}/vexperyon`, abrir: true },
+    ] },
     { titulo: "Administração", itens: [
       { rotulo: "Painel Dev para Android", detalhe: "APK do painel de administrador.", url: `${base}/paineldev/android` },
       { rotulo: "Painel Dev para Windows", detalhe: "Instalador do painel de administrador.", url: `${base}/paineldev/windows` },

@@ -140,6 +140,7 @@ function destinos(id: string, site: string): Partial<Record<Plataforma, Destino>
     case "vindex": return { android: { tipo: "app", app: "vindex-android" }, windows: { tipo: "app", app: "vindex-windows" }, web: { tipo: "site", url: `${site}/pdf/`, rotulo: "Vindex PDF (web)", nota: "Ferramentas de PDF no navegador. Dá para instalar como app." }, ios: { tipo: "site", url: `${site}/pdf/`, rotulo: "Vindex PDF (iPhone)", nota: "No Safari: Compartilhar › Adicionar à Tela de Início" } };
     case "vortex": return { android: { tipo: "app", app: "vortex-android" }, windows: { tipo: "app", app: "vortex-windows" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
     case "velox": return { android: { tipo: "app", app: "velox-android" }, windows: { tipo: "app", app: "velox-windows" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
+    case "vexperyon": return { android: { tipo: "app", app: "vexperyon-android" }, windows: { tipo: "app", app: "vexperyon-windows" }, web: { tipo: "site", url: `${site}/vexperyon`, rotulo: "Painel de testes (web)" } };
     case "vyntem": return { android: { tipo: "app", app: "vyntem-android" }, windows: { tipo: "app", app: "vyntem-windows" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
     case "vspace": return { android: { tipo: "app", app: "vspace-android" }, windows: { tipo: "breve" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
     case "vetogoshi": return { android: { tipo: "app", app: "vetogoshi-android" }, windows: { tipo: "breve" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
