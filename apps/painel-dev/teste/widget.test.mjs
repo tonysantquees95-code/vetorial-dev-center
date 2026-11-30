@@ -43,3 +43,10 @@ test("widget: entra no manifesto sem componente exposto e uma vez só", () => {
   assert.ok(!x.includes('android:exported="true"'));
   assert.equal(manifestoComPixo(x), x);
 });
+
+test("widget: o manifesto leva a permissão que o agendamento com internet exige (Android 14+)", () => {
+  const x = manifestoComPixo('<manifest><uses-permission android:name="android.permission.INTERNET" /><application></application></manifest>');
+  assert.equal(x.split("android.permission.ACCESS_NETWORK_STATE").length, 2);
+  assert.ok(x.indexOf("ACCESS_NETWORK_STATE") < x.indexOf("<application"));
+  assert.equal(manifestoComPixo(x), x);
+});

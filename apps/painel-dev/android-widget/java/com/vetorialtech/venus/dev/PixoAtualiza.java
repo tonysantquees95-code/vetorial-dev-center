@@ -6,6 +6,7 @@ import android.app.job.JobScheduler;
 import android.app.job.JobService;
 import android.content.ComponentName;
 import android.content.Context;
+import android.util.Log;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -26,12 +27,21 @@ public class PixoAtualiza extends JobService {
     static void agendar(Context c) {
         JobScheduler s = c.getSystemService(JobScheduler.class);
         if (s == null || s.getPendingJob(PERIODICO) != null) return;
-        s.schedule(base(c, PERIODICO).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPeriodic(15 * 60_000L).build());
+        marcar(s, base(c, PERIODICO).setPeriodic(15 * 60_000L));
     }
 
     static void agora(Context c) {
         JobScheduler s = c.getSystemService(JobScheduler.class);
-        if (s != null) s.schedule(base(c, UMA_VEZ).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setMinimumLatency(0).setOverrideDeadline(3_000).build());
+        if (s != null) marcar(s, base(c, UMA_VEZ).setMinimumLatency(0).setOverrideDeadline(3_000));
+    }
+
+    /** O widget é um extra: se o Android recusar o agendamento, ele fica sem atualizar, mas o app não pode cair. */
+    private static void marcar(JobScheduler s, JobInfo.Builder pedido) {
+        try {
+            s.schedule(pedido.setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).build());
+        } catch (RuntimeException e) {
+            Log.w("Pixo", "O Android recusou o agendamento", e);
+        }
     }
 
     static void cancelar(Context c) {

@@ -17,10 +17,14 @@ export const COMPONENTES = `
         <service android:name=".PixoAtualiza" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false" />
 `;
 
+// Sem ela, no Android 14 ou mais novo, agendar uma busca que exige internet lança SecurityException e derruba o app (aconteceu na 1.64).
+export const PERMISSAO_DE_REDE = '<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />';
+
 export function manifestoComPixo(x) {
   if (x.includes(".PixoWidget")) return x;
   if (!x.includes("</application>")) throw new Error("AndroidManifest.xml sem </application>");
-  return x.replace("</application>", `${COMPONENTES}    </application>`);
+  const comRede = x.includes("android.permission.ACCESS_NETWORK_STATE") ? x : x.replace("<application", `${PERMISSAO_DE_REDE}\n    <application`);
+  return comRede.replace("</application>", `${COMPONENTES}    </application>`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
