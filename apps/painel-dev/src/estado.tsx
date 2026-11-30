@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 import { criarCliente, dispositivoDoPainel, enderecoAtual, gravarGuardado, lerGuardado, ErroApi, type Cliente, type Guardado, type SessaoAdmin } from "./api";
 import { normalizarUrl, type Ambiente } from "./logica";
+import { rodandoNoApp } from "@venus/nucleo";
+import { desligarWidget } from "./pixo";
 
 interface Ctx {
   g: Guardado;
@@ -65,6 +67,7 @@ export function Provedor({ children }: { children: ReactNode }) {
     },
     iniciar: (s) => atualizar((x) => ({ ...x, sessoes: { ...x.sessoes, [x.ambiente]: { token: s.token, email: s.usuario.email, expira: s.expira } } })),
     sair: async () => {
+      if (rodandoNoApp()) await desligarWidget(api);
       try {
         await api.sair();
       } catch (e) {

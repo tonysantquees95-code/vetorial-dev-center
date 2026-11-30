@@ -20,6 +20,8 @@ import { comTexto, irAte, pedirAtalho } from "./atalhos";
 import { useAparencia } from "./aparencia";
 import { ListaDeHoje, PrecisaDeAtencao, ProvedorDePendencias } from "./pendencias";
 import { LogoVivo } from "./logo";
+import { rodandoNoApp } from "@venus/nucleo";
+import { ligarWidget, Pixo } from "./pixo";
 
 /** Se uma tela receber do servidor algo fora do esperado, mostra um aviso e deixa tentar de novo, em vez de apagar o painel inteiro. */
 class ProtegeTela extends Component<{ children: ReactNode; chave: string }, { quebrou: boolean }> {
@@ -122,6 +124,19 @@ function Painel() {
     window.addEventListener("popstate", f, { once: true });
     return () => { window.removeEventListener("popstate", f); if (!porVoltar && history.state?.menu) history.back(); };
   }, [menu]);
+  // widget do Pixo: mantém a chave em dia e leva para a aba pedida pelo atalho
+  const { api, endereco } = useApp();
+  useEffect(() => {
+    if (!rodandoNoApp()) return;
+    const aoVoltar = () => {
+      if (document.visibilityState !== "visible") return;
+      if (g.ambiente === "producao") void ligarWidget(api, endereco).catch(() => undefined);
+      void Pixo.destino().then(({ aba }) => { if (aba) location.hash = `/${aba}`; }).catch(() => undefined);
+    };
+    aoVoltar();
+    document.addEventListener("visibilitychange", aoVoltar);
+    return () => document.removeEventListener("visibilitychange", aoVoltar);
+  }, [api, endereco, g.ambiente]);
   const ir = (id: Id) => {
     location.hash = `/${id}`;
     setAba(id);

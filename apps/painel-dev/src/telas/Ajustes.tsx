@@ -7,6 +7,7 @@ import { AMBIENTES, compacto, haQuanto, nomeDoProvedor, restante } from "../logi
 import { Aviso, Barra, Botao, BotaoConfirmar, Cartao, Carregando, Chave, Selo } from "../ui";
 import { Aplicativos } from "./Aplicativos";
 import { SeletorDeAmbiente } from "./Ambiente";
+import { CartaoPixo } from "./CartaoPixo";
 import { FUNDOS, guardarFoto, minhaFoto, useAparencia } from "../aparencia";
 
 interface LeituraLocal { bateria: { nivel: number | null; carregando: boolean; temperatura: null }; hardware: { modelo: string; so: string; ramMb: number | null; nucleos: number | null; armazenamentoLivreMb: number | null; rede: string } }
@@ -38,6 +39,7 @@ export function Ajustes() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
       <Aplicativos />
+      {rodandoNoApp() && <CartaoPixo />}
       <CartaoAparencia />
       <CartaoAmbiente />
       <CartaoSessao />

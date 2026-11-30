@@ -55,6 +55,24 @@ export default {
     ["cofre-backup", "normal", async (p) => { await p.evaluate(() => { location.hash = "#/cofre"; }); await p.getByPlaceholder("Senha do cofre").fill("senha-do-cofre-123"); await p.getByRole("button", { name: "Abrir", exact: true }).click(); await p.getByText("Backup das chaves dos APKs").waitFor(); await p.getByText(/2 chave\(s\) guardada/).waitFor(); }],
     ["liberar-cortesia", "normal", async (p) => { await p.evaluate(() => { location.hash = "#/usuarios"; }); const b = p.getByRole("button", { name: "Liberar 60 dias de Vênus" }).first(); await b.scrollIntoViewIfNeeded(); await b.click(); await p.getByRole("button", { name: "Confirmar 60 dias" }).waitFor(); }],
     ["pos-venda", "normal", async (p) => { await p.evaluate(() => { location.hash = "#/usuarios"; }); const s = p.getByText("Mensagens de acompanhamento"); await s.scrollIntoViewIfNeeded(); await s.click(); await p.getByRole("button", { name: "Copiar mensagem" }).last().scrollIntoViewIfNeeded(); }],
+    // o cartão do Pixo só existe no APK: aqui o aparelho é imitado (ponte nativa de mentira)
+    ["pixo-widget", "normal", async (p) => {
+      await p.addInitScript(() => {
+        const metodos = ["situacao", "configurar", "desligar", "definir", "atualizar", "fixar", "destino"];
+        const estado = { widgets: 1, podeFixar: true, animado: true, demo: "falhou", temChave: true, expira: Date.now() + 25 * 86400000, lidoEm: Date.now() };
+        window.androidBridge = { postMessage() {} };
+        window.Capacitor = {
+          PluginHeaders: [{ name: "Pixo", methods: metodos.map((name) => ({ name, rtype: "promise" })) }],
+          nativePromise: async (_plugin, metodo) => (metodo === "situacao" ? { ...estado } : metodo === "destino" ? { aba: "" } : {}),
+        };
+      });
+      await p.reload();
+      await p.evaluate(() => { location.hash = "#/ajustes"; });
+      const t = p.getByRole("radio", { name: "PC desligado" });
+      await t.waitFor();
+      await t.scrollIntoViewIfNeeded();
+      if ((await p.getByRole("radio", { name: "✓ Falhou" }).count()) !== 1) throw new Error("a situação escolhida não aparece marcada");
+    }],
     ["entrar", "entrar", async (p) => { await p.waitForTimeout(300); }],
     ...ABAS.map((a) => [`aba-${a}`, "normal", async (p) => { await p.evaluate((h) => { location.hash = `#/${h}`; }, a); await p.waitForTimeout(700); }]),
     ["menu-do-celular", "normal", async (p) => { const b = p.getByLabel("Abrir o menu"); if (!(await b.isVisible())) throw new Error("PULAR: sem menu nesta largura"); await b.click(); await p.waitForTimeout(400); }],

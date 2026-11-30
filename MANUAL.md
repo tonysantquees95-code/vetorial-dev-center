@@ -21,6 +21,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 29/11/2026 | Widget de teste do Pixo na tela inicial do Android (animado quadro a quadro ou parado), com cartão em Ajustes. Usa `/dev/widget` do servidor com chave própria. A pasta `android-widget/` entra no projeto Android gerado na compilação (o `MainActivity.java` agora mora lá) | `apps/painel-dev/android-widget/`, `src/pixo.ts`, `src/telas/CartaoPixo.tsx`, `painel.yml` |
 | 2026-11-29 | Tela Instagram (aprovar, publicar, medir); no celular, logo no canto com o menu logo abaixo; fundo padrão com a marca do app | `apps/painel-dev/src/telas/Instagram.tsx`, `App.tsx`, `aparencia.ts`, `barra.css` |
 | 28/11/2026 | Análise de segurança do código (CodeQL) a cada mudança e toda segunda; os avisos ficam na aba Security. Não usa segredos nem publica | `.github/workflows/codeql.yml` |
 | 28/11/2026 | Dependabot ligado por arquivo: abre pedidos de atualização uma vez por mês; nada entra sozinho. Testar antes de aceitar, porque aceitar muda a main | `.github/dependabot.yml` |

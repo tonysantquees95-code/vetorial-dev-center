@@ -82,35 +82,10 @@ jobs:
           npm run build:apk
         env:
           VITE_BUILD: ${{ github.run_number }}
-      # O Capacitor não trata o "voltar" do aparelho: sem isto o app fecha. Aqui ele anda no histórico (abas) e só sai na última tela.
-      - name: Voltar do aparelho volta uma tela
-        run: |
-          d=apps/painel-dev/android/app/src/main/java/com/vetorialtech/venus/dev
-          mkdir -p "$d"
-          cat > "$d/MainActivity.java" <<'JAVA'
-          package com.vetorialtech.venus.dev;
-
-          import android.os.Bundle;
-          import android.webkit.WebView;
-          import androidx.activity.OnBackPressedCallback;
-          import com.getcapacitor.BridgeActivity;
-
-          public class MainActivity extends BridgeActivity {
-              @Override
-              public void onCreate(Bundle savedInstanceState) {
-                  super.onCreate(savedInstanceState);
-                  getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-                      @Override
-                      public void handleOnBackPressed() {
-                          WebView w = getBridge() == null ? null : getBridge().getWebView();
-                          if (w != null && w.canGoBack()) { w.goBack(); return; }
-                          setEnabled(false);
-                          getOnBackPressedDispatcher().onBackPressed();
-                      }
-                  });
-              }
-          }
-          JAVA
+      # Widget do Pixo + MainActivity (que também faz o "voltar" do aparelho andar uma tela em vez de fechar o app)
+      - name: Colocar o widget do Pixo no projeto Android
+        working-directory: apps/painel-dev
+        run: node android-widget/aplicar.mjs
       # Cada versão leva um número novo (antes era sempre 1): sem isso o launcher do Android continuava mostrando o ícone antigo em cache.
       - name: Numerar a versão do APK
         working-directory: apps/painel-dev/android

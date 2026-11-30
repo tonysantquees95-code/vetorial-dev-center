@@ -186,6 +186,8 @@ export function criarCliente(base: () => string, token: () => string, aoNegar: (
     dispositivos: () => chamar<Dispositivos>("GET", "/dev/dispositivos"),
     usuarios: () => chamar<Usuarios>("GET", "/dev/usuarios"),
     alertas: () => chamar<AlertasDev>("GET", "/dev/alertas"),
+    criarChaveDoWidget: () => chamar<{ chave: string; expira: number }>("POST", "/dev/widget/chave", {}),
+    apagarChaveDoWidget: (chave: string) => chamar<{ ok: boolean }>("DELETE", "/dev/widget/chave", { chave }),
     manual: (projeto: string) => chamar<ManualDoProjeto>("GET", `/dev/manual?projeto=${encodeURIComponent(projeto)}`),
     assinaturas: () => chamar<ResumoDeAssinaturas>("GET", "/dev/assinaturas"),
     visitas: (dias = 14) => chamar<VisitasDoSite>("GET", `/dev/visitas?dias=${dias}`),

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pixo_nome">Pixo</string>
+    <string name="pixo_descricao">Mostra os builds que falharam ou estão rodando, com atalhos do Painel Dev.</string>
+</resources>

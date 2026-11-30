@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android" android:oneshot="false">
+    <item android:drawable="@drawable/pixo_dormindo_0" android:duration="240" />
+    <item android:drawable="@drawable/pixo_dormindo_1" android:duration="240" />
+    <item android:drawable="@drawable/pixo_dormindo_2" android:duration="240" />
+    <item android:drawable="@drawable/pixo_dormindo_3" android:duration="240" />
+    <item android:drawable="@drawable/pixo_dormindo_4" android:duration="240" />
+    <item android:drawable="@drawable/pixo_dormindo_5" android:duration="240" />
+    <item android:drawable="@drawable/pixo_dormindo_6" android:duration="240" />
+    <item android:drawable="@drawable/pixo_dormindo_7" android:duration="240" />
+    <item android:drawable="@drawable/pixo_dormindo_8" android:duration="240" />
+    <item android:drawable="@drawable/pixo_dormindo_9" android:duration="240" />
+</animation-list>
