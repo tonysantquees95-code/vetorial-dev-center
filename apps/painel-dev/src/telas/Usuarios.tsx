@@ -13,6 +13,7 @@ const SITUACAO: Record<UsuarioDoPainel["situacao"], { rotulo: string; tom: "ok" 
 };
 type Filtro = "todos" | "pagantes" | "cortesia" | "teste" | "gratis" | "agora";
 const dataBR = (ms: number) => new Date(ms).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
+const dataHoraBR = (ms: number) => new Date(ms).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 
 /** Quem usa os aplicativos: por pessoa, quantos aparelhos cadastrados e quantos em uso agora em cada app, e se paga ou só usa o que é grátis. */
 export function Usuarios() {
@@ -91,6 +92,9 @@ function Usuario({ u, apps, aoEncerrar, aoBloquear, aoExcluir, aoRemoverAparelho
       <p className="num mb-3 text-xs text-suave">
         {u.admin ? "Sem teste nem plano: o administrador usa tudo, sem limites · " : u.pagante && u.pacote ? `Plano ${u.pacote} · ` : ""}entrou {haQuanto(u.criado)}{u.recuperacao ? "" : " · sem recuperação de senha"}
       </p>
+      {(u.situacao === "gratis" || u.situacao === "teste") && !!u.testeAte && (
+        <p className="num mb-3 text-sm">{u.testeAte > Date.now() ? "Teste da Vênus vai até" : "Sem teste ativo desde"} {dataHoraBR(u.testeAte)}</p>
+      )}
       {usados.length === 0 ? <p className="text-xs text-suave">Ainda não vinculou nenhum aparelho.</p> : (
         <ul className="space-y-1.5">
           {usados.map(({ a, x }) => {
@@ -104,7 +108,9 @@ function Usuario({ u, apps, aoEncerrar, aoBloquear, aoExcluir, aoRemoverAparelho
                   <ul className="mt-2 space-y-2 border-t border-borda pt-2">
                     {x.aparelhos.map((ap) => (
                       <li key={ap.id} className="flex items-center justify-between gap-2 text-xs">
-                        <span className="min-w-0 text-suave"><span className="text-texto">{ap.nome || ap.plataforma}</span> · {ap.plataforma} · {ap.emUso ? "em uso agora" : `visto ${haQuanto(ap.ultimo)}`}</span>
+                        <span className="min-w-0 text-suave"><span className="text-texto">{ap.nome || ap.plataforma}</span> · {ap.plataforma} · {ap.emUso ? "conectado agora" : `último contato ${haQuanto(ap.ultimo)}`}
+                          {a === "venus" && <span className="block">{ap.usado ? `Último uso com acesso: ${haQuanto(ap.usado)}` : "Último uso com acesso: sem registro"}</span>}
+                        </span>
                         {!ap.emUso && <BotaoConfirmar rotulo="Remover" confirmacao="Confirmar" aoConfirmar={() => aoRemoverAparelho(u.id, ap.id)} />}
                       </li>
                     ))}

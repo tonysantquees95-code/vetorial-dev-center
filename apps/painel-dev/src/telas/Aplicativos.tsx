@@ -125,13 +125,13 @@ export function LinksDaVenus() {
       { rotulo: "Vortex para Windows", detalhe: "Instalador do Vortex.", url: `${base}/vortex/windows` },
       { rotulo: "Página de download do Vortex", detalhe: "Página curta com os dois botões.", url: `${base}/vortex`, abrir: true },
     ] },
-    { titulo: "Voxix", itens: [
+    { titulo: "Voxix (arquivado: agora dentro do Vortex)", itens: [
       { rotulo: "Voxix no navegador (iPhone)", detalhe: "Para iPhone e qualquer navegador. No Safari: Compartilhar › Adicionar à Tela de Início.", url: `${base}/voxix-app/`, abrir: true },
       { rotulo: "Voxix para Android", detalhe: "APK do chat para gamers.", url: `${base}/voxix/android` },
       { rotulo: "Voxix para Windows", detalhe: "Instalador do Voxix.", url: `${base}/voxix/windows` },
       { rotulo: "Página de download do Voxix", detalhe: "Página curta do Voxix (por enquanto, “em breve”).", url: `${base}/voxix`, abrir: true },
     ] },
-    { titulo: "V-Space", itens: [
+    { titulo: "V-Space Launcher (arquivado)", itens: [
       { rotulo: "V-Space para Android", detalhe: "APK do launcher da suíte.", url: `${base}/vspace/android` },
       { rotulo: "Página de download do V-Space", detalhe: "Página curta com o botão.", url: `${base}/vspace`, abrir: true },
     ] },

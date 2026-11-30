@@ -40,11 +40,11 @@ export interface Trafego {
 }
 export interface SessaoAtiva { sessao: string; usuario: string; email: string; nome: string; plataforma: string; criado: number; ultimoPing: number }
 export interface ContaDisp { usuario: string; email: string; nome: string; dispositivos: number; ativas: number; sessoes: SessaoAtiva[] }
-export interface AparelhoDoApp { id: string; nome: string; plataforma: string; criado: number; ultimo: number; emUso: boolean }
+export interface AparelhoDoApp { id: string; nome: string; plataforma: string; criado: number; ultimo: number; usado?: number; emUso: boolean }
 export interface UsuarioApp { dispositivos: number; ativas: number; ultimo: number; aparelhos: AparelhoDoApp[] }
 export interface UsuarioDoPainel {
   id: string; email: string; nome: string; telefone: string; criado: number; recuperacao: boolean;
-  situacao: "admin" | "testador" | "pagante" | "cortesia" | "teste" | "gratis"; admin: boolean; bloqueado: boolean; pagante: boolean; pacote: string; ativoAte: number;
+  situacao: "admin" | "testador" | "pagante" | "cortesia" | "teste" | "gratis"; admin: boolean; testeAte?: number; bloqueado: boolean; pagante: boolean; pacote: string; ativoAte: number;
   liberacao?: { inicio: number; fim: number; mensagens: { dia: number; rotulo: string; quando: number; texto: string }[] } | null;
   apps: Record<string, UsuarioApp>;
   sessoes: { sessao: string; app: string; nome: string; plataforma: string; ultimoPing: number }[];

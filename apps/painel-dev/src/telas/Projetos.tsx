@@ -11,7 +11,13 @@ export function Projetos() {
   const { dado, erro, carregando, recarregar } = useBusca(() => api.painel(), 60_000, endereco);
   if (carregando && !dado) return <Carregando />;
   if (!dado) return <Aviso tom="erro">{erro || "Sem dados."}</Aviso>;
-  const ps = dado.projetos;
+  // aposentados continuam na lista, no fim, e ficam fora da contagem de builds
+  const ps = [...dado.projetos].sort((a, b) => Number(a.estadoBuild === "arquivado") - Number(b.estadoBuild === "arquivado"));
+  const ativos = ps.filter((p) => p.conectado && p.estadoBuild !== "arquivado");
+  const arquivados = ps.filter((p) => p.estadoBuild === "arquivado").length;
+  const contar = (e: string) => ativos.filter((p) => p.estadoBuild === e).length;
+  const outros = ativos.length - contar("ok");
+  const situacaoDosBuilds = outros === 0 ? "todos os ativos ok" : [[contar("falhou"), "com falha"], [contar("rodando"), "compilando"], [contar("desconhecido"), "sem leitura"]].filter(([n]) => n).map(([n, t]) => `${n} ${t}`).join(" · ");
   const linhas = ps.reduce((s, p) => s + (p.metricas?.linhas ?? 0), 0);
   const arquivos = ps.reduce((s, p) => s + (p.metricas?.arquivos ?? 0), 0);
   const ok = ps.filter((p) => p.estadoBuild === "ok").length;
@@ -22,7 +28,7 @@ export function Projetos() {
         <Indicador rotulo="Projetos" valor={String(ps.length)} detalhe={`${ps.filter((p) => p.conectado).length} com repositório`} />
         <Indicador rotulo="Linhas de código" valor={compacto(linhas)} detalhe="soma dos repositórios" />
         <Indicador rotulo="Arquivos" valor={compacto(arquivos)} />
-        <Indicador rotulo="Builds" valor={`${ok}/${ps.filter((p) => p.conectado).length || 0}`} detalhe="projetos compilando ok" tom={ps.some((p) => p.estadoBuild === "falhou") ? "erro" : "ok"} />
+        <Indicador rotulo="Builds" valor={`${ok}/${ativos.length}`} detalhe={arquivados ? `${situacaoDosBuilds} · ${arquivados} arquivados fora` : situacaoDosBuilds} tom={ps.some((p) => p.estadoBuild === "falhou") ? "erro" : "ok"} />
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-2">
         {ps.map((p) => <CartaoDoProjeto key={p.id} p={p} aoMudar={recarregar} />)}
@@ -136,7 +142,7 @@ function plataformaAtual(): Plataforma | undefined {
 /** Onde cada projeto é usado. O que ainda não existe fica como atalho "em breve" e vira botão de verdade quando sair. */
 function destinos(id: string, site: string): Partial<Record<Plataforma, Destino>> {
   switch (id) {
-    case "venus": return { android: { tipo: "app", app: "venus" }, windows: { tipo: "app", app: "windows" }, mac: { tipo: "app", app: "mac" }, web: { tipo: "site", url: `${site}/app/` }, ios: { tipo: "site", url: `${site}/app/`, nota: "No Safari: Compartilhar › Adicionar à Tela de Início" }, vitrine: { tipo: "site", url: `${site}/vitrine/`, rotulo: "Vênus Vitrine (web)", nota: "Ferramentas grátis: link curto, QR code, panfleto e logo. Porta de entrada da Vênus." } };
+    case "venus": return { android: { tipo: "app", app: "venus" }, windows: { tipo: "app", app: "windows" }, mac: { tipo: "app", app: "mac" }, web: { tipo: "site", url: `${site}/app/` }, ios: { tipo: "site", url: `${site}/app/`, nota: "No Safari: Compartilhar › Adicionar à Tela de Início" } };
     case "vindex": return { android: { tipo: "app", app: "vindex-android" }, windows: { tipo: "app", app: "vindex-windows" }, web: { tipo: "site", url: `${site}/pdf/`, rotulo: "Vindex PDF (web)", nota: "Ferramentas de PDF no navegador. Dá para instalar como app." }, ios: { tipo: "site", url: `${site}/pdf/`, rotulo: "Vindex PDF (iPhone)", nota: "No Safari: Compartilhar › Adicionar à Tela de Início" } };
     case "vortex": return { android: { tipo: "app", app: "vortex-android" }, windows: { tipo: "app", app: "vortex-windows" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
     case "velox": return { android: { tipo: "app", app: "velox-android" }, windows: { tipo: "app", app: "velox-windows" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };

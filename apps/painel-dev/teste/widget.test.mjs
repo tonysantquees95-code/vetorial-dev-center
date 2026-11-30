@@ -34,7 +34,7 @@ test("widget: toda animação tem os quadros e todo desenho citado existe", () =
   for (const m of java.matchAll(/R\.drawable\.(\w+)/g)) assert.ok(desenhos.has(m[1]), `falta o desenho ${m[1]}`);
   for (const m of java.matchAll(/R\.layout\.(\w+)/g)) assert.ok(existsSync(join(W, `res/layout/${m[1]}.xml`)), `falta o layout ${m[1]}`);
   const ids = new Set(textos.flatMap((t) => [...t.matchAll(/@\+id\/(\w+)/g)].map((m) => m[1])));
-  for (const m of java.matchAll(/R\.id\.(\w+)/g)) assert.ok(ids.has(m[1]), `falta o id ${m[1]}`);
+  for (const m of java.matchAll(/(?<!android\.)R\.id\.(\w+)/g)) assert.ok(ids.has(m[1]), `falta o id ${m[1]}`);
 });
 
 test("widget: entra no manifesto sem componente exposto e uma vez só", () => {

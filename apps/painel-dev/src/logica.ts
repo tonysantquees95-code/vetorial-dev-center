@@ -127,7 +127,7 @@ export function maisPerto(pontos: Ponto[], x: number): number {
 export type Tom = "ok" | "aviso" | "erro" | "neutro";
 export const tomDoStatusHttp = (s: number): Tom => (s >= 500 ? "erro" : s >= 400 ? "aviso" : s >= 200 ? "ok" : "neutro");
 export const tomDoBuild = (estado: string): Tom => (estado === "ok" ? "ok" : estado === "falhou" ? "erro" : estado === "rodando" ? "aviso" : "neutro");
-export const rotuloDoBuild = (estado: string): string => ({ ok: "Build ok", falhou: "Build falhou", rodando: "Compilando", desconhecido: "Sem build" })[estado] ?? "Sem build";
+export const rotuloDoBuild = (estado: string): string => ({ ok: "Build ok", falhou: "Build falhou", rodando: "Compilando", desconhecido: "Sem build", arquivado: "Arquivado" })[estado] ?? "Sem build";
 export const rotuloDaFase = (s: string): string => ({ planejada: "Planejada", em_andamento: "Em andamento", concluida: "Concluída", bloqueada: "Bloqueada" })[s] ?? s;
 export const tomDaFase = (s: string): Tom => (s === "concluida" ? "ok" : s === "bloqueada" ? "erro" : s === "em_andamento" ? "aviso" : "neutro");
 
