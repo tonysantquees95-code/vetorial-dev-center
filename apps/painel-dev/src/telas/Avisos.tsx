@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { EVENTO_DE_RELEITURA } from "../pendencias";
 import type { AlertasDev } from "../api";
 import { useApp } from "../estado";
 import { haQuanto } from "../logica";
@@ -26,7 +27,13 @@ export function FaixaDeAvisos() {
       setD(r);
     } catch { /* sem rede agora: tenta de novo no próximo minuto */ }
   }
-  useEffect(() => { void ler(); const t = setInterval(() => void ler(), 60000); return () => clearInterval(t); }, [perm]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    void ler();
+    const t = setInterval(() => void ler(), 60000);
+    const agora = () => void ler();
+    window.addEventListener(EVENTO_DE_RELEITURA, agora);
+    return () => { clearInterval(t); window.removeEventListener(EVENTO_DE_RELEITURA, agora); };
+  }, [perm]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function marcar(corpo: { id?: number; status?: string; todos?: boolean }) { try { await api.marcarAlertas(corpo); } catch { /* ignora */ } void ler(); }
   if (!d || !d.alertas.length) return null;
@@ -35,8 +42,8 @@ export function FaixaDeAvisos() {
   const temNovo = d.novos > 0;
   return (
     <section aria-label="Avisos do Painel" className={`aviso-caixa mx-4 mt-3 rounded-2xl border p-3 md:mx-6 ${temNovo ? "border-erro/40 bg-erro/10" : "border-borda bg-white/5"}`}>
-      <div className="flex items-center justify-between gap-3">
-        <button type="button" onClick={() => setAberta(!aberta)} aria-expanded={aberta} className="min-h-10 flex-1 text-left text-sm font-medium">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <button type="button" onClick={() => setAberta(!aberta)} aria-expanded={aberta} className="min-h-10 flex-[1_1_7rem] text-left text-sm font-medium">
           {temNovo ? `⚠ ${d.novos} aviso${d.novos > 1 ? "s" : ""} novo${d.novos > 1 ? "s" : ""}` : `${abertos.length} aviso${abertos.length > 1 ? "s" : ""} em aberto`}
           <span className="ml-2 text-xs font-normal text-suave">{aberta ? "Fechar" : "Ver"}</span>
         </button>

@@ -52,7 +52,7 @@ export function Feedback() {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Indicador rotulo="Novos" valor={String(r.novos)} tom={r.novos ? "aviso" : "neutro"} />
         <Indicador rotulo="Erros em aberto" valor={String(r.problemas)} tom={r.problemas ? "erro" : "ok"} />
-        <Indicador rotulo="Nota média (1 a 5)" valor={r.notaMedia === null ? "—" : String(r.notaMedia)} detalhe={`${r.pesquisas} pesquisa(s)`} />
+        <Indicador rotulo="Nota média (1 a 5)" valor={r.notaMedia === null ? "—" : String(r.notaMedia)} detalhe={`${r.pesquisas} ${r.pesquisas === 1 ? "pesquisa" : "pesquisas"}`} />
         <Indicador rotulo="Ideias" valor={String(r.ideias)} />
       </div>
       {r.assinaturas > 0 && (

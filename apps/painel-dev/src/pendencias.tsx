@@ -2,7 +2,8 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { useApp } from "./estado";
 import { itensDeHoje, pendencias, type Fontes } from "./resumo";
 
-const EVENTO = "pdev:pendencias";
+export const EVENTO_DE_RELEITURA = "pdev:pendencias";
+const EVENTO = EVENTO_DE_RELEITURA;
 /** Chame depois de resolver algo, para os contadores se acertarem na hora. */
 export const relerPendencias = () => window.dispatchEvent(new Event(EVENTO));
 
@@ -36,7 +37,7 @@ export function ProvedorDePendencias({ children }: { children: ReactNode }) {
 
 export function usePendencias() {
   const f = useContext(Contexto);
-  return { lista: pendencias(f), hoje: itensDeHoje(f) };
+  return { fontes: f, lista: pendencias(f), hoje: itensDeHoje(f) };
 }
 
 /** Cartões "Precisa de atenção": cada um abre a área correspondente. */

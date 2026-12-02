@@ -20,6 +20,7 @@ import { comTexto, irAte, pedirAtalho } from "./atalhos";
 import { useAparencia } from "./aparencia";
 import { ListaDeHoje, PrecisaDeAtencao, ProvedorDePendencias } from "./pendencias";
 import { LogoVivo } from "./logo";
+import { IlhaDoPixo } from "./Ilha";
 import { rodandoNoApp } from "@venus/nucleo";
 import { ligarWidget, Pixo } from "./pixo";
 
@@ -156,21 +157,27 @@ function Painel() {
       </div>
       <div className="min-w-0 flex-1">
         <div className="z-20 px-3 md:sticky md:top-0 md:px-4" style={{ paddingTop: "max(0.625rem, env(safe-area-inset-top))" }}>
-          <header className="topo flex min-h-14 items-center justify-between gap-2 rounded-2xl px-2.5 py-1.5 md:px-4">
+          <header className="topo flex min-h-14 items-center gap-2.5 rounded-2xl px-2.5 py-1.5 md:px-4">
             {/* padrão da suíte no celular: a marca no canto de cima e o botão do menu logo abaixo dela */}
-            <div className="flex min-w-0 items-center gap-2.5 md:hidden">
-              <div className="flex flex-none flex-col items-center gap-1">
-                <LogoVivo tam={46} />
-                <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog" aria-label="Abrir o menu" className="toque flex h-10 w-12 items-center justify-center rounded-xl border border-borda bg-white/8">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-                </button>
-              </div>
-              <div className="min-w-0 leading-tight"><div className="text-[11px] text-suave">Painel Dev</div><div className="truncate text-[17px] font-semibold">{ABAS.find((a) => a.id === aba)?.rotulo}</div></div>
+            <div className="flex flex-none flex-col items-center gap-1 md:hidden">
+              <LogoVivo tam={46} />
+              <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog" aria-label="Abrir o menu" className="toque flex h-10 w-12 items-center justify-center rounded-xl border border-borda bg-white/8">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+              </button>
             </div>
-            <h1 className="titulo-do-topo hidden min-w-0 truncate text-lg font-semibold md:block">{ABAS.find((a) => a.id === aba)?.rotulo}</h1>
-            <div className="ml-auto flex flex-none items-center gap-2">
-              <span className={`flex-none rounded-full border px-2.5 py-1 text-[11px] font-medium ${corDoAmbiente} ${recolhida ? "" : "md:hidden"}`}>{nomeDoAmbiente}</span>
-              <BotaoAtualizar />
+            {/* no celular: título em cima e a ilha do Pixo embaixo; em telas largas, tudo numa linha */}
+            <div className="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-center md:gap-3">
+              <div className="flex items-center gap-2 md:contents">
+                <div className="min-w-0 flex-1 leading-tight md:hidden"><div className="text-[11px] text-suave">Painel Dev</div><div className="truncate text-[17px] font-semibold">{ABAS.find((a) => a.id === aba)?.rotulo}</div></div>
+                <h1 className="titulo-do-topo hidden min-w-0 truncate text-lg font-semibold md:order-1 md:block md:flex-1">{ABAS.find((a) => a.id === aba)?.rotulo}</h1>
+                <div className="flex flex-none items-center gap-2 md:order-3 md:flex-1 md:justify-end">
+                  <span className={`flex-none rounded-full border px-2.5 py-1 text-[11px] font-medium ${corDoAmbiente} ${recolhida ? "" : "md:hidden"}`}>{nomeDoAmbiente}</span>
+                  <BotaoAtualizar />
+                </div>
+              </div>
+              <div className="flex min-w-0 md:order-2 md:w-64 md:flex-none md:justify-center">
+                <IlhaDoPixo areas={ABAS} ir={(id) => ir(id as Id)} />
+              </div>
             </div>
           </header>
         </div>

@@ -18,7 +18,7 @@ export function Ferramentas() {
             <div key={p.id} className="rounded-xl border border-borda bg-white/3 p-3">
               <div className="flex items-center justify-between"><span className="flex items-center gap-2 font-medium"><span className="h-2.5 w-2.5 rounded-full" style={{ background: COR_DO_PROVEDOR[p.id] }} />{nomeDoProvedor(p.id)}</span>
                 <Selo tom={!p.chaveConfigurada ? "erro" : p.ligado ? "ok" : "aviso"}>{!p.chaveConfigurada ? "sem chave" : p.ligado ? "ligado" : "desligado"}</Selo></div>
-              <div className="num mt-2 text-xs text-suave">{compacto(p.requisicoes24h)} requisições em 24 h · {p.erros24h} erros</div>
+              <div className="num mt-2 text-xs text-suave">{compacto(p.requisicoes24h)} requisições em 24 h · {p.erros24h} {p.erros24h === 1 ? "erro" : "erros"}</div>
             </div>
           ))}
         </div>

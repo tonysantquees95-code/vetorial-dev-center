@@ -73,6 +73,8 @@ export default {
       await t.scrollIntoViewIfNeeded();
       if ((await p.getByRole("radio", { name: "✓ Falhou" }).count()) !== 1) throw new Error("a situação escolhida não aparece marcada");
     }],
+    ["ilha-do-pixo", "normal", async (p) => { await p.getByRole("button", { name: /^Pixo:/ }).click(); await p.getByRole("button", { name: "Avisos", exact: true }).click(); await p.getByText(/avisos em aberto/).last().waitFor(); const c = p.getByLabel("Comando para o Pixo"); await c.fill("como estão os builds"); await c.press("Enter"); await p.getByText(/Tudo certo\./).waitFor(); const r = await p.locator(".ilha-painel").boundingBox(); const v = p.viewportSize(); if (!r || r.y < 0 || r.y + r.height > v.height + 1 || r.height < Math.min(240, v.height - 40)) throw new Error("a caixa do Pixo está cortada"); }],
+    ["ilha-abre-area", "normal", async (p) => { await p.getByRole("button", { name: /^Pixo:/ }).click(); const c = p.getByLabel("Comando para o Pixo"); await c.fill("abrir assinaturas"); await c.press("Enter"); await p.getByText("No teste grátis").first().waitFor(); if (!(await p.evaluate(() => location.hash === "#/assinaturas"))) throw new Error("não abriu a área"); }],
     ["entrar", "entrar", async (p) => { await p.waitForTimeout(300); }],
     ...ABAS.map((a) => [`aba-${a}`, "normal", async (p) => { await p.evaluate((h) => { location.hash = `#/${h}`; }, a); await p.waitForTimeout(700); }]),
     ["menu-do-celular", "normal", async (p) => { const b = p.getByLabel("Abrir o menu"); if (!(await b.isVisible())) throw new Error("PULAR: sem menu nesta largura"); await b.click(); await p.waitForTimeout(400); }],
