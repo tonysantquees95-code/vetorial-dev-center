@@ -109,23 +109,29 @@ export function LinksDaVenus() {
     { titulo: "Minha conta", itens: [
       { rotulo: "Minha conta (Vetorial ID)", detalhe: "Assinatura, pacotes, aparelhos e downloads.", url: `${base}/conta.html`, abrir: true },
     ] },
-    { titulo: "Vênus", itens: [
-      { rotulo: "Vênus no navegador (iPhone)", detalhe: "Para iPhone e qualquer navegador. No Safari: Compartilhar › Adicionar à Tela de Início.", url: `${base}/app/`, abrir: true },
-      { rotulo: "Vênus para Android", detalhe: "APK: baixe e toque no arquivo para instalar.", url: `${base}/venus/android` },
-      { rotulo: "Vênus para Windows", detalhe: "Instalador: abra no computador.", url: `${base}/venus/windows` },
-      { rotulo: "Página de download da Vênus", detalhe: "Uma página curta com todos os botões, boa para mandar a clientes.", url: `${base}/venus`, abrir: true },
+    { titulo: "Valeny AI", itens: [
+      { rotulo: "Valeny AI no navegador (iPhone)", detalhe: "Para iPhone e qualquer navegador. No Safari: Compartilhar › Adicionar à Tela de Início.", url: `${base}/app/`, abrir: true },
+      { rotulo: "Valeny AI para Android", detalhe: "APK: baixe e toque no arquivo para instalar.", url: `${base}/venus/android` },
+      { rotulo: "Valeny AI para Windows", detalhe: "Instalador: abra no computador.", url: `${base}/venus/windows` },
+      { rotulo: "Página de download da Valeny AI", detalhe: "Uma página curta com todos os botões, boa para mandar a clientes.", url: `${base}/venus`, abrir: true },
     ] },
-    { titulo: "Vindex", itens: [
-      { rotulo: "Vindex para Android", detalhe: "APK do otimizador e organizador.", url: `${base}/vindex/android` },
-      { rotulo: "Vindex para Windows", detalhe: "Instalador do Vindex.", url: `${base}/vindex/windows` },
-      { rotulo: "Página de download do Vindex", detalhe: "Página curta com os dois botões.", url: `${base}/vindex`, abrir: true },
+    { titulo: "Vindexial", itens: [
+      { rotulo: "Vindexial para Android", detalhe: "APK do otimizador e organizador.", url: `${base}/vindex/android` },
+      { rotulo: "Vindexial para Windows", detalhe: "Instalador do Vindexial.", url: `${base}/vindex/windows` },
+      { rotulo: "Vindexial para Linux", detalhe: "Pacote .deb (Mint, Ubuntu).", url: `${base}/vindex/linux` },
+      { rotulo: "Página de download do Vindexial", detalhe: "Página curta com os três botões.", url: `${base}/vindex`, abrir: true },
     ] },
-    { titulo: "Vortex", itens: [
-      { rotulo: "Vortex para Android", detalhe: "APK da central de jogos retrô.", url: `${base}/vortex/android` },
-      { rotulo: "Vortex para Windows", detalhe: "Instalador do Vortex.", url: `${base}/vortex/windows` },
-      { rotulo: "Página de download do Vortex", detalhe: "Página curta com os dois botões.", url: `${base}/vortex`, abrir: true },
+    { titulo: "DeepNux", itens: [
+      { rotulo: "DeepNux para Linux", detalhe: "Pacote .deb (Mint, Ubuntu).", url: `${base}/deepnux/linux` },
+      { rotulo: "DeepNux para Windows", detalhe: "Instalador do DeepNux.", url: `${base}/deepnux/windows` },
+      { rotulo: "Página de download do DeepNux", detalhe: "Página curta com os dois botões.", url: `${base}/deepnux`, abrir: true },
     ] },
-    { titulo: "Voxix (arquivado: agora dentro do Vortex)", itens: [
+    { titulo: "Vortexial", itens: [
+      { rotulo: "Vortexial para Android", detalhe: "APK da central de jogos retrô.", url: `${base}/vortex/android` },
+      { rotulo: "Vortexial para Windows", detalhe: "Instalador do Vortexial.", url: `${base}/vortex/windows` },
+      { rotulo: "Página de download do Vortexial", detalhe: "Página curta com os dois botões.", url: `${base}/vortex`, abrir: true },
+    ] },
+    { titulo: "Voxix (arquivado: agora dentro do Vortexial)", itens: [
       { rotulo: "Voxix no navegador (iPhone)", detalhe: "Para iPhone e qualquer navegador. No Safari: Compartilhar › Adicionar à Tela de Início.", url: `${base}/voxix-app/`, abrir: true },
       { rotulo: "Voxix para Android", detalhe: "APK do chat para gamers.", url: `${base}/voxix/android` },
       { rotulo: "Voxix para Windows", detalhe: "Instalador do Voxix.", url: `${base}/voxix/windows` },
@@ -139,15 +145,15 @@ export function LinksDaVenus() {
       { rotulo: "Vetogoshi para Android", detalhe: "APK do bichinho virtual.", url: `${base}/vetogoshi/android` },
       { rotulo: "Página de download do Vetogoshi", detalhe: "Página curta com o botão.", url: `${base}/vetogoshi`, abrir: true },
     ] },
-    { titulo: "Vyntem", itens: [
-      { rotulo: "Vyntem para Android", detalhe: "APK do controle de gastos com IA.", url: `${base}/vyntem/android` },
-      { rotulo: "Vyntem para Windows", detalhe: "Instalador do Vyntem.", url: `${base}/vyntem/windows` },
-      { rotulo: "Página de download do Vyntem", detalhe: "Página curta com os dois botões.", url: `${base}/vyntem`, abrir: true },
+    { titulo: "Vyntenial", itens: [
+      { rotulo: "Vyntenial para Android", detalhe: "APK do controle de gastos com IA.", url: `${base}/vyntem/android` },
+      { rotulo: "Vyntenial para Windows", detalhe: "Instalador do Vyntenial.", url: `${base}/vyntem/windows` },
+      { rotulo: "Página de download do Vyntenial", detalhe: "Página curta com os dois botões.", url: `${base}/vyntem`, abrir: true },
     ] },
-    { titulo: "Velox", itens: [
-      { rotulo: "Velox para Android", detalhe: "APK da busca e central gamer.", url: `${base}/velox/android` },
-      { rotulo: "Velox para Windows", detalhe: "Instalador do Velox.", url: `${base}/velox/windows` },
-      { rotulo: "Página de download do Velox", detalhe: "Página curta com os dois botões.", url: `${base}/velox`, abrir: true },
+    { titulo: "Vixial", itens: [
+      { rotulo: "Vixial para Android", detalhe: "APK da busca e central gamer.", url: `${base}/velox/android` },
+      { rotulo: "Vixial para Windows", detalhe: "Instalador do Vixial.", url: `${base}/velox/windows` },
+      { rotulo: "Página de download do Vixial", detalhe: "Página curta com os dois botões.", url: `${base}/velox`, abrir: true },
     ] },
     { titulo: "Escala Inteligente", itens: [
       { rotulo: "Escala Inteligente (versão de teste)", detalhe: "Escala de trabalho no navegador. Os dados ficam só no aparelho de quem usa.", url: `${base}/escala/`, abrir: true },
@@ -200,7 +206,7 @@ export function LinksDaVenus() {
           </section>
         ))}
         {msg && <p className="break-all text-xs text-suave" role="status">{msg}</p>}
-        <p className="text-xs text-suave">Se um download ainda não aparecer, a primeira versão está sendo gerada. A Vênus web só aparece depois que o servidor for publicado com ela.</p>
+        <p className="text-xs text-suave">Se um download ainda não aparecer, a primeira versão está sendo gerada. A Valeny AI web só aparece depois que o servidor for publicado com ela.</p>
       </div>
     </Cartao>
   );
