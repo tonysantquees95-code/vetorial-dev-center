@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { ErroApi, type ApkInfo, type Cliente, type Fase, type Projeto } from "../api";
 import { useApp } from "../estado";
 import { useBusca } from "../hooks";
@@ -9,6 +9,7 @@ import { Aviso, Barra, Botao, BotaoConfirmar, Cartao, Carregando, Icone, Indicad
 export function Projetos() {
   const { api, endereco } = useApp();
   const { dado, erro, carregando, recarregar } = useBusca(() => api.painel(), 60_000, endereco);
+  const [aberto, setAberto] = useState<string | null>(null);
   if (carregando && !dado) return <Carregando />;
   if (!dado) return <Aviso tom="erro">{erro || "Sem dados."}</Aviso>;
   // aposentados continuam na lista, no fim, e ficam fora da contagem de builds
@@ -30,10 +31,35 @@ export function Projetos() {
         <Indicador rotulo="Arquivos" valor={compacto(arquivos)} />
         <Indicador rotulo="Builds" valor={`${ok}/${ativos.length}`} detalhe={arquivados ? `${situacaoDosBuilds} · ${arquivados} arquivados fora` : situacaoDosBuilds} tom={ps.some((p) => p.estadoBuild === "falhou") ? "erro" : "ok"} />
       </div>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-2">
-        {ps.map((p) => <CartaoDoProjeto key={p.id} p={p} aoMudar={recarregar} />)}
+      {/* cartões pequenos, 2 por linha já no celular; tocar abre o projeto inteiro logo abaixo */}
+      <div className="grid grid-flow-row-dense grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-4">
+        {ps.map((p) => (
+          <Fragment key={p.id}>
+            <Resumo p={p} aberto={aberto === p.id} aoTocar={() => setAberto((v) => (v === p.id ? null : p.id))} />
+            {aberto === p.id && (
+              <div id={`projeto-${p.id}`} className="col-span-full min-w-0" ref={(el) => el?.scrollIntoView({ block: "nearest" })}>
+                <CartaoDoProjeto p={p} aoMudar={recarregar} />
+                <Botao className="mt-2 w-full" onClick={() => setAberto(null)}>Fechar {p.nome}</Botao>
+              </div>
+            )}
+          </Fragment>
+        ))}
       </div>
     </div>
+  );
+}
+
+function Resumo({ p, aberto, aoTocar }: { p: Projeto; aberto: boolean; aoTocar: () => void }) {
+  const tom = tomDoBuild(p.estadoBuild);
+  const faltam = p.fases.filter((f) => f.status !== "concluida").length;
+  return (
+    <button type="button" aria-expanded={aberto} aria-controls={`projeto-${p.id}`} aria-label={`Projeto ${p.nome}`} onClick={aoTocar}
+      className={`vidro flex min-w-0 flex-col gap-2 rounded-2xl border-2 p-3 text-left ${aberto ? "border-ciano" : "border-transparent"}`}>
+      <span className="line-clamp-2 min-h-10 text-sm font-semibold leading-tight [overflow-wrap:anywhere]">{p.nome}</span>
+      <span className="flex min-w-0 items-center gap-1.5 text-xs text-suave"><Ponto tom={tom} vivo={p.estadoBuild === "rodando"} /><span className="truncate">{rotuloDoBuild(p.estadoBuild)}</span></span>
+      <span className="flex items-center gap-2"><span className="min-w-0 flex-1"><Barra valor={p.compilando ? p.compilando.percentual : p.progresso} tom={p.compilando ? "aviso" : undefined} rotulo={`Resumo do ${p.nome}`} /></span><span className="num text-sm font-semibold">{p.compilando ? p.compilando.percentual : p.progresso}%</span></span>
+      <span className="truncate text-xs text-suave">{p.compilando ? "Compilando agora" : p.fases.length === 0 ? "Sem fases" : faltam === 0 ? "Tudo concluído" : `${faltam} ${faltam === 1 ? "etapa aberta" : "etapas abertas"}`}</span>
+    </button>
   );
 }
 
@@ -248,6 +274,11 @@ function Fases({ p, aoMudar, api }: { p: Projeto; aoMudar: () => void; api: Clie
   const [aberta, setAberta] = useState<string | null>(null);
   const [novo, setNovo] = useState("");
   const [msg, setMsg] = useState("");
+  const [todas, setTodas] = useState(false);
+  // das concluídas aparecem só as 3 últimas; as abertas aparecem sempre
+  const feitas = p.fases.filter((f) => f.status === "concluida");
+  const escondidas = new Set(feitas.slice(0, Math.max(0, feitas.length - 3)).map((f) => f.id));
+  const visiveis = todas ? p.fases : p.fases.filter((f) => !escondidas.has(f.id));
   async function tentar(f: () => Promise<unknown>) {
     setMsg("");
     try {
@@ -261,8 +292,9 @@ function Fases({ p, aoMudar, api }: { p: Projeto; aoMudar: () => void; api: Clie
     <div>
       <h3 className="mb-1.5 text-xs font-medium uppercase tracking-wide text-suave">Fases de desenvolvimento</h3>
       {p.fases.length === 0 && <Vazio>Nenhuma fase cadastrada. Adicione a primeira abaixo.</Vazio>}
+      {escondidas.size > 0 && <Botao className="mb-1.5 w-full" aria-expanded={todas} onClick={() => setTodas((v) => !v)}>{todas ? "Mostrar só as últimas concluídas" : `Abrir mais (${escondidas.size} ${escondidas.size === 1 ? "concluída" : "concluídas"})`}</Botao>}
       <ul className="space-y-1.5">
-        {p.fases.map((f) => (
+        {visiveis.map((f) => (
           <li key={f.id} className="rounded-xl border border-borda bg-white/3">
             <button type="button" className="flex min-h-12 w-full items-center gap-3 px-3 py-2 text-left" aria-expanded={aberta === f.id} onClick={() => setAberta(aberta === f.id ? null : f.id)}>
               <div className="min-w-0 flex-1">
