@@ -21,6 +21,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-03 | Escala Inteligente entrou na página de Links | telas/Aplicativos.tsx |
 | 2026-12-02 | Projetos viram cartões pequenos (2 por linha no celular); tocar abre o projeto; das etapas concluídas aparecem só as 3 últimas | `apps/painel-dev/src/telas/Projetos.tsx` |
 | 2026-12-02 | Ilha do Pixo no topo: mostra a situação dos builds e aceita comandos do próprio painel (situação, falhas, avisos, hoje, atualizar, abrir área). Não roda código nem publica | `apps/painel-dev/src/Ilha.tsx`, `ilha.ts` (teste `teste/ilha.test.mjs`) |
 | 2026-11-30 | App fica entre as barras do Android; Usuários mostra fim do teste, último contato e último uso; Projetos mostra arquivados fora da contagem de builds | `apps/painel-dev/` |

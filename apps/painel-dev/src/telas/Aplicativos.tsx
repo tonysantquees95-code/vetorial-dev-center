@@ -149,6 +149,9 @@ export function LinksDaVenus() {
       { rotulo: "Velox para Windows", detalhe: "Instalador do Velox.", url: `${base}/velox/windows` },
       { rotulo: "Página de download do Velox", detalhe: "Página curta com os dois botões.", url: `${base}/velox`, abrir: true },
     ] },
+    { titulo: "Escala Inteligente", itens: [
+      { rotulo: "Escala Inteligente (versão de teste)", detalhe: "Escala de trabalho no navegador. Os dados ficam só no aparelho de quem usa.", url: `${base}/escala/`, abrir: true },
+    ] },
     { titulo: "Vetorial Drive", itens: [
       { rotulo: "Vetorial Drive para Android", detalhe: "APK dos seus arquivos na nuvem.", url: `${base}/drive/android` },
       { rotulo: "Página de download do Vetorial Drive", detalhe: "Página curta com o botão de baixar.", url: `${base}/drive`, abrir: true },
