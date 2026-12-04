@@ -141,6 +141,10 @@ export function LinksDaVenus() {
       { rotulo: "V-Space para Android", detalhe: "APK do launcher da suíte.", url: `${base}/vspace/android` },
       { rotulo: "Página de download do V-Space", detalhe: "Página curta com o botão.", url: `${base}/vspace`, abrir: true },
     ] },
+    { titulo: "Aetheris", itens: [
+      { rotulo: "Aetheris para Android", detalhe: "APK do RPG de criaturas (em testes).", url: `${base}/aetheris/android` },
+      { rotulo: "Página de download do Aetheris", detalhe: "Página curta com o botão.", url: `${base}/aetheris`, abrir: true },
+    ] },
     { titulo: "Vetogoshi", itens: [
       { rotulo: "Vetogoshi para Android", detalhe: "APK do bichinho virtual.", url: `${base}/vetogoshi/android` },
       { rotulo: "Página de download do Vetogoshi", detalhe: "Página curta com o botão.", url: `${base}/vetogoshi`, abrir: true },

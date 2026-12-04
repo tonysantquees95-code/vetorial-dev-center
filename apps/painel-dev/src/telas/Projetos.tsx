@@ -175,6 +175,7 @@ function destinos(id: string, site: string): Partial<Record<Plataforma, Destino>
     case "vexperyon": return { android: { tipo: "app", app: "vexperyon-android" }, windows: { tipo: "app", app: "vexperyon-windows" }, web: { tipo: "site", url: `${site}/vexperyon`, rotulo: "Painel de testes (web)" } };
     case "vyntem": return { android: { tipo: "app", app: "vyntem-android" }, windows: { tipo: "app", app: "vyntem-windows" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
     case "vspace": return { android: { tipo: "app", app: "vspace-android" }, windows: { tipo: "breve" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
+    case "aetheris": return { android: { tipo: "app", app: "aetheris-android" }, windows: { tipo: "breve" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
     case "vetogoshi": return { android: { tipo: "app", app: "vetogoshi-android" }, windows: { tipo: "breve" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
     case "drive": return { android: { tipo: "app", app: "drive-android" }, windows: { tipo: "breve" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
     case "voxix": return { android: { tipo: "app", app: "voxix-android" }, windows: { tipo: "app", app: "voxix-windows" }, web: { tipo: "site", url: `${site}/voxix-app/` }, ios: { tipo: "site", url: `${site}/voxix-app/`, nota: "No Safari: Compartilhar › Adicionar à Tela de Início" } };
