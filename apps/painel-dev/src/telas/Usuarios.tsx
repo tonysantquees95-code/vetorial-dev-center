@@ -7,7 +7,7 @@ import { useBusca } from "../hooks";
 import { haQuanto } from "../logica";
 import { Aviso, Botao, BotaoConfirmar, Cartao, Carregando, Indicador, Selo, Vazio } from "../ui";
 
-const NOME_DO_APP: Record<string, string> = { venus: "Vênus", vindex: "Vindex", vortex: "Vortex", vyntem: "Vyntem", velox: "Velox", drive: "Vetorial Drive", voxix: "Voxix" };
+const NOME_DO_APP: Record<string, string> = { venus: "Vênus", vindex: "Vindex", vortex: "Vortex", vyntem: "Vyntem", velox: "Velox", drive: "Vetorial Drive", voxix: "Voxix", brazzuca: "Brazzuca" };
 const SITUACAO: Record<UsuarioDoPainel["situacao"], { rotulo: string; tom: "ok" | "aviso" | "neutro" }> = {
   admin: { rotulo: "Administrador · ilimitado", tom: "ok" }, testador: { rotulo: "Testador · grátis sem prazo", tom: "ok" }, pagante: { rotulo: "Pagante", tom: "ok" }, cortesia: { rotulo: "Cortesia da Vênus", tom: "ok" }, teste: { rotulo: "Em teste grátis", tom: "aviso" }, gratis: { rotulo: "Só produtos grátis", tom: "neutro" },
 };

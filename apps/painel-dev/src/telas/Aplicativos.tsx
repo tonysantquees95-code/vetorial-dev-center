@@ -145,6 +145,10 @@ export function LinksDaVenus() {
       { rotulo: "Aetheris para Android", detalhe: "APK do RPG de criaturas (em testes).", url: `${base}/aetheris/android` },
       { rotulo: "Página de download do Aetheris", detalhe: "Página curta com o botão.", url: `${base}/aetheris`, abrir: true },
     ] },
+    { titulo: "Brazzuca", itens: [
+      { rotulo: "Brazzuca para Android", detalhe: "APK dos jogos de mesa.", url: `${base}/brazzuca/android` },
+      { rotulo: "Brazzuca (web e iPhone)", detalhe: "Joga no navegador. Dá para instalar na tela inicial.", url: `${base}/brazzuca/`, abrir: true },
+    ] },
     { titulo: "Vetogoshi", itens: [
       { rotulo: "Vetogoshi para Android", detalhe: "APK do bichinho virtual.", url: `${base}/vetogoshi/android` },
       { rotulo: "Página de download do Vetogoshi", detalhe: "Página curta com o botão.", url: `${base}/vetogoshi`, abrir: true },
