@@ -115,23 +115,23 @@ export function LinksDaVenus() {
       { rotulo: "Valeny AI para Windows", detalhe: "Instalador: abra no computador.", url: `${base}/venus/windows` },
       { rotulo: "Página de download da Valeny AI", detalhe: "Uma página curta com todos os botões, boa para mandar a clientes.", url: `${base}/venus`, abrir: true },
     ] },
-    { titulo: "Vindexial", itens: [
-      { rotulo: "Vindexial para Android", detalhe: "APK do otimizador e organizador.", url: `${base}/vindex/android` },
-      { rotulo: "Vindexial para Windows", detalhe: "Instalador do Vindexial.", url: `${base}/vindex/windows` },
-      { rotulo: "Vindexial para Linux", detalhe: "Pacote .deb (Mint, Ubuntu).", url: `${base}/vindex/linux` },
-      { rotulo: "Página de download do Vindexial", detalhe: "Página curta com os três botões.", url: `${base}/vindex`, abrir: true },
+    { titulo: "Vlop Clean", itens: [
+      { rotulo: "Vlop Clean para Android", detalhe: "APK do otimizador e organizador.", url: `${base}/vindex/android` },
+      { rotulo: "Vlop Clean para Windows", detalhe: "Instalador do Vlop Clean.", url: `${base}/vindex/windows` },
+      { rotulo: "Vlop Clean para Linux", detalhe: "Pacote .deb (Mint, Ubuntu).", url: `${base}/vindex/linux` },
+      { rotulo: "Página de download do Vlop Clean", detalhe: "Página curta com os três botões.", url: `${base}/vindex`, abrir: true },
     ] },
     { titulo: "DeepNux", itens: [
       { rotulo: "DeepNux para Linux", detalhe: "Pacote .deb (Mint, Ubuntu).", url: `${base}/deepnux/linux` },
       { rotulo: "DeepNux para Windows", detalhe: "Instalador do DeepNux.", url: `${base}/deepnux/windows` },
       { rotulo: "Página de download do DeepNux", detalhe: "Página curta com os dois botões.", url: `${base}/deepnux`, abrir: true },
     ] },
-    { titulo: "Vortexial", itens: [
-      { rotulo: "Vortexial para Android", detalhe: "APK da central de jogos retrô.", url: `${base}/vortex/android` },
-      { rotulo: "Vortexial para Windows", detalhe: "Instalador do Vortexial.", url: `${base}/vortex/windows` },
-      { rotulo: "Página de download do Vortexial", detalhe: "Página curta com os dois botões.", url: `${base}/vortex`, abrir: true },
+    { titulo: "RoyalHub", itens: [
+      { rotulo: "RoyalHub para Android", detalhe: "APK da central de jogos retrô.", url: `${base}/vortex/android` },
+      { rotulo: "RoyalHub para Windows", detalhe: "Instalador do RoyalHub.", url: `${base}/vortex/windows` },
+      { rotulo: "Página de download do RoyalHub", detalhe: "Página curta com os dois botões.", url: `${base}/vortex`, abrir: true },
     ] },
-    { titulo: "Voxix (arquivado: agora dentro do Vortexial)", itens: [
+    { titulo: "Voxix (arquivado: agora dentro do RoyalHub)", itens: [
       { rotulo: "Voxix no navegador (iPhone)", detalhe: "Para iPhone e qualquer navegador. No Safari: Compartilhar › Adicionar à Tela de Início.", url: `${base}/voxix-app/`, abrir: true },
       { rotulo: "Voxix para Android", detalhe: "APK do chat para gamers.", url: `${base}/voxix/android` },
       { rotulo: "Voxix para Windows", detalhe: "Instalador do Voxix.", url: `${base}/voxix/windows` },

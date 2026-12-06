@@ -264,10 +264,10 @@ function CartaoHardware() {
     }
   }
   return (
-    <Cartao titulo="Bateria e hardware" descricao="Os dados do Vindex chegam pelo servidor quando ele envia a telemetria. Enquanto isso, aparece a leitura deste aparelho.">
+    <Cartao titulo="Bateria e hardware" descricao="Os dados do Vlop Clean chegam pelo servidor quando ele envia a telemetria. Enquanto isso, aparece a leitura deste aparelho.">
       {erro && <div className="mb-2"><Aviso>{erro}</Aviso></div>}
-      {fresco && vindex ? <Leitura titulo="Vindex" t={vindex} /> : <p className="mb-3 text-xs text-aviso">{vindex ? `Última leitura do Vindex ${haQuanto(vindex.atualizado)}.` : "O Vindex ainda não enviou telemetria."}</p>}
-      {!fresco && vindex && <Leitura titulo="Vindex (antiga)" t={vindex} />}
+      {fresco && vindex ? <Leitura titulo="Vlop Clean" t={vindex} /> : <p className="mb-3 text-xs text-aviso">{vindex ? `Última leitura do Vlop Clean ${haQuanto(vindex.atualizado)}.` : "O Vlop Clean ainda não enviou telemetria."}</p>}
+      {!fresco && vindex && <Leitura titulo="Vlop Clean (antiga)" t={vindex} />}
       {local && <Leitura titulo="Este aparelho" t={{ origem: "dev", atualizado: Date.now(), ...local }} />}
       <div className="mt-3 flex flex-wrap items-center gap-2"><Botao onClick={() => void enviar()} disabled={!local}>Enviar leitura ao servidor</Botao>{msg && <span className="text-xs text-suave" role="status">{msg}</span>}</div>
     </Cartao>
