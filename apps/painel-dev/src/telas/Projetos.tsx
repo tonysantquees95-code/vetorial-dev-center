@@ -153,7 +153,7 @@ const Mini = ({ rotulo, valor }: { rotulo: string; valor: string }) => (
 
 type Destino = { tipo: "app"; app: string } | { tipo: "site"; url: string; nota?: string; rotulo?: string } | { tipo: "breve" };
 type Plataforma = "android" | "windows" | "mac" | "web" | "ios" | "vitrine";
-const ROTULOS: Record<Plataforma, string> = { android: "Android", windows: "Windows", mac: "Mac", web: "Versão web", ios: "iOS", vitrine: "Vênus Vitrine" };
+const ROTULOS: Record<Plataforma, string> = { android: "Android", windows: "Windows", mac: "Mac", web: "Versão web", ios: "iOS", vitrine: "Mayvis Vitrine" };
 
 /** Plataforma do aparelho que está usando o painel: o botão dela vem primeiro (num PC, baixar o APK não serve para nada). */
 function plataformaAtual(): Plataforma | undefined {

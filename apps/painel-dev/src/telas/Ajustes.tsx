@@ -232,7 +232,7 @@ function CartaoEscuta() {
     }
   }
   return (
-    <Cartao titulo="Escuta contínua" descricao="Chave de liberação da escuta em segundo plano da Vênus. Com ela ligada, o Android mostra o indicador de microfone enquanto escuta.">
+    <Cartao titulo="Escuta contínua" descricao="Chave de liberação da escuta em segundo plano da Mayvis AI. Com ela ligada, o Android mostra o indicador de microfone enquanto escuta.">
       {(erro || msg) && <div className="mb-2"><Aviso tom="erro">{msg || erro}</Aviso></div>}
       <div className="flex items-center justify-between gap-3 rounded-xl border border-borda bg-white/3 px-3 py-2.5">
         <div className="text-sm">Liberar escuta contínua<div className="text-xs text-suave">{dado ? (dado.escutaContinua ? "Liberada para os aparelhos." : "Bloqueada: só escuta com o app aberto.") : "carregando…"}</div></div>

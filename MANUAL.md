@@ -21,6 +21,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-06 | Textos do painel: "Vênus" vira "Mayvis AI" e "Vênus Vitrine" vira "Mayvis Vitrine" | `apps/painel-dev/src/telas/*` |
 | 2026-12-06 | Links: Valeny AI vira Mayvis AI; saem Voxix, V-Space e Vexperyon da página de Links (não são mais usados como apps soltos) | `apps/painel-dev/src/telas/Aplicativos.tsx` |
 | 2026-12-06 | Nomes visíveis trocados no Painel Dev: Vindexial → Vlop Clean, Vortexial → RoyalHub (links de download e telas) | `apps/painel-dev/src/telas/` |
 | 2026-12-05 | Brazzuca entrou em Projetos, Links e Usuários | telas/Projetos.tsx, telas/Aplicativos.tsx, telas/Usuarios.tsx |

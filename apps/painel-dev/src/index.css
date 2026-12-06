@@ -37,7 +37,7 @@ button { cursor: pointer; }
 .rolagem-x::-webkit-scrollbar { display: none; }
 input[type="range"] { accent-color: var(--color-ciano); }
 
-/* V vivo: pulsa devagar, como o orbe da Vênus */
+/* V vivo: pulsa devagar, como o orbe da Mayvis AI */
 .logo-vivo { object-fit: contain; animation: vivo 4.8s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(236, 111, 214, .45)); }
 .logo-vivo-brilho { transform-origin: 50% 48%; animation: brilho 4.8s ease-in-out infinite; }
 @keyframes vivo { 0%, 100% { transform: scale(0.97); } 50% { transform: scale(1.05); } }

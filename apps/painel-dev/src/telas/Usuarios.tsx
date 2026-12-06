@@ -7,9 +7,9 @@ import { useBusca } from "../hooks";
 import { haQuanto } from "../logica";
 import { Aviso, Botao, BotaoConfirmar, Cartao, Carregando, Indicador, Selo, Vazio } from "../ui";
 
-const NOME_DO_APP: Record<string, string> = { venus: "Vênus", vindex: "Vlop Clean", vortex: "RoyalHub", vyntem: "Vyntem", velox: "Velox", drive: "Vetorial Drive", voxix: "Voxix", brazzuca: "Brazzuca" };
+const NOME_DO_APP: Record<string, string> = { venus: "Mayvis AI", vindex: "Vlop Clean", vortex: "RoyalHub", vyntem: "Vyntem", velox: "Velox", drive: "Vetorial Drive", voxix: "Voxix", brazzuca: "Brazzuca" };
 const SITUACAO: Record<UsuarioDoPainel["situacao"], { rotulo: string; tom: "ok" | "aviso" | "neutro" }> = {
-  admin: { rotulo: "Administrador · ilimitado", tom: "ok" }, testador: { rotulo: "Testador · grátis sem prazo", tom: "ok" }, pagante: { rotulo: "Pagante", tom: "ok" }, cortesia: { rotulo: "Cortesia da Vênus", tom: "ok" }, teste: { rotulo: "Em teste grátis", tom: "aviso" }, gratis: { rotulo: "Só produtos grátis", tom: "neutro" },
+  admin: { rotulo: "Administrador · ilimitado", tom: "ok" }, testador: { rotulo: "Testador · grátis sem prazo", tom: "ok" }, pagante: { rotulo: "Pagante", tom: "ok" }, cortesia: { rotulo: "Cortesia da Mayvis AI", tom: "ok" }, teste: { rotulo: "Em teste grátis", tom: "aviso" }, gratis: { rotulo: "Só produtos grátis", tom: "neutro" },
 };
 type Filtro = "todos" | "pagantes" | "cortesia" | "teste" | "gratis" | "agora";
 const dataBR = (ms: number) => new Date(ms).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
@@ -93,7 +93,7 @@ function Usuario({ u, apps, aoEncerrar, aoBloquear, aoExcluir, aoRemoverAparelho
         {u.admin ? "Sem teste nem plano: o administrador usa tudo, sem limites · " : u.pagante && u.pacote ? `Plano ${u.pacote} · ` : ""}entrou {haQuanto(u.criado)}{u.recuperacao ? "" : " · sem recuperação de senha"}
       </p>
       {(u.situacao === "gratis" || u.situacao === "teste") && !!u.testeAte && (
-        <p className="num mb-3 text-sm">{u.testeAte > Date.now() ? "Teste da Vênus vai até" : "Sem teste ativo desde"} {dataHoraBR(u.testeAte)}</p>
+        <p className="num mb-3 text-sm">{u.testeAte > Date.now() ? "Teste da Mayvis AI vai até" : "Sem teste ativo desde"} {dataHoraBR(u.testeAte)}</p>
       )}
       {usados.length === 0 ? <p className="text-xs text-suave">Ainda não vinculou nenhum aparelho.</p> : (
         <ul className="space-y-1.5">
@@ -136,12 +136,12 @@ function Usuario({ u, apps, aoEncerrar, aoBloquear, aoExcluir, aoRemoverAparelho
         <div className="mt-3 space-y-2 border-t border-borda pt-3">
           {u.situacao === "cortesia" ? (
             <>
-              <p className="num text-sm text-ok">Vênus liberada até {dataBR(u.ativoAte)}</p>
+              <p className="num text-sm text-ok">Mayvis AI liberada até {dataBR(u.ativoAte)}</p>
               <BotaoConfirmar rotulo="Retirar cortesia" confirmacao="Confirmar retirada" aoConfirmar={() => aoCortesia(u.id, false)} />
             </>
           ) : (
             <>
-              <p className="break-all text-xs text-suave">Depois de receber o pagamento, libere a Vênus para <span className="text-texto">{u.email}</span>. Uma vez por conta, sem cobrança automática.</p>
+              <p className="break-all text-xs text-suave">Depois de receber o pagamento, libere a Mayvis AI para <span className="text-texto">{u.email}</span>. Uma vez por conta, sem cobrança automática.</p>
               <BotaoLiberar aoConfirmar={() => aoCortesia(u.id, true)} />
             </>
           )}
@@ -195,5 +195,5 @@ function BotaoLiberar({ aoConfirmar }: { aoConfirmar: () => void }) {
       <Botao variante="primario" onClick={() => { setPedindo(false); aoConfirmar(); }}>Confirmar 60 dias</Botao>
       <Botao onClick={() => setPedindo(false)}>Cancelar</Botao>
     </div>
-  ) : <Botao onClick={() => setPedindo(true)}>Liberar 60 dias de Vênus</Botao>;
+  ) : <Botao onClick={() => setPedindo(true)}>Liberar 60 dias de Mayvis AI</Botao>;
 }

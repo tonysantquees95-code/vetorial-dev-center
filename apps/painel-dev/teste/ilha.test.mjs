@@ -6,7 +6,7 @@ import { responder, situacao } from "../src/ilha.ts";
 const p = (nome, estadoBuild, extra = {}) => ({ id: nome, nome, estadoBuild, conectado: true, builds: [], ...extra });
 const painel = (...projetos) => ({ projetos });
 const areas = [{ id: "projetos", rotulo: "Projetos" }, { id: "links", rotulo: "Links e atalhos" }, { id: "cofre", rotulo: "Cofre" }];
-const ctx = (x = {}) => ({ painel: painel(p("Vênus", "ok")), alertas: { novos: 0, alertas: [] }, hoje: [], areas, ...x });
+const ctx = (x = {}) => ({ painel: painel(p("Mayvis AI", "ok")), alertas: { novos: 0, alertas: [] }, hoje: [], areas, ...x });
 
 test("situação: falha vence rodando, e nunca diz tudo certo sem leitura", () => {
   assert.equal(situacao(null).humor, "dormindo");
