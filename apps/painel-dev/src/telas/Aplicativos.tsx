@@ -109,11 +109,11 @@ export function LinksDaVenus() {
     { titulo: "Minha conta", itens: [
       { rotulo: "Minha conta (Vetorial ID)", detalhe: "Assinatura, pacotes, aparelhos e downloads.", url: `${base}/conta.html`, abrir: true },
     ] },
-    { titulo: "Valeny AI", itens: [
-      { rotulo: "Valeny AI no navegador (iPhone)", detalhe: "Para iPhone e qualquer navegador. No Safari: Compartilhar › Adicionar à Tela de Início.", url: `${base}/app/`, abrir: true },
-      { rotulo: "Valeny AI para Android", detalhe: "APK: baixe e toque no arquivo para instalar.", url: `${base}/venus/android` },
-      { rotulo: "Valeny AI para Windows", detalhe: "Instalador: abra no computador.", url: `${base}/venus/windows` },
-      { rotulo: "Página de download da Valeny AI", detalhe: "Uma página curta com todos os botões, boa para mandar a clientes.", url: `${base}/venus`, abrir: true },
+    { titulo: "Mayvis AI", itens: [
+      { rotulo: "Mayvis AI no navegador (iPhone)", detalhe: "Para iPhone e qualquer navegador. No Safari: Compartilhar › Adicionar à Tela de Início.", url: `${base}/app/`, abrir: true },
+      { rotulo: "Mayvis AI para Android", detalhe: "APK: baixe e toque no arquivo para instalar.", url: `${base}/venus/android` },
+      { rotulo: "Mayvis AI para Windows", detalhe: "Instalador: abra no computador.", url: `${base}/venus/windows` },
+      { rotulo: "Página de download da Mayvis AI", detalhe: "Uma página curta com todos os botões, boa para mandar a clientes.", url: `${base}/venus`, abrir: true },
     ] },
     { titulo: "Vlop Clean", itens: [
       { rotulo: "Vlop Clean para Android", detalhe: "APK do otimizador e organizador.", url: `${base}/vindex/android` },
@@ -130,16 +130,6 @@ export function LinksDaVenus() {
       { rotulo: "RoyalHub para Android", detalhe: "APK da central de jogos retrô.", url: `${base}/vortex/android` },
       { rotulo: "RoyalHub para Windows", detalhe: "Instalador do RoyalHub.", url: `${base}/vortex/windows` },
       { rotulo: "Página de download do RoyalHub", detalhe: "Página curta com os dois botões.", url: `${base}/vortex`, abrir: true },
-    ] },
-    { titulo: "Voxix (arquivado: agora dentro do RoyalHub)", itens: [
-      { rotulo: "Voxix no navegador (iPhone)", detalhe: "Para iPhone e qualquer navegador. No Safari: Compartilhar › Adicionar à Tela de Início.", url: `${base}/voxix-app/`, abrir: true },
-      { rotulo: "Voxix para Android", detalhe: "APK do chat para gamers.", url: `${base}/voxix/android` },
-      { rotulo: "Voxix para Windows", detalhe: "Instalador do Voxix.", url: `${base}/voxix/windows` },
-      { rotulo: "Página de download do Voxix", detalhe: "Página curta do Voxix (por enquanto, “em breve”).", url: `${base}/voxix`, abrir: true },
-    ] },
-    { titulo: "V-Space Launcher (arquivado)", itens: [
-      { rotulo: "V-Space para Android", detalhe: "APK do launcher da suíte.", url: `${base}/vspace/android` },
-      { rotulo: "Página de download do V-Space", detalhe: "Página curta com o botão.", url: `${base}/vspace`, abrir: true },
     ] },
     { titulo: "Aetheris", itens: [
       { rotulo: "Aetheris para Android", detalhe: "APK do RPG de criaturas (em testes).", url: `${base}/aetheris/android` },
@@ -169,11 +159,6 @@ export function LinksDaVenus() {
     { titulo: "Vetorial Drive", itens: [
       { rotulo: "Vetorial Drive para Android", detalhe: "APK dos seus arquivos na nuvem.", url: `${base}/drive/android` },
       { rotulo: "Página de download do Vetorial Drive", detalhe: "Página curta com o botão de baixar.", url: `${base}/drive`, abrir: true },
-    ] },
-    { titulo: "Vexperyon", itens: [
-      { rotulo: "Vexperyon para Android", detalhe: "APK do painel de testes na nuvem.", url: `${base}/vexperyon/android` },
-      { rotulo: "Vexperyon para Windows", detalhe: "Instalador do Vexperyon.", url: `${base}/vexperyon/windows` },
-      { rotulo: "Vexperyon (web)", detalhe: "Painel de testes no navegador. Só o administrador entra.", url: `${base}/vexperyon`, abrir: true },
     ] },
     { titulo: "Administração", itens: [
       { rotulo: "Painel Dev para Android", detalhe: "APK do painel de administrador.", url: `${base}/paineldev/android` },
@@ -214,7 +199,7 @@ export function LinksDaVenus() {
           </section>
         ))}
         {msg && <p className="break-all text-xs text-suave" role="status">{msg}</p>}
-        <p className="text-xs text-suave">Se um download ainda não aparecer, a primeira versão está sendo gerada. A Valeny AI web só aparece depois que o servidor for publicado com ela.</p>
+        <p className="text-xs text-suave">Se um download ainda não aparecer, a primeira versão está sendo gerada. A Mayvis AI web só aparece depois que o servidor for publicado com ela.</p>
       </div>
     </Cartao>
   );
