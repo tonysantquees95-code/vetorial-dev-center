@@ -160,7 +160,8 @@ export function LinksDaVenus() {
       { rotulo: "Página de download do 15 Browser", detalhe: "Página curta com os botões de baixar.", url: `${base}/velox`, abrir: true },
     ] },
     { titulo: "DroidNux", itens: [
-      { rotulo: "DroidNux para Android (instalador)", detalhe: "Desktop Linux no celular. Baixe o APK na página de versões do GitHub (procure \"DroidNux (app Android)\").", url: "https://github.com/tonysantquees95-code/Droidnux/releases", abrir: true },
+      { rotulo: "DroidNux para Android (APK)", detalhe: "Instalador guiado do desktop Linux no celular (Termux, Termux:X11 e atalho).", url: "https://github.com/tonysantquees95-code/Droidnux/releases/download/apk-latest/DroidNux.apk" },
+      { rotulo: "DroidNux (versões e comando de instalação)", detalhe: "Página do projeto no GitHub, com o README e as versões.", url: "https://github.com/tonysantquees95-code/Droidnux", abrir: true },
     ] },
     { titulo: "Escala Inteligente", itens: [
       { rotulo: "Escala Inteligente (versão de teste)", detalhe: "Escala de trabalho no navegador. Os dados ficam só no aparelho de quem usa.", url: `${base}/escala/`, abrir: true },
