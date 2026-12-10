@@ -153,10 +153,11 @@ export function LinksDaVenus() {
       { rotulo: "Vyntenial para Windows", detalhe: "Instalador do Vyntenial.", url: `${base}/vyntem/windows` },
       { rotulo: "Página de download do Vyntenial", detalhe: "Página curta com os dois botões.", url: `${base}/vyntem`, abrir: true },
     ] },
-    { titulo: "Vixial", itens: [
-      { rotulo: "Vixial para Android", detalhe: "APK da busca e central gamer.", url: `${base}/velox/android` },
-      { rotulo: "Vixial para Windows", detalhe: "Instalador do Vixial.", url: `${base}/velox/windows` },
-      { rotulo: "Página de download do Vixial", detalhe: "Página curta com os dois botões.", url: `${base}/velox`, abrir: true },
+    { titulo: "15 Browser", itens: [
+      { rotulo: "15 Browser para Android", detalhe: "APK do navegador (busca e central gamer).", url: `${base}/velox/android` },
+      { rotulo: "15 Browser para Windows", detalhe: "Instalador do 15 Browser.", url: `${base}/velox/windows` },
+      { rotulo: "15 Browser para Linux", detalhe: "AppImage e pacote .deb, na página de versões do GitHub (procure \"15 Browser para Linux\").", url: "https://github.com/tonysantquees95-code/Velox-gaming-search/releases", abrir: true },
+      { rotulo: "Página de download do 15 Browser", detalhe: "Página curta com os botões de baixar.", url: `${base}/velox`, abrir: true },
     ] },
     { titulo: "Escala Inteligente", itens: [
       { rotulo: "Escala Inteligente (versão de teste)", detalhe: "Escala de trabalho no navegador. Os dados ficam só no aparelho de quem usa.", url: `${base}/escala/`, abrir: true },

@@ -7,6 +7,7 @@ import { join, relative, sep } from "node:path";
 
 const RAIZ = join(import.meta.dirname, "../../..");
 const PROIBIDOS = [
+  ["Vixial", "15 Browser"],
   ["Valeny", "Mayvis AI"], ["Valenial", "Mayvis AI"], ["Vindexial", "Vlop Clean"], ["Vortexial", "RoyalHub"],
   ["Vindex PDF", "PDFácil (site) ou PDF (dentro dos apps)"], ["Vênus Vitrine", "Mayvis Vitrine"], ["Venus Vitrine", "Mayvis Vitrine"],
   ["Mayvis AI Vitrine", "Mayvis Vitrine"], ["Hyperion", "RoyalHub"], ["Valen Robô", "Mayvis Robô"], ["PDFÃ", "PDFácil (acento quebrado)"],
