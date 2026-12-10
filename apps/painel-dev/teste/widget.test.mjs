@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { manifestoComPixo } from "../android-widget/aplicar.mjs";
+import { manifestoComCompartilhar, manifestoComPixo } from "../android-widget/aplicar.mjs";
 
 const W = fileURLToPath(new URL("../android-widget/", import.meta.url));
 const ler = (c) => readFileSync(join(W, c), "utf8");
@@ -49,4 +49,22 @@ test("widget: o manifesto leva a permissão que o agendamento com internet exige
   assert.equal(x.split("android.permission.ACCESS_NETWORK_STATE").length, 2);
   assert.ok(x.indexOf("ACCESS_NETWORK_STATE") < x.indexOf("<application"));
   assert.equal(manifestoComPixo(x), x);
+});
+
+test("compartilhar: o app aparece como Enviar ao DeepNux, aceita texto e arquivos e entra uma vez só", () => {
+  const base = '<manifest><application><activity android:name="com.vetorialtech.venus.dev.MainActivity" android:exported="true"></activity></application></manifest>';
+  const x = manifestoComCompartilhar(base);
+  assert.ok(x.includes('android:label="Enviar ao DeepNux"') && x.includes('android:targetActivity="com.vetorialtech.venus.dev.MainActivity"'));
+  for (const a of ["android.intent.action.SEND\"", "android.intent.action.SEND_MULTIPLE"]) assert.ok(x.includes(a), a);
+  assert.ok(x.includes('android:mimeType="text/plain"') && x.includes('android:mimeType="*/*"'));
+  assert.equal(x.split("<activity-alias").length, 2);
+  assert.equal(manifestoComCompartilhar(x), x);
+  assert.throws(() => manifestoComCompartilhar("<manifest><application></application></manifest>"));
+});
+
+test("compartilhar: o plugin e a MainActivity estão ligados", () => {
+  const j = (n) => ler(`java/com/vetorialtech/venus/dev/${n}.java`);
+  assert.match(j("CompartilharPlugin"), /@CapacitorPlugin\(name = "Compartilhar"\)/);
+  assert.match(j("MainActivity"), /registerPlugin\(CompartilharPlugin\.class\)/);
+  assert.equal(j("MainActivity").split("CompartilharPlugin.guardar(").length, 3);
 });

@@ -27,12 +27,34 @@ export function manifestoComPixo(x) {
   return comRede.replace("</application>", `${COMPONENTES}    </application>`);
 }
 
+// "Compartilhar" do Android: um apelido da tela principal, com nome próprio, que aparece na lista de compartilhar como "Enviar ao DeepNux".
+// Aceita texto, link e arquivos (um ou vários). O apelido precisa de exported="true" para outros apps o enxergarem; só recebe o que é compartilhado.
+export function manifestoComCompartilhar(x) {
+  if (x.includes(".EnviarAoDeepNux")) return x;
+  const atividade = x.match(/<activity\b[^>]*android:name="([^"]*MainActivity)"/);
+  if (!atividade || !x.includes("</application>")) throw new Error("AndroidManifest.xml sem a MainActivity");
+  const filtros = ["android.intent.action.SEND|text/plain", "android.intent.action.SEND|*/*", "android.intent.action.SEND_MULTIPLE|*/*"].map((f) => {
+    const [acao, tipo] = f.split("|");
+    return `            <intent-filter>
+                <action android:name="${acao}" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="${tipo}" />
+            </intent-filter>`;
+  }).join("\n");
+  const apelido = `
+        <activity-alias android:name=".EnviarAoDeepNux" android:targetActivity="${atividade[1]}" android:label="Enviar ao DeepNux" android:icon="@mipmap/ic_launcher" android:exported="true">
+${filtros}
+        </activity-alias>
+`;
+  return x.replace("</application>", `${apelido}    </application>`);
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const manifesto = join(principal, "AndroidManifest.xml");
-  const novo = manifestoComPixo(readFileSync(manifesto, "utf8"));
+  const novo = manifestoComCompartilhar(manifestoComPixo(readFileSync(manifesto, "utf8")));
   rmSync(join(principal, "java/com/vetorialtech/venus/dev/MainActivity.java"), { force: true });
   cpSync(join(aqui, "java"), join(principal, "java"), { recursive: true });
   cpSync(join(aqui, "res"), join(principal, "res"), { recursive: true });
   writeFileSync(manifesto, novo);
-  console.log("Widget do Pixo aplicado em", principal);
+  console.log("Widget do Pixo e Compartilhar aplicados em", principal);
 }

@@ -8,6 +8,7 @@ import { Usuarios } from "./telas/Usuarios";
 import { Feedback } from "./telas/Feedback";
 import { FaixaDeAvisos } from "./telas/Avisos";
 import { Ferramentas } from "./telas/Ferramentas";
+import { AvisoDeEnvio, EnviarDeepNux } from "./telas/EnviarDeepNux";
 import { Login } from "./telas/Login";
 import { Projetos } from "./telas/Projetos";
 import { Trafego } from "./telas/Trafego";
@@ -71,6 +72,7 @@ function BotaoAtualizar({ className = "" }: { className?: string }) {
 const ABAS = [
   { id: "projetos", rotulo: "Projetos", detalhe: "Builds, versões e downloads", icone: "pasta", tela: Projetos },
   { id: "links", rotulo: "Links e atalhos", detalhe: "Sites, downloads e páginas", icone: "link", tela: Links },
+  { id: "enviar", rotulo: "Enviar ao DeepNux", detalhe: "Textos, links e arquivos", icone: "enviar", tela: EnviarDeepNux },
   { id: "bi", rotulo: "BI", detalhe: "Números e gráficos", icone: "grafico", tela: Bi },
   { id: "ferramentas", rotulo: "Funções", detalhe: "IA e automações", icone: "chip", tela: Ferramentas },
   { id: "trafego", rotulo: "Tráfego", detalhe: "Uso e atividade", icone: "pulso", tela: Trafego },
@@ -198,6 +200,7 @@ function Painel() {
             </div>
           ) : <ProtegeTela chave={aba}><Atual /></ProtegeTela>}
         </main>
+        <AvisoDeEnvio />
       </div>
       {menu && <Gaveta fechar={() => setMenu(false)}><BarraLateral areas={ABAS} aba={aba} ir={(id) => ir(id as Id)} atalhos={atalhos.map((x) => ({ ...x, fazer: () => { setMenu(false); setTimeout(x.fazer, 150); } }))} email={email ?? ""} recolhida={false} aoFechar={() => setMenu(false)} className="gaveta-aberta relative h-full max-w-full shadow-2xl" /></Gaveta>}
     </div>

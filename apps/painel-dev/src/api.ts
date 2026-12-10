@@ -1,5 +1,6 @@
 import { URL_API, rodandoNoApp } from "@venus/nucleo";
 import { ADMIN_EMAIL_PADRAO, ehAmbiente, normalizarUrl, urlDoAmbiente, URLS_PADRAO, type Ambiente, type UrlsSalvas } from "./logica";
+import type { ListaDaCaixa } from "./entrada";
 
 export class ErroApi extends Error {
   constructor(
@@ -209,6 +210,24 @@ export function criarCliente(base: () => string, token: () => string, aoNegar: (
     cofreBackup: (senha: string, frase: string) => chamar<Record<string, unknown>>("POST", "/dev/cofre/backup", { senha, frase }),
     cofreRestaurar: (senha: string, frase: string, arquivo: unknown) => chamar<{ restauradas: number; jaExistiam: number; invalidas: number }>("POST", "/dev/cofre/restaurar", { senha, frase, arquivo }),
     cofreTrocarSenha: (senha: string, nova: string) => chamar<{ ok: boolean }>("POST", "/dev/cofre/trocar-senha", { senha, nova }),
+    entradaLista: () => chamar<ListaDaCaixa>("GET", "/entrada"),
+    entradaCriar: (nome: string, tipo: string, bytes: number) => chamar<{ id: string; parte: number }>("POST", "/entrada/itens", { nome, tipo, bytes }),
+    entradaConcluir: (id: string) => chamar<{ ok: boolean }>("POST", `/entrada/itens/${encodeURIComponent(id)}/concluir`, {}),
+    entradaApagar: (id: string) => chamar<{ ok: boolean }>("DELETE", `/entrada/itens/${encodeURIComponent(id)}`),
+    // as partes vão como bytes puros (não JSON), por isso não passam pelo chamar()
+    entradaParte: async (id: string, n: number, dados: Uint8Array) => {
+      const b = base();
+      if (!b) throw new ErroApi(0, "sem_endereco", "Esse ambiente ainda não tem endereço. Configure em Ajustes.");
+      let r: Response;
+      try {
+        r = await fetch(`${b}/entrada/itens/${encodeURIComponent(id)}/parte/${n}`, { method: "PUT", headers: { "content-type": "application/octet-stream", ...(token() ? { authorization: `Bearer ${token()}` } : {}) }, body: new Blob([dados as BlobPart]), signal: AbortSignal.timeout(60_000) });
+      } catch { throw new ErroApi(0, "sem_conexao", "Sem conexão com o servidor desse ambiente."); }
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        if (r.status === 401) aoNegar();
+        throw new ErroApi(r.status, d.codigo ?? "erro", d.error ?? "Não consegui enviar uma parte.", d);
+      }
+    },
     apk: (app: string) => chamar<{ app: string; numero: number; tag: string; tamanho: number; url: string }>("GET", `/dev/apk?app=${encodeURIComponent(app)}`),
     config: () => chamar<ConfigDev>("GET", "/dev/config"),
     definirConfig: (chave: string, valor: string | boolean) => chamar<{ ok: boolean }>("PUT", "/dev/config", { chave, valor }),

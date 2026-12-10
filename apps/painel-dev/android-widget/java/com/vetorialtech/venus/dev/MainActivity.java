@@ -17,8 +17,10 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(PixoPlugin.class);
+        registerPlugin(CompartilharPlugin.class);
         super.onCreate(savedInstanceState);
         PixoPlugin.guardarDestino(getIntent());
+        CompartilharPlugin.guardar(getIntent());
         ficarEntreAsBarras();
         // O Capacitor não trata o "voltar" do aparelho: sem isto o app fecha. Aqui ele anda no histórico (abas) e só sai na última tela.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -51,5 +53,6 @@ public class MainActivity extends BridgeActivity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         PixoPlugin.guardarDestino(intent);
+        CompartilharPlugin.guardar(intent);
     }
 }

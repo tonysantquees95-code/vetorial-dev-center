@@ -37,6 +37,7 @@ const respostas = {
   ] },
   "/dev/cache": { exato: true, semantico: true, acertos24h: 5, chamadas24h: 50, taxa: 0.1 },
   "/dev/telemetria": { agora, itens: [] },
+  "/entrada": { itens: [{ id: "a1", nome: "link.txt", tipo: "link", bytes: 40, criado: agora - 120000 }, { id: "a2", nome: "texto.txt", tipo: "texto", bytes: 180, criado: agora - 3600000 }], usado: 220, cota: 104857600, maxArquivo: 26214400, parte: 1048576 },
   "/dev/cofre/estado": { configurado: true, bloqueadoAte: 0, sugeridas: [] },
   "/dev/cofre/listar": { chaves: [], historico: [] },
   "/dev/cofre/backup-estado": { repositorios: ["tonysantquees95-code/Vindex-", "tonysantquees95-code/vortex"], ultimoBackup: 0 },
@@ -54,6 +55,14 @@ export default {
     ["projeto-aberto", "normal", async (p) => { await p.getByRole("button", { name: "Projeto Mayvis AI" }).first().click(); const b = p.getByRole("button", { name: "Abrir mais (2 concluídas)" }).first(); await b.waitFor(); if (await p.getByText("Feita 1", { exact: true }).count()) throw new Error("concluída antiga deveria estar escondida"); await b.click(); await p.getByText("Feita 1", { exact: true }).first().waitFor(); }],
     ["manual-do-app", "normal", async (p) => { await p.getByRole("button", { name: "Projeto Mayvis AI" }).first().click(); await p.getByRole("button", { name: /Manual e movimentações/ }).first().click(); await p.getByText("Últimas movimentações").first().waitFor(); }],
     ["cofre-backup", "normal", async (p) => { await p.evaluate(() => { location.hash = "#/cofre"; }); await p.getByPlaceholder("Senha do cofre").fill("senha-do-cofre-123"); await p.getByRole("button", { name: "Abrir", exact: true }).click(); await p.getByText("Backup das chaves dos APKs").waitFor(); await p.getByText(/2 chave\(s\) guardada/).waitFor(); }],
+    ["enviar-deepnux", "normal", async (p) => {
+      await p.evaluate(() => { location.hash = "#/enviar"; });
+      await p.getByRole("button", { name: "Enviar texto" }).waitFor();
+      await p.getByText("link.txt").first().waitFor();
+      if (!(await p.getByRole("button", { name: "Enviar texto" }).isDisabled())) throw new Error("com o campo vazio, Enviar texto devia estar desligado");
+      await p.getByLabel("Texto ou link").fill("https://vetorial.tech");
+      if (await p.getByRole("button", { name: "Enviar texto" }).isDisabled()) throw new Error("com texto, Enviar texto devia estar ligado");
+    }],
     ["liberar-cortesia", "normal", async (p) => { await p.evaluate(() => { location.hash = "#/usuarios"; }); const b = p.getByRole("button", { name: "Liberar 60 dias de Mayvis AI" }).first(); await b.scrollIntoViewIfNeeded(); await b.click(); await p.getByRole("button", { name: "Confirmar 60 dias" }).waitFor(); }],
     ["pos-venda", "normal", async (p) => { await p.evaluate(() => { location.hash = "#/usuarios"; }); const s = p.getByText("Mensagens de acompanhamento"); await s.scrollIntoViewIfNeeded(); await s.click(); await p.getByRole("button", { name: "Copiar mensagem" }).last().scrollIntoViewIfNeeded(); }],
     // o cartão do Pixo só existe no APK: aqui o aparelho é imitado (ponte nativa de mentira)
