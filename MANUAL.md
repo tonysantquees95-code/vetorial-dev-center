@@ -21,6 +21,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-09 | Botão de Linux nos projetos (Vlop Clean, DeepNux e VibeMusic Hub com .deb e AppImage); VibeMusic Hub na página de Links | `apps/painel-dev/src/telas/Projetos.tsx`, `Aplicativos.tsx` |
 | 2026-12-06 | Teste `nomes.test.mjs`: barra nome antigo em texto visível (roda com os outros testes e na publicação) | `apps/painel-dev/teste/nomes.test.mjs`, `nomes.permitidos.json` |
 | 2026-12-06 | Textos do painel: "Vênus" vira "Mayvis AI" e "Vênus Vitrine" vira "Mayvis Vitrine" | `apps/painel-dev/src/telas/*` |
 | 2026-12-06 | Links: Valeny AI vira Mayvis AI; saem Voxix, V-Space e Vexperyon da página de Links (não são mais usados como apps soltos) | `apps/painel-dev/src/telas/Aplicativos.tsx` |

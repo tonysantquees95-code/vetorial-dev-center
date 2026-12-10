@@ -126,6 +126,11 @@ export function LinksDaVenus() {
       { rotulo: "DeepNux para Windows", detalhe: "Instalador do DeepNux.", url: `${base}/deepnux/windows` },
       { rotulo: "Página de download do DeepNux", detalhe: "Página curta com os dois botões.", url: `${base}/deepnux`, abrir: true },
     ] },
+    { titulo: "VibeMusic Hub", itens: [
+      { rotulo: "VibeMusic Hub para Linux (.deb)", detalhe: "Linux Mint, Ubuntu, Debian: baixe e dê dois cliques.", url: `${base}/vibemusic/linux` },
+      { rotulo: "VibeMusic Hub para Linux (AppImage)", detalhe: "Qualquer distro: permita executar e abra.", url: `${base}/vibemusic/appimage` },
+      { rotulo: "Página de download do VibeMusic Hub", detalhe: "Página curta com os dois botões, boa para mandar a quem usa Linux.", url: `${base}/vibemusic`, abrir: true },
+    ] },
     { titulo: "RoyalHub", itens: [
       { rotulo: "RoyalHub para Android", detalhe: "APK da central de jogos retrô.", url: `${base}/vortex/android` },
       { rotulo: "RoyalHub para Windows", detalhe: "Instalador do RoyalHub.", url: `${base}/vortex/windows` },
