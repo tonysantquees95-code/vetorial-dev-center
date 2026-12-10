@@ -159,6 +159,9 @@ export function LinksDaVenus() {
       { rotulo: "15 Browser para Linux", detalhe: "AppImage e pacote .deb, na página de versões do GitHub (procure \"15 Browser para Linux\").", url: "https://github.com/tonysantquees95-code/Velox-gaming-search/releases", abrir: true },
       { rotulo: "Página de download do 15 Browser", detalhe: "Página curta com os botões de baixar.", url: `${base}/velox`, abrir: true },
     ] },
+    { titulo: "DroidNux", itens: [
+      { rotulo: "DroidNux para Android (instalador)", detalhe: "Desktop Linux no celular. Baixe o APK na página de versões do GitHub (procure \"DroidNux (app Android)\").", url: "https://github.com/tonysantquees95-code/Droidnux/releases", abrir: true },
+    ] },
     { titulo: "Escala Inteligente", itens: [
       { rotulo: "Escala Inteligente (versão de teste)", detalhe: "Escala de trabalho no navegador. Os dados ficam só no aparelho de quem usa.", url: `${base}/escala/`, abrir: true },
     ] },
