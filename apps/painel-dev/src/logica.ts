@@ -6,7 +6,6 @@ export const AMBIENTES: { id: Ambiente; rotulo: string; dica: string }[] = [
   { id: "homologacao", rotulo: "Homologação", dica: "Cópia do servidor para testar antes de publicar." },
   { id: "local", rotulo: "Teste local", dica: "Servidor rodando na sua máquina (wrangler dev)." }
 ];
-export const ADMIN_EMAIL_PADRAO = "vetorialtech.dev@gmail.com";
 
 const REDE_LOCAL = /^(localhost|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+|\[::1\])$/;
 
