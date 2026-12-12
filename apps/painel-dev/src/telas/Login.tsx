@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ADMIN_EMAIL_PADRAO, ErroApi } from "../api";
+import { ErroApi } from "../api";
 import { useApp } from "../estado";
 import { Aviso, Botao, Cartao } from "../ui";
 import { Aplicativos } from "./Aplicativos";
@@ -10,8 +10,11 @@ interface Escolha { tipo: "encerrar" | "remover"; itens: { id: string; titulo: s
 /** Entrada do administrador: Vetorial ID (só o e-mail corporativo passa) e, na primeira vez, o convite do servidor. */
 export function Login() {
   const { api, iniciar, dispositivo } = useApp();
+  // "Primeiro acesso" não fica exposto na tela de login: só aparece com ?primeiro-acesso no endereço
+  // (o convite do servidor continua sendo exigido; isto só tira o alvo da vitrine).
+  const mostrarPrimeiro = typeof location !== "undefined" && new URLSearchParams(location.search).has("primeiro-acesso");
   const [primeiro, setPrimeiro] = useState(false);
-  const [email, setEmail] = useState(ADMIN_EMAIL_PADRAO);
+  const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [senha2, setSenha2] = useState("");
   const [convite, setConvite] = useState("");
@@ -89,9 +92,11 @@ export function Login() {
             {erro && <Aviso tom="erro">{erro}</Aviso>}
             <Botao type="submit" variante="primario" className="w-full" disabled={ocupado}>{ocupado ? "Aguarde…" : primeiro ? "Criar acesso do administrador" : "Entrar"}</Botao>
           </form>
-          <button type="button" className="mt-3 w-full text-center text-sm text-ciano underline-offset-2 hover:underline" onClick={() => { setPrimeiro(!primeiro); setErro(""); }}>
-            {primeiro ? "Já tenho acesso" : "Primeiro acesso (tenho o convite)"}
-          </button>
+          {(mostrarPrimeiro || primeiro) && (
+            <button type="button" className="mt-3 w-full text-center text-sm text-ciano underline-offset-2 hover:underline" onClick={() => { setPrimeiro(!primeiro); setErro(""); }}>
+              {primeiro ? "Já tenho acesso" : "Primeiro acesso (tenho o convite)"}
+            </button>
+          )}
         </Cartao>
       )}
       <Aplicativos />

@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: npm run chaves && npm run test && npm run typecheck
       - name: Teste visual (telas em vários tamanhos)
         run: npm run build && npm run test:visual -w @venus/painel-dev
@@ -74,7 +74,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - name: Preparar o projeto Android
         working-directory: apps/painel-dev
         run: |

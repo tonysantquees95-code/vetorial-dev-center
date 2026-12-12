@@ -1,5 +1,5 @@
 import { URL_API, rodandoNoApp } from "@venus/nucleo";
-import { ADMIN_EMAIL_PADRAO, ehAmbiente, normalizarUrl, urlDoAmbiente, URLS_PADRAO, type Ambiente, type UrlsSalvas } from "./logica";
+import { ehAmbiente, normalizarUrl, urlDoAmbiente, URLS_PADRAO, type Ambiente, type UrlsSalvas } from "./logica";
 import type { ListaDaCaixa } from "./entrada";
 
 export class ErroApi extends Error {
@@ -110,7 +110,7 @@ export function gravarGuardado(g: Guardado) {
 export const PRODUCAO = URL_API;
 export const enderecoAtual = (g: Guardado) => urlDoAmbiente(g.ambiente, g.urls, PRODUCAO);
 export const dispositivoDoPainel = (g: Guardado) => ({ id: g.aparelho, nome: rodandoNoApp() ? "Vetorial Dev (APK)" : "Painel Dev (navegador)", plataforma: rodandoNoApp() ? "android" : "web" });
-export { ADMIN_EMAIL_PADRAO, normalizarUrl };
+export { normalizarUrl };
 
 // ------------------------------------------------------------------ cliente
 export function criarCliente(base: () => string, token: () => string, aoNegar: () => void) {
