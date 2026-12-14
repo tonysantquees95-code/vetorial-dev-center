@@ -5,7 +5,7 @@
 Painel do administrador: builds, versões, avisos, assinaturas, feedback, visitas, cofre e este manual.
 
 ## Onde fica cada coisa
-- `apps/painel-dev/src/telas/`: uma tela por aba (Projetos, Avisos, Assinaturas, Feedback, Visitas, Usuarios, Trafego, Bi, Cofre, Manual...). `api.ts` fala com o servidor. `desktop/`: casca Windows. `legado/`: versão antiga.
+- `apps/painel-dev/src/telas/`: uma tela por aba (Projetos, Avisos, Assinaturas, Feedback, Visitas, Cadastros, Usuarios, Trafego, Bi, Cofre, Manual...). `api.ts` fala com o servidor. `desktop/`: casca Windows. `legado/`: versão antiga.
 - Aviso novo: `TOM`/`NOME` em `telas/Avisos.tsx` + `AlertaDev` em `api.ts` + o servidor gera o tipo.
 - O botão Manual lê o `MANUAL.md` de cada repositório pelo servidor (`/dev/manual`).
 - Fluxo `painel.yml`: gera `dev-1.N`.
@@ -21,6 +21,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-14 | Aba Cadastros (grupo Negócio): funil de cadastro do servidor (`/dev/funil`) com entradas, cadastros, taxa e pagamentos do período (7, 14 ou 30 dias), gráfico por dia e barras por origem (Instagram, Google, WhatsApp...). Só números somados. Cor `neon` passou a existir no tema (a seleção de período de Visitas e o filtro de Usuários não apareciam marcados) | `src/telas/Cadastros.tsx`, `logica.ts` (nomes das origens), `api.ts` (`funil`), `index.css`, `teste-visual/config.mjs` |
 | 2026-12-14 | Pixo da ilha em vetor (`PixoAnimado`, SVG com animação CSS) no lugar dos quadros PNG e da esfera da Mayvis: ok pisca; rodando varre com os olhos, pulsa a antena e tem a faísca girando; falhou balança a cabeça com antena vermelha; dormindo fecha os olhos e solta Zzz. Brilho da borda continua; parado com movimento reduzido | `apps/painel-dev/src/Ilha.tsx`, `PixoAnimado.tsx`, `PixoAnimado.css` |
 | 2026-12-14 | Ilha do Pixo trabalhando: com build rodando, o selo de "trabalhando" da suíte (esfera de pontos da Mayvis AI, ciclo de 1,6 s) entra no lugar do ponto e um brilho ciano corre em volta da borda; parado com "menos movimento" | `apps/painel-dev/src/Ilha.tsx`, `SeloTrabalhando.tsx`, `barra.css` (`.ilha-trabalhando`) |
 | 2026-12-11 | Lote 1 da auditoria: CSP via meta no Painel Dev, login sem e-mail pré-preenchido e sem "Primeiro acesso" exposto (só com `?primeiro-acesso` no endereço), `npm ci` nos jobs com lockfile (desktop ainda sem lockfile próprio) e exportar segredos por OIDC, sem código em input público (exige o servidor do lote 1 no ar antes) | `apps/painel-dev/index.html`, `src/telas/Login.tsx`, `.github/workflows/painel.yml`, `.github/workflows/exportar-segredos.yml` |
