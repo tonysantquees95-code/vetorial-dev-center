@@ -5,22 +5,12 @@ import { useApp } from "./estado";
 import { responder, situacao, SUGESTOES, type Humor } from "./ilha";
 import { relerPendencias, usePendencias } from "./pendencias";
 import type { AlertasDev } from "./api";
-import { SeloTrabalhando } from "./SeloTrabalhando";
+import { PixoAnimado } from "./PixoAnimado";
 
-const QUADROS = import.meta.glob("../android-widget/res/drawable-nodpi/pixo_{ok,rodando,falhou,dormindo}_*.png", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
-const quadrosDe = (h: Humor) => Object.keys(QUADROS).filter((k) => k.includes(`pixo_${h}_`)).sort().map((k) => QUADROS[k]!);
 const COR: Record<Humor, string> = { ok: "bg-ok", rodando: "bg-aviso ponto-vivo", falhou: "bg-erro", dormindo: "bg-suave/60" };
 
 function Pixo({ humor, tam }: { humor: Humor; tam: number }) {
-  const [i, setI] = useState(0);
-  const quadros = quadrosDe(humor);
-  useEffect(() => {
-    setI(0);
-    if (document.documentElement.classList.contains("sem-movimento") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => { if (document.visibilityState === "visible") setI((x) => x + 1); }, 220);
-    return () => clearInterval(t);
-  }, [humor]);
-  return <img src={quadros[i % quadros.length]} alt="" width={tam} height={tam} className="flex-none" draggable={false} />;
+  return <PixoAnimado humor={humor} tam={tam} />;
 }
 
 export function IlhaDoPixo({ areas, ir }: { areas: readonly { id: string; rotulo: string }[]; ir: (id: string) => void }) {
@@ -78,10 +68,8 @@ export function IlhaDoPixo({ areas, ir }: { areas: readonly { id: string; rotulo
         className={`ilha toque flex min-h-10 w-full min-w-0 max-w-xs items-center gap-2 rounded-full py-0.5 pl-1 pr-3 text-left ${s.humor === "rodando" ? "ilha-trabalhando" : ""}`}>
         <Pixo humor={s.humor} tam={34} />
         <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{s.titulo}</span>
-        {/* rodando: o selo de "trabalhando" da suíte (o mesmo da Mayvis AI) no lugar do ponto */}
-        {s.humor === "rodando"
-          ? <SeloTrabalhando tamanho={16} className="text-ciano" />
-          : <span className={`h-2 w-2 flex-none rounded-full ${COR[s.humor]}`} aria-hidden="true" />}
+        {/* rodando: o próprio Pixo trabalha (olhos, antena e faísca) e a borda brilha; sem ponto */}
+        {s.humor !== "rodando" && <span className={`h-2 w-2 flex-none rounded-full ${COR[s.humor]}`} aria-hidden="true" />}
       </button>
       {/* fora do cabeçalho: o vidro dele prenderia a caixa lá dentro */}
       {aberta && createPortal(
