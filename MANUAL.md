@@ -21,6 +21,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-14 | Ilha do Pixo trabalhando: com build rodando, o selo de "trabalhando" da suíte (esfera de pontos da Mayvis AI, ciclo de 1,6 s) entra no lugar do ponto e um brilho ciano corre em volta da borda; parado com "menos movimento" | `apps/painel-dev/src/Ilha.tsx`, `SeloTrabalhando.tsx`, `barra.css` (`.ilha-trabalhando`) |
 | 2026-12-11 | Lote 1 da auditoria: CSP via meta no Painel Dev, login sem e-mail pré-preenchido e sem "Primeiro acesso" exposto (só com `?primeiro-acesso` no endereço), `npm ci` nos jobs com lockfile (desktop ainda sem lockfile próprio) e exportar segredos por OIDC, sem código em input público (exige o servidor do lote 1 no ar antes) | `apps/painel-dev/index.html`, `src/telas/Login.tsx`, `.github/workflows/painel.yml`, `.github/workflows/exportar-segredos.yml` |
 | 2026-12-10 | Lista de downloads: novo grupo DroidNux (APK instalador do desktop Linux no Android, direto da versão apk-latest do GitHub, e página do projeto) | apps/painel-dev/src/telas/Aplicativos.tsx |
 | 2026-12-10 | Lista de downloads: Vixial virou 15 Browser e ganhou o link do Linux (página de versões do GitHub) | apps/painel-dev/src/telas/Aplicativos.tsx |

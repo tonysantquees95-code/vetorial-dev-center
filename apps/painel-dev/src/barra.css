@@ -74,3 +74,14 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .entra-ilha { animation: abre-ilha .22s cubic-bezier(.34, 1.4, .64, 1); transform-origin: 50% 0; }
 @keyframes abre-ilha { from { transform: scale(.7); opacity: .2; } }
 @media (prefers-reduced-motion: reduce) { .entra-ilha { animation: none; } }
+
+/* Ilha trabalhando (padrão da suíte, igual à Mayvis AI): um brilho corre em volta da borda a cada 1,6 s */
+@property --giro-ilha { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.ilha-trabalhando { position: relative; }
+.ilha-trabalhando::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none; color: var(--color-ciano);
+  background: conic-gradient(from var(--giro-ilha), transparent 0 62%, color-mix(in srgb, currentColor 35%, transparent) 78%, currentColor 90%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: giro-ilha 1.6s linear infinite; }
+@keyframes giro-ilha { to { --giro-ilha: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .ilha-trabalhando::before { animation: none; } }
+.sem-movimento .ilha-trabalhando::before { animation: none; }
