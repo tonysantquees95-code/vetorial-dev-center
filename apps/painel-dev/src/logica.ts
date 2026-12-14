@@ -196,3 +196,22 @@ export function ultimoWindows(releases: unknown): { build: number; url: string }
 
 export type Plataforma = "android" | "windows" | "outra";
 export const plataformaDe = (ua: string): Plataforma => (/android/i.test(ua) ? "android" : /windows/i.test(ua) ? "windows" : "outra");
+
+// ------------------------------------------------------------------ funil de cadastro
+const NOMES_DAS_ORIGENS: Record<string, string> = {
+  instagram: "Instagram", google: "Google", whatsapp: "WhatsApp", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube",
+  busca: "Outras buscas", indicacao: "Indicação", direto: "Direto (sem link de origem)", app: "Dentro dos apps", outro: "Outros sites"
+};
+/** Nome que a pessoa entende para a origem guardada no servidor. Origem desconhecida aparece como veio, com a 1ª letra maiúscula. */
+export function nomeDaOrigem(origem: string): string {
+  return NOMES_DAS_ORIGENS[origem] ?? (origem ? origem[0]!.toUpperCase() + origem.slice(1) : "Sem origem");
+}
+/** Taxa em porcentagem com vírgula ("12,5%"); sem entradas, um traço. */
+export function taxaEmTexto(taxa: number | null | undefined): string {
+  return typeof taxa === "number" && Number.isFinite(taxa) ? `${String(taxa).replace(".", ",")}%` : "—";
+}
+/** Mais cadastros primeiro; empate, mais entradas; "outro" e "direto" no fim quando empatam com uma origem nomeada. */
+export function origensOrdenadas<T extends { origem: string; entradas: number; cadastros: number }>(lista: readonly T[]): T[] {
+  const peso = (o: string) => (o === "outro" ? 2 : o === "direto" ? 1 : 0);
+  return [...lista].sort((a, b) => b.cadastros - a.cadastros || b.entradas - a.entradas || peso(a.origem) - peso(b.origem) || a.origem.localeCompare(b.origem));
+}

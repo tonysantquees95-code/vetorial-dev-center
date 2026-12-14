@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizarUrl, urlDoAmbiente, moeda, compacto, bytes, haQuanto, restante, rotuloDia, variacao, pontosDaSerie, caminhoDaLinha, caminhoDaArea, tetoComum, maisPerto, tomDoStatusHttp, tomDoBuild, mesclarTrafego, filtrarTrafego, progressoMedio, ehAmbiente, soma } from "../src/logica.ts";
+import { normalizarUrl, urlDoAmbiente, moeda, compacto, bytes, haQuanto, restante, rotuloDia, variacao, pontosDaSerie, caminhoDaLinha, caminhoDaArea, tetoComum, maisPerto, tomDoStatusHttp, tomDoBuild, mesclarTrafego, filtrarTrafego, progressoMedio, ehAmbiente, soma, nomeDaOrigem, taxaEmTexto, origensOrdenadas } from "../src/logica.ts";
 
 test("normalizarUrl: https por padrão, http só em rede local, sem usuário/senha", () => {
   assert.equal(normalizarUrl("homolog.exemplo.dev/"), "https://homolog.exemplo.dev");
@@ -104,4 +104,15 @@ test("aplicativos: último instalador do Windows", () => {
   ];
   assert.deepEqual(ultimoWindows(r), { build: 9, url: "https://x/9.exe" });
   assert.equal(ultimoWindows([]), null);
+});
+
+test("funil: nomes das origens, taxa com vírgula e ordem por cadastros", () => {
+  assert.equal(nomeDaOrigem("whatsapp"), "WhatsApp");
+  assert.equal(nomeDaOrigem("indicacao"), "Indicação");
+  assert.equal(nomeDaOrigem("novidade"), "Novidade");
+  assert.equal(taxaEmTexto(12.5), "12,5%");
+  assert.equal(taxaEmTexto(0), "0%");
+  assert.equal(taxaEmTexto(null), "—");
+  const o = origensOrdenadas([{ origem: "outro", entradas: 5, cadastros: 1 }, { origem: "google", entradas: 9, cadastros: 1 }, { origem: "instagram", entradas: 3, cadastros: 4 }, { origem: "tiktok", entradas: 5, cadastros: 1 }]);
+  assert.deepEqual(o.map((x) => x.origem), ["instagram", "google", "tiktok", "outro"]);
 });

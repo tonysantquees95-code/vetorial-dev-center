@@ -192,6 +192,7 @@ export function criarCliente(base: () => string, token: () => string, aoNegar: (
     manual: (projeto: string) => chamar<ManualDoProjeto>("GET", `/dev/manual?projeto=${encodeURIComponent(projeto)}`),
     assinaturas: () => chamar<ResumoDeAssinaturas>("GET", "/dev/assinaturas"),
     visitas: (dias = 14) => chamar<VisitasDoSite>("GET", `/dev/visitas?dias=${dias}`),
+    funil: (dias = 7) => chamar<FunilDeCadastro>("GET", `/dev/funil?dias=${dias}`),
     marcarAlertas: (corpo: { id?: number; status?: string; todos?: boolean }) => chamar<{ ok: boolean }>("POST", corpo.id ? `/dev/alertas/${corpo.id}` : "/dev/alertas", corpo),
     feedback: (filtros = "") => chamar<Feedback>("GET", `/dev/feedback${filtros}`),
     marcarFeedback: (id: number, status: string, resposta_dev = "") => chamar<{ ok: boolean }>("POST", `/dev/feedback/${id}`, { status, resposta_dev }),
@@ -264,4 +265,12 @@ export type VisitasDoSite = {
   serie: { dia: string; pessoas: number }[];
   paginas: { pagina: string; visitas: number }[];
   downloads: { app: string; nome: string; total: number; hoje: number }[];
+};
+
+/** Funil de cadastro: entradas no site e cadastros por origem (só números somados), pagamentos do período e a série por dia. */
+export type FunilDeCadastro = {
+  dias: number; desde: string; entradas: number; cadastros: number; pagamentos: number; taxa: number | null;
+  origens: { origem: string; entradas: number; cadastros: number; taxa: number | null }[];
+  /** chega com a versão do servidor que traz o gráfico por dia; antes disso fica ausente */
+  serie?: { dia: string; entradas: number; cadastros: number }[];
 };
