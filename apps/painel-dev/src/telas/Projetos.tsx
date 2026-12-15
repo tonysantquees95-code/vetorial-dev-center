@@ -176,6 +176,7 @@ function destinos(id: string, site: string): Partial<Record<Plataforma, Destino>
     case "vexperyon": return { android: { tipo: "app", app: "vexperyon-android" }, windows: { tipo: "app", app: "vexperyon-windows" }, web: { tipo: "site", url: `${site}/vexperyon`, rotulo: "Painel de testes (web)" } };
     case "vyntem": return { android: { tipo: "app", app: "vyntem-android" }, windows: { tipo: "app", app: "vyntem-windows" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
     case "vynx": return { windows: { tipo: "app", app: "vynx-windows" }, linux: { tipo: "app", app: "vynx-linux" } };
+    case "marvin": return { android: { tipo: "app", app: "marvin-android" }, windows: { tipo: "app", app: "marvin-windows" }, linux: { tipo: "app", app: "marvin-linux" } };
     case "vibemusic": return { linux: { tipo: "app", app: "vibemusic-linux" }, appimage: { tipo: "app", app: "vibemusic-appimage" } };
     case "vspace": return { android: { tipo: "app", app: "vspace-android" }, windows: { tipo: "breve" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
     case "aetheris": return { android: { tipo: "app", app: "aetheris-android" }, windows: { tipo: "breve" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
