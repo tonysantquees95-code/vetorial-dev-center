@@ -115,6 +115,12 @@ export function LinksDaVenus() {
       { rotulo: "Mayvis AI para Windows", detalhe: "Instalador: abra no computador.", url: `${base}/venus/windows` },
       { rotulo: "Página de download da Mayvis AI", detalhe: "Uma página curta com todos os botões, boa para mandar a clientes.", url: `${base}/venus`, abrir: true },
     ] },
+    { titulo: "Marvin", itens: [
+      { rotulo: "Marvin para Android", detalhe: "APK do mordomo pessoal: baixe e toque no arquivo para instalar.", url: `${base}/marvin/android` },
+      { rotulo: "Marvin para Windows", detalhe: "Instalador do Marvin: abra no computador.", url: `${base}/marvin/windows` },
+      { rotulo: "Marvin para Linux", detalhe: "Pacote .deb (Mint, Ubuntu): baixe e dê dois cliques.", url: `${base}/marvin/linux` },
+      { rotulo: "Página de download do Marvin", detalhe: "Página curta com os três botões.", url: `${base}/marvin`, abrir: true },
+    ] },
     { titulo: "Vlop Clean", itens: [
       { rotulo: "Vlop Clean para Android", detalhe: "APK do otimizador e organizador.", url: `${base}/vindex/android` },
       { rotulo: "Vlop Clean para Windows", detalhe: "Instalador do Vlop Clean.", url: `${base}/vindex/windows` },

@@ -21,6 +21,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-15 | Marvin com botões de baixar no cartão do projeto (Android, Windows e Linux) e na página de Links | `src/telas/Projetos.tsx`, `src/telas/Aplicativos.tsx` |
 | 2026-12-14 | Aba Cadastros (grupo Negócio): funil de cadastro do servidor (`/dev/funil`) com entradas, cadastros, taxa e pagamentos do período (7, 14 ou 30 dias), gráfico por dia e barras por origem (Instagram, Google, WhatsApp...). Só números somados. Cor `neon` passou a existir no tema (a seleção de período de Visitas e o filtro de Usuários não apareciam marcados) | `src/telas/Cadastros.tsx`, `logica.ts` (nomes das origens), `api.ts` (`funil`), `index.css`, `teste-visual/config.mjs` |
 | 2026-12-14 | Pixo da ilha em vetor (`PixoAnimado`, SVG com animação CSS) no lugar dos quadros PNG e da esfera da Mayvis: ok pisca; rodando varre com os olhos, pulsa a antena e tem a faísca girando; falhou balança a cabeça com antena vermelha; dormindo fecha os olhos e solta Zzz. Brilho da borda continua; parado com movimento reduzido | `apps/painel-dev/src/Ilha.tsx`, `PixoAnimado.tsx`, `PixoAnimado.css` |
 | 2026-12-14 | Ilha do Pixo trabalhando: com build rodando, o selo de "trabalhando" da suíte (esfera de pontos da Mayvis AI, ciclo de 1,6 s) entra no lugar do ponto e um brilho ciano corre em volta da borda; parado com "menos movimento" | `apps/painel-dev/src/Ilha.tsx`, `SeloTrabalhando.tsx`, `barra.css` (`.ilha-trabalhando`) |
