@@ -177,6 +177,7 @@ function destinos(id: string, site: string): Partial<Record<Plataforma, Destino>
     case "vyntem": return { android: { tipo: "app", app: "vyntem-android" }, windows: { tipo: "app", app: "vyntem-windows" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
     case "vynx": return { windows: { tipo: "app", app: "vynx-windows" }, linux: { tipo: "app", app: "vynx-linux" } };
     case "marvin": return { android: { tipo: "app", app: "marvin-android" }, windows: { tipo: "app", app: "marvin-windows" }, linux: { tipo: "app", app: "marvin-linux" } };
+    case "one": { const one = "https://tonysantquees95-code.github.io/vetorial-one/"; return { web: { tipo: "site", url: one, rotulo: "Abrir o Vetorial One" }, android: { tipo: "site", url: one, nota: "No Chrome: menu ⋮ › Instalar app" }, windows: { tipo: "site", url: one, nota: "No Edge ou Chrome: Instalar este site como aplicativo" }, ios: { tipo: "site", url: one, nota: "No Safari: Compartilhar › Adicionar à Tela de Início" } }; }
     case "vibemusic": return { linux: { tipo: "app", app: "vibemusic-linux" }, appimage: { tipo: "app", app: "vibemusic-appimage" } };
     case "vspace": return { android: { tipo: "app", app: "vspace-android" }, windows: { tipo: "breve" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
     case "aetheris": return { android: { tipo: "app", app: "aetheris-android" }, windows: { tipo: "breve" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
