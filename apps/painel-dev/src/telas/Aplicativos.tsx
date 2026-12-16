@@ -121,6 +121,10 @@ export function LinksDaVenus() {
       { rotulo: "Marvin para Linux", detalhe: "Pacote .deb (Mint, Ubuntu): baixe e dê dois cliques.", url: `${base}/marvin/linux` },
       { rotulo: "Página de download do Marvin", detalhe: "Página curta com os três botões.", url: `${base}/marvin`, abrir: true },
     ] },
+    { titulo: "Vetorial One", itens: [
+      { rotulo: "Abrir o Vetorial One", detalhe: "App web para desenvolvedores, sem instalador. Para instalar: Android, menu ⋮ › Instalar app; iPhone, Safari › Compartilhar › Adicionar à Tela de Início; computador, “Instalar este site como aplicativo”.", url: "https://tonysantquees95-code.github.io/vetorial-one/", abrir: true },
+      { rotulo: "Atalho curto do Vetorial One", detalhe: "Endereço fácil de mandar: leva direto ao app.", url: `${base}/one`, abrir: true },
+    ] },
     { titulo: "Vlop Clean", itens: [
       { rotulo: "Vlop Clean para Android", detalhe: "APK do otimizador e organizador.", url: `${base}/vindex/android` },
       { rotulo: "Vlop Clean para Windows", detalhe: "Instalador do Vlop Clean.", url: `${base}/vindex/windows` },
