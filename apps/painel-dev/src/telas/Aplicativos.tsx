@@ -1,3 +1,4 @@
+import { irPara } from "../deepnux";
 import { useEffect, useState } from "react";
 import { rodandoNoApp } from "@venus/nucleo";
 import { useApp } from "../estado";
@@ -29,7 +30,7 @@ function useUltimas() {
   return v;
 }
 
-const abrir = (url: string) => { window.location.href = url; };
+const abrir = (url: string) => { irPara(url); };
 
 /** Faixa de atualização: aparece sozinha dentro do APK quando há versão mais nova (o site/PWA já se atualiza sozinho). */
 export function AvisoDeAtualizacao() {

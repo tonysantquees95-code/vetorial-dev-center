@@ -1,3 +1,4 @@
+import { irPara } from "../deepnux";
 import { Fragment, useState } from "react";
 import { ErroApi, type ApkInfo, type Cliente, type Fase, type Projeto } from "../api";
 import { useApp } from "../estado";
@@ -215,7 +216,7 @@ function Plataformas({ p }: { p: Projeto }) {
     try {
       const r = await api.apk(app);
       setMsg("Download iniciado. O link vale por poucos minutos.");
-      window.location.href = r.url; // abrir em nova janela depois de esperar a rede é bloqueado no celular
+      irPara(r.url); // abrir em nova janela depois de esperar a rede é bloqueado no celular
     } catch (e) {
       setMsg(e instanceof ErroApi ? e.message : "Não consegui o link agora.");
     }

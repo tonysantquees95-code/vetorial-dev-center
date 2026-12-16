@@ -21,6 +21,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-16 | Painel dentro do DeepNux: links e downloads são entregues ao DeepNux (`src/deepnux.ts`). | repositórios `vynx` e `vetorial-dev-center` |
 | 2026-12-16 | Vetorial One (app web/PWA) entrou em Projetos (botões Abrir e instalar na tela inicial; sem APK) e na página de Links (grupo Vetorial One + atalho `/one`) | `src/telas/Projetos.tsx`, `src/telas/Aplicativos.tsx` |
 | 2026-12-15 | Marvin com botões de baixar no cartão do projeto (Android, Windows e Linux) e na página de Links | `src/telas/Projetos.tsx`, `src/telas/Aplicativos.tsx` |
 | 2026-12-14 | Aba Cadastros (grupo Negócio): funil de cadastro do servidor (`/dev/funil`) com entradas, cadastros, taxa e pagamentos do período (7, 14 ou 30 dias), gráfico por dia e barras por origem (Instagram, Google, WhatsApp...). Só números somados. Cor `neon` passou a existir no tema (a seleção de período de Visitas e o filtro de Usuários não apareciam marcados) | `src/telas/Cadastros.tsx`, `logica.ts` (nomes das origens), `api.ts` (`funil`), `index.css`, `teste-visual/config.mjs` |

@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import { App } from "./App";
 import { Provedor } from "./estado";
+import { ligarDeepNux } from "./deepnux";
 
 createRoot(document.getElementById("app")!).render(
   <StrictMode>
@@ -11,3 +12,5 @@ createRoot(document.getElementById("app")!).render(
     </Provedor>
   </StrictMode>
 );
+
+ligarDeepNux();
