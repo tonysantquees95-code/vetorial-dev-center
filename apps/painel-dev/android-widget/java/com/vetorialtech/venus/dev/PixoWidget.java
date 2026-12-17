@@ -142,8 +142,8 @@ public class PixoWidget extends AppWidgetProvider {
             case "ok": return 0xFF7DFFC0;
             case "rodando": return 0xFF5EE7FF;
             case "falhou": return 0xFFFF7D8F;
-            case "pc": return 0xFFC86BFF;
-            default: return 0xFF8F9BD6;
+            case "pc": return 0xFF5EE7FF;
+            default: return 0xFF9A9AA3;
         }
     }
 }
