@@ -21,6 +21,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-18 | Mudanux (mudança do Windows para o Linux) no cartão do projeto (Windows, Linux .deb, .rpm e AppImage; plataforma nova "Linux (.rpm)") e na página de Links (com a versão portátil do Windows e atalho `/mudanux`) | `src/telas/Projetos.tsx`, `src/telas/Aplicativos.tsx` |
 | 2026-12-17 | Widget do Pixo em preto neutro (fundo, botões e carinha do robô sem roxo) | `apps/painel-dev/android-widget/res` |
 | 2026-12-16 | Painel dentro do DeepNux: links e downloads são entregues ao DeepNux (`src/deepnux.ts`). | repositórios `vynx` e `vetorial-dev-center` |
 | 2026-12-16 | Vetorial One (app web/PWA) entrou em Projetos (botões Abrir e instalar na tela inicial; sem APK) e na página de Links (grupo Vetorial One + atalho `/one`) | `src/telas/Projetos.tsx`, `src/telas/Aplicativos.tsx` |

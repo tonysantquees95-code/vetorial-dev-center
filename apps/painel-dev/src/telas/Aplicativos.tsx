@@ -122,6 +122,14 @@ export function LinksDaVenus() {
       { rotulo: "Marvin para Linux", detalhe: "Pacote .deb (Mint, Ubuntu): baixe e dê dois cliques.", url: `${base}/marvin/linux` },
       { rotulo: "Página de download do Marvin", detalhe: "Página curta com os três botões.", url: `${base}/marvin`, abrir: true },
     ] },
+    { titulo: "Mudanux", itens: [
+      { rotulo: "Mudanux para Windows", detalhe: "Instalador do assistente de mudança: no Windows, copia arquivos e favoritos para o pendrive.", url: `${base}/mudanux/windows` },
+      { rotulo: "Mudanux para Windows sem instalar", detalhe: "Versão portátil: abre direto, bom para usar uma vez só.", url: `${base}/mudanux/portatil` },
+      { rotulo: "Mudanux para Linux (.deb)", detalhe: "Ubuntu, Mint, Debian: baixe e dê dois cliques para trazer tudo.", url: `${base}/mudanux/linux` },
+      { rotulo: "Mudanux para Linux (.rpm)", detalhe: "Fedora e openSUSE: baixe e abra com o instalador de programas.", url: `${base}/mudanux/rpm` },
+      { rotulo: "Mudanux para Linux (AppImage)", detalhe: "Qualquer distro: permita executar e abra.", url: `${base}/mudanux/appimage` },
+      { rotulo: "Página de download do Mudanux", detalhe: "Página curta com todos os botões, boa para mandar a quem vai sair do Windows.", url: `${base}/mudanux`, abrir: true },
+    ] },
     { titulo: "Vetorial One", itens: [
       { rotulo: "Abrir o Vetorial One", detalhe: "App web para desenvolvedores, sem instalador. Para instalar: Android, menu ⋮ › Instalar app; iPhone, Safari › Compartilhar › Adicionar à Tela de Início; computador, “Instalar este site como aplicativo”.", url: "https://tonysantquees95-code.github.io/vetorial-one/", abrir: true },
       { rotulo: "Atalho curto do Vetorial One", detalhe: "Endereço fácil de mandar: leva direto ao app.", url: `${base}/one`, abrir: true },
