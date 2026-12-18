@@ -153,8 +153,8 @@ const Mini = ({ rotulo, valor }: { rotulo: string; valor: string }) => (
 );
 
 type Destino = { tipo: "app"; app: string } | { tipo: "site"; url: string; nota?: string; rotulo?: string } | { tipo: "breve" };
-type Plataforma = "android" | "windows" | "linux" | "appimage" | "mac" | "web" | "ios" | "vitrine";
-const ROTULOS: Record<Plataforma, string> = { android: "Android", windows: "Windows", linux: "Linux (.deb)", appimage: "Linux (AppImage)", mac: "Mac", web: "Versão web", ios: "iOS", vitrine: "Mayvis Vitrine" };
+type Plataforma = "android" | "windows" | "linux" | "rpm" | "appimage" | "mac" | "web" | "ios" | "vitrine";
+const ROTULOS: Record<Plataforma, string> = { android: "Android", windows: "Windows", linux: "Linux (.deb)", rpm: "Linux (.rpm)", appimage: "Linux (AppImage)", mac: "Mac", web: "Versão web", ios: "iOS", vitrine: "Mayvis Vitrine" };
 
 /** Plataforma do aparelho que está usando o painel: o botão dela vem primeiro (num PC, baixar o APK não serve para nada). */
 function plataformaAtual(): Plataforma | undefined {
@@ -178,6 +178,7 @@ function destinos(id: string, site: string): Partial<Record<Plataforma, Destino>
     case "vyntem": return { android: { tipo: "app", app: "vyntem-android" }, windows: { tipo: "app", app: "vyntem-windows" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
     case "vynx": return { windows: { tipo: "app", app: "vynx-windows" }, linux: { tipo: "app", app: "vynx-linux" } };
     case "marvin": return { android: { tipo: "app", app: "marvin-android" }, windows: { tipo: "app", app: "marvin-windows" }, linux: { tipo: "app", app: "marvin-linux" } };
+    case "mudanux": return { windows: { tipo: "app", app: "mudanux-windows" }, linux: { tipo: "app", app: "mudanux-linux" }, rpm: { tipo: "app", app: "mudanux-rpm" }, appimage: { tipo: "app", app: "mudanux-appimage" } };
     case "one": { const one = "https://tonysantquees95-code.github.io/vetorial-one/"; return { web: { tipo: "site", url: one, rotulo: "Abrir o Vetorial One" }, android: { tipo: "site", url: one, nota: "No Chrome: menu ⋮ › Instalar app" }, windows: { tipo: "site", url: one, nota: "No Edge ou Chrome: Instalar este site como aplicativo" }, ios: { tipo: "site", url: one, nota: "No Safari: Compartilhar › Adicionar à Tela de Início" } }; }
     case "vibemusic": return { linux: { tipo: "app", app: "vibemusic-linux" }, appimage: { tipo: "app", app: "vibemusic-appimage" } };
     case "vspace": return { android: { tipo: "app", app: "vspace-android" }, windows: { tipo: "breve" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
@@ -197,7 +198,7 @@ function Plataformas({ p }: { p: Projeto }) {
   const [ocupado, setOcupado] = useState("");
   const d = destinos(p.id, endereco.replace(/\/+$/, ""));
   const aqui = plataformaAtual();
-  const ordem = (["android", "windows", "linux", "appimage", "mac", "web", "ios", "vitrine"] as Plataforma[]).filter((k) => d[k]).sort((a, b) => Number(b === aqui) - Number(a === aqui));
+  const ordem = (["android", "windows", "linux", "rpm", "appimage", "mac", "web", "ios", "vitrine"] as Plataforma[]).filter((k) => d[k]).sort((a, b) => Number(b === aqui) - Number(a === aqui));
   if (ordem.length === 0) return null;
   async function compartilhar(url: string, titulo: string) {
     setMsg("");
