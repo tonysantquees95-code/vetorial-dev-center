@@ -21,6 +21,7 @@ export function Login() {
   const [erro, setErro] = useState("");
   const [ocupado, setOcupado] = useState(false);
   const [escolha, setEscolha] = useState<Escolha | null>(null);
+  const [mostrarSenha, setMostrarSenha] = useState(false);
 
   async function enviar(extra: { encerrar?: string; remover?: string } = {}) {
     setErro("");
@@ -79,14 +80,17 @@ export function Login() {
                 <input className={campo} type="text" autoComplete="off" autoCapitalize="none" value={convite} onChange={(e) => setConvite(e.target.value)} required />
               </label>
             )}
-            <label className="block text-sm">
-              <span className="text-suave">{primeiro ? "Crie uma senha (8 caracteres ou mais)" : "Senha"}</span>
-              <input className={campo} type="password" autoComplete={primeiro ? "new-password" : "current-password"} minLength={primeiro ? 8 : 1} value={senha} onChange={(e) => setSenha(e.target.value)} required />
-            </label>
+            <div className="block text-sm">
+              <label htmlFor="vetorial-id-senha" className="text-suave">{primeiro ? "Crie uma senha (8 caracteres ou mais)" : "Senha"}</label>
+              <div className="flex gap-2">
+                <input id="vetorial-id-senha" className={`${campo} min-w-0 flex-1`} type={mostrarSenha ? "text" : "password"} autoComplete={primeiro ? "new-password" : "current-password"} placeholder="Sua senha do Vetorial ID" minLength={primeiro ? 8 : 1} value={senha} onChange={(e) => setSenha(e.target.value)} required />
+                <button type="button" aria-pressed={mostrarSenha} onClick={() => setMostrarSenha((v) => !v)} className="min-h-11 shrink-0 rounded-xl border border-borda bg-white/5 px-3 text-sm font-medium">{mostrarSenha ? "Ocultar" : "Mostrar"}</button>
+              </div>
+            </div>
             {primeiro && (
               <label className="block text-sm">
                 <span className="text-suave">Repita a senha</span>
-                <input className={campo} type="password" autoComplete="new-password" value={senha2} onChange={(e) => setSenha2(e.target.value)} required />
+                <input className={campo} type={mostrarSenha ? "text" : "password"} autoComplete="new-password" value={senha2} onChange={(e) => setSenha2(e.target.value)} required />
               </label>
             )}
             {erro && <Aviso tom="erro">{erro}</Aviso>}
@@ -104,3 +108,4 @@ export function Login() {
     </main>
   );
 }
+
