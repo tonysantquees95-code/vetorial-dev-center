@@ -182,6 +182,10 @@ export function LinksDaVenus() {
       { rotulo: "DroidNux para Android (APK)", detalhe: "Instalador guiado do desktop Linux no celular (Termux, Termux:X11 e atalho).", url: "https://github.com/tonysantquees95-code/Droidnux/releases/download/apk-latest/DroidNux.apk" },
       { rotulo: "DroidNux (versões e comando de instalação)", detalhe: "Página do projeto no GitHub, com o README e as versões.", url: "https://github.com/tonysantquees95-code/Droidnux", abrir: true },
     ] },
+    { titulo: "Caderninho Roxo MEI", itens: [
+      { rotulo: "Caderninho Roxo MEI (web)", detalhe: "Caderno grátis do MEI no navegador: diz se precisa nota, teto de 2027 e fechamento do mês. As vendas ficam só no aparelho de quem usa.", url: `${base}/caderninho/`, abrir: true },
+      { rotulo: "Página do Caderninho Roxo MEI", detalhe: "Página de produto no site, boa para mandar a quem é MEI.", url: `${base}/caderninho-roxo-mei.html`, abrir: true },
+    ] },
     { titulo: "Escala Inteligente", itens: [
       { rotulo: "Escala Inteligente (versão de teste)", detalhe: "Escala de trabalho no navegador. Os dados ficam só no aparelho de quem usa.", url: `${base}/escala/`, abrir: true },
     ] },
