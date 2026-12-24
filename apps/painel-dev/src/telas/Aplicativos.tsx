@@ -186,6 +186,10 @@ export function LinksDaVenus() {
       { rotulo: "Caderninho Roxo MEI (web)", detalhe: "Caderno grátis do MEI no navegador: diz se precisa nota, teto de 2027 e fechamento do mês. As vendas ficam só no aparelho de quem usa.", url: `${base}/caderninho/`, abrir: true },
       { rotulo: "Página do Caderninho Roxo MEI", detalhe: "Página de produto no site, boa para mandar a quem é MEI.", url: `${base}/caderninho-roxo-mei.html`, abrir: true },
     ] },
+    { titulo: "Fiado com Limite", itens: [
+      { rotulo: "Fiado com Limite (web)", detalhe: "Fiado grátis do lojista no navegador: limite por cliente, trava acima do limite e cobrança com Pix e mensagem pronta. Os dados ficam só no aparelho de quem usa.", url: `${base}/fiado/`, abrir: true },
+      { rotulo: "Página do Fiado com Limite", detalhe: "Página de produto no site, boa para mandar a quem vende fiado.", url: `${base}/fiado-com-limite.html`, abrir: true },
+    ] },
     { titulo: "Escala Inteligente", itens: [
       { rotulo: "Escala Inteligente (versão de teste)", detalhe: "Escala de trabalho no navegador. Os dados ficam só no aparelho de quem usa.", url: `${base}/escala/`, abrir: true },
     ] },
