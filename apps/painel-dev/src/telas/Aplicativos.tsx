@@ -122,6 +122,10 @@ export function LinksDaVenus() {
       { rotulo: "Marvin para Linux", detalhe: "Pacote .deb (Mint, Ubuntu): baixe e dê dois cliques.", url: `${base}/marvin/linux` },
       { rotulo: "Página de download do Marvin", detalhe: "Página curta com os três botões.", url: `${base}/marvin`, abrir: true },
     ] },
+    { titulo: "Vetorial Authentique", itens: [
+      { rotulo: "Authentique para Android", detalhe: "APK do segundo código: baixe e toque no arquivo para instalar.", url: `${base}/authentique/android` },
+      { rotulo: "Página de download do Authentique", detalhe: "Página curta para mandar a quem vai ligar o segundo código.", url: `${base}/authentique`, abrir: true },
+    ] },
     { titulo: "Mudanux", itens: [
       { rotulo: "Mudanux para Windows", detalhe: "Instalador do assistente de mudança: no Windows, copia arquivos e favoritos para o pendrive.", url: `${base}/mudanux/windows` },
       { rotulo: "Mudanux para Windows sem instalar", detalhe: "Versão portátil: abre direto, bom para usar uma vez só.", url: `${base}/mudanux/portatil` },

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vetorial Authentique">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B0E1C"/><stop offset="1" stop-color="#14203D"/></linearGradient>
+    <linearGradient id="traco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EC6FD6"/><stop offset="1" stop-color="#7AA2FF"/></linearGradient>
+    <filter id="brilho" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#fundo)"/>
+  <!-- anel do tempo do código (os 30 segundos) -->
+  <circle cx="256" cy="256" r="182" fill="none" stroke="#7AA2FF" stroke-opacity=".16" stroke-width="14"/>
+  <path d="M256 74 A182 182 0 1 1 98.4 165" fill="none" stroke="url(#traco)" stroke-width="14" stroke-linecap="round"/>
+  <!-- escudo com o V da marca -->
+  <g filter="url(#brilho)">
+    <path d="M256 128 L356 166 V252 C356 318 314 366 256 392 C198 366 156 318 156 252 V166 Z" fill="none" stroke="url(#traco)" stroke-width="20" stroke-linejoin="round"/>
+    <path d="M206 214 L256 306 L306 214" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

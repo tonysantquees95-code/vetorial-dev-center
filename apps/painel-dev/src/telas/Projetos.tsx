@@ -177,6 +177,7 @@ function destinos(id: string, site: string): Partial<Record<Plataforma, Destino>
     case "vexperyon": return { android: { tipo: "app", app: "vexperyon-android" }, windows: { tipo: "app", app: "vexperyon-windows" }, web: { tipo: "site", url: `${site}/vexperyon`, rotulo: "Painel de testes (web)" } };
     case "vyntem": return { android: { tipo: "app", app: "vyntem-android" }, windows: { tipo: "app", app: "vyntem-windows" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
     case "vynx": return { windows: { tipo: "app", app: "vynx-windows" }, linux: { tipo: "app", app: "vynx-linux" } };
+    case "authentique": return { android: { tipo: "app", app: "authentique-android" } };
     case "marvin": return { android: { tipo: "app", app: "marvin-android" }, windows: { tipo: "app", app: "marvin-windows" }, linux: { tipo: "app", app: "marvin-linux" } };
     case "mudanux": return { windows: { tipo: "app", app: "mudanux-windows" }, linux: { tipo: "app", app: "mudanux-linux" }, rpm: { tipo: "app", app: "mudanux-rpm" }, appimage: { tipo: "app", app: "mudanux-appimage" } };
     case "one": { const one = "https://tonysantquees95-code.github.io/vetorial-one/"; return { web: { tipo: "site", url: one, rotulo: "Abrir o Vetorial One" }, android: { tipo: "site", url: one, nota: "No Chrome: menu ⋮ › Instalar app" }, windows: { tipo: "site", url: one, nota: "No Edge ou Chrome: Instalar este site como aplicativo" }, ios: { tipo: "site", url: one, nota: "No Safari: Compartilhar › Adicionar à Tela de Início" } }; }
