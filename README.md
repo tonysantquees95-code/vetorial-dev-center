@@ -1,5 +1,10 @@
 # Vetorial Dev Center
 
+[![GitHub stars](https://img.shields.io/github/stars/tonysantquees95-code/vetorial-dev-center?style=social)](https://github.com/tonysantquees95-code/vetorial-dev-center/stargazers)
+
+⭐ **Curtiu? Deixe uma estrela neste repositório — ajuda muito a Vetorial Tech!**
+
+
 Painel Dev da Vetorial Tech (administrador): projetos e fases, métricas de código, BI, tráfego da API, diagnóstico e aparelhos.
 Site (PWA): https://tonysantquees95-code.github.io/vetorial-dev-center/ · APK Dev: aba Releases (`dev-1.N`).
 
