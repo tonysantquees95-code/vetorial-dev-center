@@ -167,7 +167,9 @@ function plataformaAtual(): Plataforma | undefined {
   return undefined;
 }
 
-/** Onde cada projeto é usado. O que ainda não existe fica como atalho "em breve" e vira botão de verdade quando sair. */
+/** Onde cada projeto é usado. Regra do Toni (2026-12-25): 4 caixinhas por app (Android, Windows, Web, Linux);
+ *  botão liberado só onde existe versão daquela plataforma — o que ainda não existe fica "em breve" (desabilitado)
+ *  e vira botão de verdade quando sair. Página de links sempre atualizada junto. */
 function destinos(id: string, site: string): Partial<Record<Plataforma, Destino>> {
   switch (id) {
     case "venus": return { android: { tipo: "app", app: "venus" }, windows: { tipo: "app", app: "windows" }, mac: { tipo: "app", app: "mac" }, web: { tipo: "site", url: `${site}/app/` }, ios: { tipo: "site", url: `${site}/app/`, nota: "No Safari: Compartilhar › Adicionar à Tela de Início" } };
@@ -177,11 +179,13 @@ function destinos(id: string, site: string): Partial<Record<Plataforma, Destino>
     case "vexperyon": return { android: { tipo: "app", app: "vexperyon-android" }, windows: { tipo: "app", app: "vexperyon-windows" }, web: { tipo: "site", url: `${site}/vexperyon`, rotulo: "Painel de testes (web)" } };
     case "vyntem": return { android: { tipo: "app", app: "vyntem-android" }, windows: { tipo: "app", app: "vyntem-windows" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
     case "vynx": return { windows: { tipo: "app", app: "vynx-windows" }, linux: { tipo: "app", app: "vynx-linux" } };
-    case "marvin": return { android: { tipo: "app", app: "marvin-android" }, windows: { tipo: "app", app: "marvin-windows" }, linux: { tipo: "app", app: "marvin-linux" } };
+    case "marvin": return { android: { tipo: "app", app: "marvin-android" }, windows: { tipo: "app", app: "marvin-windows" }, web: { tipo: "breve" }, linux: { tipo: "app", app: "marvin-linux" } };
     case "mudanux": return { windows: { tipo: "app", app: "mudanux-windows" }, linux: { tipo: "app", app: "mudanux-linux" }, rpm: { tipo: "app", app: "mudanux-rpm" }, appimage: { tipo: "app", app: "mudanux-appimage" } };
     case "one": { const one = "https://tonysantquees95-code.github.io/vetorial-one/"; return { web: { tipo: "site", url: one, rotulo: "Abrir o Vetorial One" }, android: { tipo: "site", url: one, nota: "No Chrome: menu ⋮ › Instalar app" }, windows: { tipo: "site", url: one, nota: "No Edge ou Chrome: Instalar este site como aplicativo" }, ios: { tipo: "site", url: one, nota: "No Safari: Compartilhar › Adicionar à Tela de Início" } }; }
     case "vibemusic": return { linux: { tipo: "app", app: "vibemusic-linux" }, appimage: { tipo: "app", app: "vibemusic-appimage" } };
-    case "vspace": return { android: { tipo: "app", app: "vspace-android" }, windows: { tipo: "breve" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
+    case "vspace": return { android: { tipo: "app", app: "vspace-android" }, windows: { tipo: "breve" }, web: { tipo: "breve" }, linux: { tipo: "breve" } };
+    case "caderninho": return { android: { tipo: "breve" }, windows: { tipo: "breve" }, web: { tipo: "site", url: `${site}/caderninho/` }, linux: { tipo: "breve" } };
+    case "fiado": return { android: { tipo: "breve" }, windows: { tipo: "breve" }, web: { tipo: "site", url: `${site}/fiado/` }, linux: { tipo: "breve" } };
     case "aetheris": return { android: { tipo: "app", app: "aetheris-android" }, windows: { tipo: "breve" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
     case "brazzuca": return { android: { tipo: "app", app: "brazzuca-android" }, windows: { tipo: "breve" }, web: { tipo: "site", url: `${site}/brazzuca/` }, ios: { tipo: "site", url: `${site}/brazzuca/`, nota: "No Safari: Compartilhar › Adicionar à Tela de Início" } };
     case "vetogoshi": return { android: { tipo: "app", app: "vetogoshi-android" }, windows: { tipo: "breve" }, web: { tipo: "breve" }, ios: { tipo: "breve" } };
@@ -198,7 +202,7 @@ function Plataformas({ p }: { p: Projeto }) {
   const [ocupado, setOcupado] = useState("");
   const d = destinos(p.id, endereco.replace(/\/+$/, ""));
   const aqui = plataformaAtual();
-  const ordem = (["android", "windows", "linux", "rpm", "appimage", "mac", "web", "ios", "vitrine"] as Plataforma[]).filter((k) => d[k]).sort((a, b) => Number(b === aqui) - Number(a === aqui));
+  const ordem = (["android", "windows", "web", "linux", "rpm", "appimage", "mac", "ios", "vitrine"] as Plataforma[]).filter((k) => d[k]).sort((a, b) => Number(b === aqui) - Number(a === aqui));
   if (ordem.length === 0) return null;
   async function compartilhar(url: string, titulo: string) {
     setMsg("");
