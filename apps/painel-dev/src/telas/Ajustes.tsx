@@ -43,6 +43,7 @@ export function Ajustes() {
       <CartaoAparencia />
       <CartaoAmbiente />
       <CartaoSessao />
+      <CartaoSegundoCodigo />
       <CartaoIA />
       <CartaoCache />
       <CartaoEscuta />
@@ -147,6 +148,101 @@ function CartaoSessao() {
         <div className="flex justify-between gap-3"><dt className="text-suave">Ambiente</dt><dd>{AMBIENTES.find((a) => a.id === g.ambiente)?.rotulo}</dd></div>
       </dl>
       <div className="mt-4"><Botao variante="perigo" onClick={() => void sair()}>Sair deste aparelho</Botao></div>
+    </Cartao>
+  );
+}
+
+/** Segundo código do Painel Dev (Vetorial Authentique ou outro app autenticador). */
+function CartaoSegundoCodigo() {
+  const { api, endereco } = useApp();
+  const { dado, erro, carregando, recarregar } = useBusca(() => api.segundoCodigo(), null, endereco);
+  const [etapa, setEtapa] = useState<"" | "senha" | "qr" | "desligar">("");
+  const [senha, setSenha] = useState("");
+  const [codigo, setCodigo] = useState("");
+  const [qr, setQr] = useState<{ segredo: string; qr: string } | null>(null);
+  const [reserva, setReserva] = useState<string[] | null>(null);
+  const [msg, setMsg] = useState("");
+  const [ocupado, setOcupado] = useState(false);
+  const campo = "min-h-11 w-full rounded-xl border border-borda bg-white/5 px-3 text-[15px] placeholder:text-suave/60";
+  const base = endereco.replace(/\/+$/, "");
+  async function rodar(f: () => Promise<void>) {
+    setMsg(""); setOcupado(true);
+    try { await f(); } catch (e) { setMsg(e instanceof Error ? e.message : "Não deu certo."); }
+    setOcupado(false);
+  }
+  const limpar = () => { setEtapa(""); setSenha(""); setCodigo(""); setQr(null); };
+  if (carregando && !dado) return <Cartao titulo="Segundo código"><Carregando /></Cartao>;
+  const ativo = !!dado?.ativo;
+  return (
+    <Cartao titulo="Segundo código" descricao="Além da senha, o Painel Dev pede o código de 6 números do Vetorial Authentique, ou o toque em \u201cFui eu\u201d no aviso do celular." acao={<Selo tom={ativo ? "ok" : "aviso"}>{ativo ? "Ligado" : "Desligado"}</Selo>}>
+      <div className="space-y-3 text-sm">
+        {erro && <Aviso tom="erro">{erro}</Aviso>}
+        {reserva && (
+          <div className="space-y-2 rounded-2xl border border-ok/40 bg-ok/10 p-3">
+            <p className="font-medium">Guarde estes 10 códigos reserva fora do celular e fora do GitHub (papel ou gerenciador de senhas).</p>
+            <p className="text-xs text-suave">Cada um entra uma vez, se você perder o celular. Eles não aparecem de novo.</p>
+            <ul className="num grid grid-cols-2 gap-1.5 text-[15px]">{reserva.map((c) => <li key={c} className="rounded-lg bg-white/5 px-2 py-1 text-center tracking-widest">{c}</li>)}</ul>
+            <div className="flex flex-wrap gap-2">
+              <Botao onClick={() => void navigator.clipboard?.writeText(reserva.join("\n")).then(() => setMsg("Códigos copiados."))}>Copiar os códigos</Botao>
+              <Botao variante="primario" onClick={() => setReserva(null)}>Já guardei</Botao>
+            </div>
+          </div>
+        )}
+        {!ativo && etapa === "" && !reserva && (
+          <>
+            <p className="text-suave">Instale o Vetorial Authentique no celular, entre com o seu Vetorial ID e leia o QR que vai aparecer aqui. Qualquer app autenticador também serve.</p>
+            <div className="flex flex-wrap gap-2">
+              <Botao variante="primario" onClick={() => setEtapa("senha")}>Ligar o segundo código</Botao>
+              <a className="inline-flex min-h-11 items-center rounded-xl border border-borda bg-white/5 px-4 text-sm font-medium" href={`${base}/authentique`} target="_blank" rel="noreferrer">Baixar o Authentique</a>
+            </div>
+          </>
+        )}
+        {etapa === "senha" && (
+          <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); void rodar(async () => { const r = await api.segundoCodigoIniciar(senha); setSenha(""); setQr({ segredo: r.segredo, qr: r.qr }); setEtapa("qr"); }); }}>
+            <label className="block"><span className="text-suave">Confirme a senha do Vetorial ID</span>
+              <input className={campo} type="password" autoComplete="current-password" value={senha} onChange={(e) => setSenha(e.target.value)} required /></label>
+            <div className="flex gap-2"><Botao type="submit" variante="primario" disabled={ocupado}>Continuar</Botao><Botao type="button" onClick={limpar}>Cancelar</Botao></div>
+          </form>
+        )}
+        {etapa === "qr" && qr && (
+          <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); void rodar(async () => { const r = await api.segundoCodigoAtivar(codigo.trim()); limpar(); setReserva(r.reserva); recarregar(); }); }}>
+            <p>1. No Authentique, toque em <b>Adicionar</b> e leia este QR.</p>
+            <img src={`data:image/svg+xml;base64,${btoa(qr.qr)}`} alt="QR do segundo código" className="mx-auto w-full max-w-[13rem] rounded-2xl bg-white p-2" />
+            <details className="text-xs text-suave"><summary className="cursor-pointer">Não dá para ler o QR? Digite a chave</summary><p className="num mt-1 break-all rounded-lg bg-white/5 p-2 text-[13px] tracking-wider text-texto">{qr.segredo.replace(/(.{4})/g, "$1 ").trim()}</p></details>
+            <label className="block"><span className="text-suave">2. Digite o código de 6 números que apareceu</span>
+              <input className={`${campo} num tracking-[0.3em]`} inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="000000" value={codigo} onChange={(e) => setCodigo(e.target.value)} required /></label>
+            <div className="flex gap-2"><Botao type="submit" variante="primario" disabled={ocupado}>Ligar</Botao><Botao type="button" onClick={limpar}>Cancelar</Botao></div>
+          </form>
+        )}
+        {ativo && etapa === "" && !reserva && (
+          <>
+            <dl className="space-y-2">
+              <div className="flex justify-between gap-3"><dt className="text-suave">Ligado desde</dt><dd>{dado?.ativadoEm ? new Date(dado.ativadoEm).toLocaleDateString("pt-BR") : "—"}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-suave">Códigos reserva</dt><dd className="num">{dado?.reservaRestantes ?? 0} de 10</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-suave">Aviso no celular</dt><dd>{dado?.aviso ? <Selo tom="ok">pronto</Selo> : <Selo tom="aviso">falta ligar no servidor</Selo>}</dd></div>
+            </dl>
+            <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); void rodar(async () => { const r = await api.segundoCodigoReserva(codigo.trim()); setCodigo(""); setReserva(r.reserva); recarregar(); }); }}>
+              <label className="block"><span className="text-suave">Código do Authentique (para trocar os códigos reserva)</span>
+                <input className={`${campo} num tracking-[0.3em]`} inputMode="numeric" autoComplete="one-time-code" maxLength={9} placeholder="000000" value={codigo} onChange={(e) => setCodigo(e.target.value)} /></label>
+              <div className="flex flex-wrap gap-2">
+                <Botao type="submit" disabled={ocupado || !codigo.trim()}>Gerar novos códigos reserva</Botao>
+                <Botao type="button" variante="perigo" onClick={() => { setCodigo(""); setEtapa("desligar"); }}>Desligar</Botao>
+              </div>
+            </form>
+          </>
+        )}
+        {etapa === "desligar" && (
+          <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); void rodar(async () => { await api.segundoCodigoDesligar(senha, codigo.trim()); limpar(); setMsg("Segundo código desligado. O Painel Dev volta a entrar só com a senha."); recarregar(); }); }}>
+            <Aviso tom="aviso">Desligado, quem souber a senha entra no Painel Dev e no cofre de chaves.</Aviso>
+            <label className="block"><span className="text-suave">Senha do Vetorial ID</span>
+              <input className={campo} type="password" autoComplete="current-password" value={senha} onChange={(e) => setSenha(e.target.value)} required /></label>
+            <label className="block"><span className="text-suave">Código do Authentique ou código reserva</span>
+              <input className={`${campo} num tracking-[0.3em]`} inputMode="numeric" autoComplete="one-time-code" maxLength={9} value={codigo} onChange={(e) => setCodigo(e.target.value)} required /></label>
+            <div className="flex gap-2"><Botao type="submit" variante="perigo" disabled={ocupado}>Desligar o segundo código</Botao><Botao type="button" onClick={limpar}>Cancelar</Botao></div>
+          </form>
+        )}
+        {msg && <Aviso tom="aviso">{msg}</Aviso>}
+      </div>
     </Cartao>
   );
 }

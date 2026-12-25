@@ -25,6 +25,7 @@ export interface Projeto {
 export interface Movimentacao { sha: string; mensagem: string; quando: number; autor: string; url: string | null }
 export interface ManualDoProjeto { projeto: string; nome: string; repo: string; url: string; texto: string | null; atualizado: number; movimentacoes: Movimentacao[]; falha: string | null }
 export interface Painel { gerado: number; admin: string; projetos: Projeto[] }
+export interface SegundoCodigo { ativo: boolean; reservaRestantes: number; ativadoEm: number; aviso: boolean }
 export interface Bi {
   gerado: number; dias: string[]; faturamentoCentavos: number[]; novosLojistas: number[]; novasContas: number[];
   requisicoesIA: Record<string, number[]>; tokensIA: Record<string, number[]>; errosIA: Record<string, number[]>;
@@ -156,7 +157,14 @@ export function criarCliente(base: () => string, token: () => string, aoNegar: (
       const d = await chamar<{ ok: boolean; versao?: number }>("GET", "/saude", undefined, false);
       return { ...d, ms: Math.round(performance.now() - t0) };
     },
-    entrar: (email: string, senha: string, dispositivo: object, extra: { encerrar?: string; remover?: string } = {}) => chamar<SessaoAdmin>("POST", "/dev/entrar", { email, senha, dispositivo, ...extra }, false),
+    entrar: (email: string, senha: string, dispositivo: object, extra: { encerrar?: string; remover?: string; codigo?: string; pedido?: string; chave?: string } = {}) => chamar<SessaoAdmin>("POST", "/dev/entrar", { email, senha, dispositivo, ...extra }, false),
+    // segundo código (Vetorial Authentique): o navegador pergunta se o "Fui eu" já chegou
+    situacaoDaEntrada: (pedido: string, chave: string) => chamar<{ estado: "esperando" | "aprovado" | "negado" | "vencido" }>("POST", "/dev/entrar/situacao", { pedido, chave }, false),
+    segundoCodigo: () => chamar<SegundoCodigo>("GET", "/dev/2fa"),
+    segundoCodigoIniciar: (senha: string) => chamar<{ segredo: string; otpauth: string; qr: string }>("POST", "/dev/2fa/iniciar", { senha }),
+    segundoCodigoAtivar: (codigo: string) => chamar<{ reserva: string[] }>("POST", "/dev/2fa/ativar", { codigo }),
+    segundoCodigoReserva: (codigo: string) => chamar<{ reserva: string[] }>("POST", "/dev/2fa/reserva", { codigo }),
+    segundoCodigoDesligar: (senha: string, codigo: string) => chamar<{ ok: boolean }>("POST", "/dev/2fa/desligar", { senha, codigo }),
     primeiroAcesso: (senha: string, convite: string, dispositivo: object) => chamar<SessaoAdmin>("POST", "/dev/primeiro-acesso", { senha, convite, dispositivo }, false),
     sair: () => chamar<{ ok: boolean }>("POST", "/dev/sair", {}),
     // lista rápida (sem GitHub) + um projeto por chamada: o Cloudflare limita as consultas externas de cada chamada do servidor

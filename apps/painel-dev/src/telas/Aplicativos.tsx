@@ -126,6 +126,10 @@ export function LinksDaVenus() {
       { rotulo: "V-Space para Android", detalhe: "APK do launcher da suíte: baixe e toque no arquivo para instalar. Windows, Web e Linux ainda não têm versão.", url: `${base}/vspace/android` },
       { rotulo: "Página de download do V-Space", detalhe: "Página curta com as 4 caixinhas (só Android liberado por enquanto).", url: `${base}/vspace`, abrir: true },
     ] },
+    { titulo: "Vetorial Authentique", itens: [
+      { rotulo: "Authentique para Android", detalhe: "APK do segundo código: baixe e toque no arquivo para instalar.", url: `${base}/authentique/android` },
+      { rotulo: "Página de download do Authentique", detalhe: "Página curta para mandar a quem vai ligar o segundo código.", url: `${base}/authentique`, abrir: true },
+    ] },
     { titulo: "Mudanux", itens: [
       { rotulo: "Mudanux para Windows", detalhe: "Instalador do assistente de mudança: no Windows, copia arquivos e favoritos para o pendrive.", url: `${base}/mudanux/windows` },
       { rotulo: "Mudanux para Windows sem instalar", detalhe: "Versão portátil: abre direto, bom para usar uma vez só.", url: `${base}/mudanux/portatil` },

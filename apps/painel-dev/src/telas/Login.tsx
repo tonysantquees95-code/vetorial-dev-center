@@ -1,11 +1,13 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ErroApi } from "../api";
 import { useApp } from "../estado";
 import { Aviso, Botao, Cartao } from "../ui";
 import { Aplicativos } from "./Aplicativos";
 import { SeletorDeAmbiente } from "./Ambiente";
 
-interface Escolha { tipo: "encerrar" | "remover"; itens: { id: string; titulo: string }[] }
+interface Escolha { tipo: "encerrar" | "remover"; itens: { id: string; titulo: string }[]; aprovacao?: { pedido: string; chave: string } }
+/** Segundo código ligado: a entrada espera o código do Authentique ou o "Fui eu" no celular. */
+interface Espera { pedido: string; chave: string; expira: number; avisados: number }
 
 /** Entrada do administrador: Vetorial ID (só o e-mail corporativo passa) e, na primeira vez, o convite do servidor. */
 export function Login() {
@@ -22,23 +24,51 @@ export function Login() {
   const [ocupado, setOcupado] = useState(false);
   const [escolha, setEscolha] = useState<Escolha | null>(null);
   const [mostrarSenha, setMostrarSenha] = useState(false);
+  const [espera, setEspera] = useState<Espera | null>(null);
+  const [codigo, setCodigo] = useState("");
 
-  async function enviar(extra: { encerrar?: string; remover?: string } = {}) {
+  async function enviar(extra: { encerrar?: string; remover?: string; codigo?: string; pedido?: string; chave?: string } = {}) {
     setErro("");
     if (primeiro && senha !== senha2) return setErro("As senhas não são iguais.");
     setOcupado(true);
+    const comCodigo = espera && codigo.trim() && !extra.pedido ? { ...extra, codigo: codigo.trim() } : extra;
     try {
-      const s = primeiro ? await api.primeiroAcesso(senha, convite.trim(), dispositivo()) : await api.entrar(email.trim(), senha, dispositivo(), extra);
+      const s = primeiro ? await api.primeiroAcesso(senha, convite.trim(), dispositivo()) : await api.entrar(email.trim(), senha, dispositivo(), comCodigo);
+      setEspera(null);
       iniciar(s);
     } catch (e) {
-      if (e instanceof ErroApi && e.codigo === "limite_simultaneo") {
-        setEscolha({ tipo: "encerrar", itens: (e.dados.ativas ?? []).map((a: any) => ({ id: a.sessao, titulo: `${a.nome} (${a.plataforma})` })) });
+      const aprovacao = e instanceof ErroApi && e.dados.pedido && e.dados.chave && e.codigo !== "precisa_codigo" ? { pedido: e.dados.pedido, chave: e.dados.chave } : undefined;
+      if (e instanceof ErroApi && e.codigo === "precisa_codigo") {
+        setEspera({ pedido: e.dados.pedido, chave: e.dados.chave, expira: e.dados.expira, avisados: e.dados.avisados ?? 0 });
+        setCodigo("");
+      } else if (e instanceof ErroApi && e.codigo === "limite_simultaneo") {
+        setEscolha({ tipo: "encerrar", aprovacao, itens: (e.dados.ativas ?? []).map((a: any) => ({ id: a.sessao, titulo: `${a.nome} (${a.plataforma})` })) });
       } else if (e instanceof ErroApi && e.codigo === "limite_dispositivos") {
-        setEscolha({ tipo: "remover", itens: (e.dados.dispositivos ?? []).map((d: any) => ({ id: d.id, titulo: `${d.nome} (${d.plataforma})` })) });
-      } else setErro(e instanceof Error ? e.message : "Não deu certo.");
+        setEscolha({ tipo: "remover", aprovacao, itens: (e.dados.dispositivos ?? []).map((d: any) => ({ id: d.id, titulo: `${d.nome} (${d.plataforma})` })) });
+      } else {
+        if (e instanceof ErroApi && e.codigo === "aprovacao_invalida") setEspera(null);
+        setErro(e instanceof Error ? e.message : "Não deu certo.");
+      }
     }
     setOcupado(false);
   }
+
+  // "Fui eu" no Authentique: o painel pergunta a cada 2,5 s se a aprovação chegou (enquanto nada foi digitado)
+  useEffect(() => {
+    if (!espera || codigo.trim()) return;
+    let parar = false;
+    const t = setInterval(async () => {
+      if (parar || Date.now() > espera.expira) { clearInterval(t); return; }
+      try {
+        const s = await api.situacaoDaEntrada(espera.pedido, espera.chave);
+        if (s.estado === "aprovado") { parar = true; clearInterval(t); void enviar({ pedido: espera.pedido, chave: espera.chave }); }
+        else if (s.estado === "negado") { parar = true; clearInterval(t); setEspera(null); setErro("Entrada negada no Vetorial Authentique. Se não foi você, troque a senha do Vetorial ID agora."); }
+        else if (s.estado === "vencido") { parar = true; clearInterval(t); }
+      } catch { /* sem rede: tenta de novo na próxima volta */ }
+    }, 2500);
+    return () => { parar = true; clearInterval(t); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [espera, codigo]);
   const aoEnviar = (ev: FormEvent) => {
     ev.preventDefault();
     void enviar();
@@ -57,7 +87,7 @@ export function Login() {
         <Cartao titulo={escolha.tipo === "encerrar" ? "Limite de 2 aparelhos ao mesmo tempo" : "Limite de 3 aparelhos vinculados"} descricao={escolha.tipo === "encerrar" ? "Encerre uma sessão para entrar neste aparelho." : "Remova um aparelho para vincular este."}>
           <div className="space-y-2">
             {escolha.itens.map((i) => (
-              <Botao key={i.id} className="w-full justify-between" onClick={() => { const e = escolha; setEscolha(null); void enviar(e.tipo === "encerrar" ? { encerrar: i.id } : { remover: i.id }); }}>
+              <Botao key={i.id} className="w-full justify-between" onClick={() => { const e = escolha; setEscolha(null); void enviar({ ...(e.aprovacao ?? {}), ...(e.tipo === "encerrar" ? { encerrar: i.id } : { remover: i.id }) }); }}>
                 <span>{i.titulo}</span>
                 <span className="text-xs text-suave">{escolha.tipo === "encerrar" ? "encerrar" : "remover"}</span>
               </Botao>
@@ -93,8 +123,21 @@ export function Login() {
                 <input className={campo} type={mostrarSenha ? "text" : "password"} autoComplete="new-password" value={senha2} onChange={(e) => setSenha2(e.target.value)} required />
               </label>
             )}
+            {espera && !primeiro && (
+              <div className="space-y-2 rounded-2xl border border-ciano/40 bg-ciano/10 p-3">
+                <div className="flex items-start gap-2.5">
+                  <img src={`${import.meta.env.BASE_URL}icons/authentique.svg`} alt="" className="mt-0.5 h-8 w-8 shrink-0" />
+                  <p className="text-sm">{espera.avisados > 0 ? "Toque em \u201cFui eu\u201d no aviso do Vetorial Authentique ou digite o código que está no app." : "Digite o código de 6 números do Vetorial Authentique."}</p>
+                </div>
+                <label className="block text-sm">
+                  <span className="text-suave">Código do Authentique</span>
+                  <input className={`${campo} num tracking-[0.3em]`} inputMode="numeric" autoComplete="one-time-code" autoFocus maxLength={9} placeholder="000000" value={codigo} onChange={(e) => setCodigo(e.target.value)} />
+                </label>
+                <p className="text-xs text-suave">Sem o celular? Use um dos códigos reserva (como abcd-efgh).</p>
+              </div>
+            )}
             {erro && <Aviso tom="erro">{erro}</Aviso>}
-            <Botao type="submit" variante="primario" className="w-full" disabled={ocupado}>{ocupado ? "Aguarde…" : primeiro ? "Criar acesso do administrador" : "Entrar"}</Botao>
+            <Botao type="submit" variante="primario" className="w-full" disabled={ocupado || (!!espera && !primeiro && !codigo.trim())}>{ocupado ? "Aguarde…" : primeiro ? "Criar acesso do administrador" : espera ? "Confirmar código" : "Entrar"}</Botao>
           </form>
           {(mostrarPrimeiro || primeiro) && (
             <button type="button" className="mt-3 w-full text-center text-sm text-ciano underline-offset-2 hover:underline" onClick={() => { setPrimeiro(!primeiro); setErro(""); }}>
