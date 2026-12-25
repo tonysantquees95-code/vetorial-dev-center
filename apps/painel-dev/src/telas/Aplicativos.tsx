@@ -120,7 +120,11 @@ export function LinksDaVenus() {
       { rotulo: "Marvin para Android", detalhe: "APK do mordomo pessoal: baixe e toque no arquivo para instalar.", url: `${base}/marvin/android` },
       { rotulo: "Marvin para Windows", detalhe: "Instalador do Marvin: abra no computador.", url: `${base}/marvin/windows` },
       { rotulo: "Marvin para Linux", detalhe: "Pacote .deb (Mint, Ubuntu): baixe e dê dois cliques.", url: `${base}/marvin/linux` },
-      { rotulo: "Página de download do Marvin", detalhe: "Página curta com os três botões.", url: `${base}/marvin`, abrir: true },
+      { rotulo: "Página de download do Marvin", detalhe: "Página curta com as 4 caixinhas (Android, Windows, Web em breve e Linux).", url: `${base}/marvin`, abrir: true },
+    ] },
+    { titulo: "V-Space", itens: [
+      { rotulo: "V-Space para Android", detalhe: "APK do launcher da suíte: baixe e toque no arquivo para instalar. Windows, Web e Linux ainda não têm versão.", url: `${base}/vspace/android` },
+      { rotulo: "Página de download do V-Space", detalhe: "Página curta com as 4 caixinhas (só Android liberado por enquanto).", url: `${base}/vspace`, abrir: true },
     ] },
     { titulo: "Mudanux", itens: [
       { rotulo: "Mudanux para Windows", detalhe: "Instalador do assistente de mudança: no Windows, copia arquivos e favoritos para o pendrive.", url: `${base}/mudanux/windows` },
@@ -185,10 +189,12 @@ export function LinksDaVenus() {
     { titulo: "Caderninho Roxo MEI", itens: [
       { rotulo: "Caderninho Roxo MEI (web)", detalhe: "Caderno grátis do MEI no navegador: diz se precisa nota, teto de 2027 e fechamento do mês. As vendas ficam só no aparelho de quem usa.", url: `${base}/caderninho/`, abrir: true },
       { rotulo: "Página do Caderninho Roxo MEI", detalhe: "Página de produto no site, boa para mandar a quem é MEI.", url: `${base}/caderninho-roxo-mei.html`, abrir: true },
+      { rotulo: "Página de download do Caderninho Roxo MEI", detalhe: "Página curta com as 4 caixinhas (só Web liberada por enquanto).", url: `${base}/caderninho/baixar`, abrir: true },
     ] },
     { titulo: "Fiado com Limite", itens: [
       { rotulo: "Fiado com Limite (web)", detalhe: "Fiado grátis do lojista no navegador: limite por cliente, trava acima do limite e cobrança com Pix e mensagem pronta. Os dados ficam só no aparelho de quem usa.", url: `${base}/fiado/`, abrir: true },
       { rotulo: "Página do Fiado com Limite", detalhe: "Página de produto no site, boa para mandar a quem vende fiado.", url: `${base}/fiado-com-limite.html`, abrir: true },
+      { rotulo: "Página de download do Fiado com Limite", detalhe: "Página curta com as 4 caixinhas (só Web liberada por enquanto).", url: `${base}/fiado/baixar`, abrir: true },
     ] },
     { titulo: "Escala Inteligente", itens: [
       { rotulo: "Escala Inteligente (versão de teste)", detalhe: "Escala de trabalho no navegador. Os dados ficam só no aparelho de quem usa.", url: `${base}/escala/`, abrir: true },
