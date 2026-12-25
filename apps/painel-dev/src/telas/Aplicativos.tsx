@@ -138,6 +138,12 @@ export function LinksDaVenus() {
       { rotulo: "Mudanux para Linux (AppImage)", detalhe: "Qualquer distro: permita executar e abra.", url: `${base}/mudanux/appimage` },
       { rotulo: "Página de download do Mudanux", detalhe: "Página curta com todos os botões, boa para mandar a quem vai sair do Windows.", url: `${base}/mudanux`, abrir: true },
     ] },
+    { titulo: "Token Fácil", itens: [
+      { rotulo: "Token Fácil para Linux (.deb)", detalhe: "Certificado digital A3 (token) no Linux: Ubuntu, Mint, Debian. Baixe e dê dois cliques. Android, Windows e Web ainda não têm versão.", url: `${base}/tokenfacil/linux` },
+      { rotulo: "Token Fácil para Linux (AppImage)", detalhe: "Roda sem instalar: permita executar e abra.", url: `${base}/tokenfacil/appimage` },
+      { rotulo: "Página de download do Token Fácil", detalhe: "Página curta com as 4 caixinhas (só Linux liberado por enquanto).", url: `${base}/tokenfacil`, abrir: true },
+      { rotulo: "Página do Token Fácil", detalhe: "Página de produto no site, boa para mandar a clínicas e escritórios que usam token A3.", url: `${base}/token-facil.html`, abrir: true },
+    ] },
     { titulo: "Vetorial One", itens: [
       { rotulo: "Abrir o Vetorial One", detalhe: "App web para desenvolvedores, sem instalador. Para instalar: Android, menu ⋮ › Instalar app; iPhone, Safari › Compartilhar › Adicionar à Tela de Início; computador, “Instalar este site como aplicativo”.", url: "https://tonysantquees95-code.github.io/vetorial-one/", abrir: true },
       { rotulo: "Atalho curto do Vetorial One", detalhe: "Endereço fácil de mandar: leva direto ao app.", url: `${base}/one`, abrir: true },
