@@ -72,6 +72,12 @@ export function Cofre() {
       </div>
       <Importar aoGerar={async () => (await rodar(() => api.cofreCodigo(senha)))?.codigo ?? ""} ocupado={ocupado} />
       <NovaChave ocupado={ocupado} aoGuardar={async (n, v) => { if (await rodar(() => api.cofreGuardar(senha, n, v), `${n} guardada.`)) await abrir(); }} />
+      <Cartao titulo="Inventário de acessos" descricao="Logins de site: só o nome e onde mora. A senha continua no cofre da Muse, nunca aqui. CHAVE_COFRE (chave-mestra) nunca entra neste cofre.">
+        <ul className="space-y-1 text-sm text-suave">
+          {["Agensi", "Exa", "Firecrawl", "Facebook", "Instagram", "LinkedIn"].map((n) => <li key={n}>{n} · mora no cofre da Muse</li>)}
+          <li>Groq · duplicada (servidor + Desejo de Intimidade) — trocar nos dois lugares ao rotacionar</li>
+        </ul>
+      </Cartao>
       <BackupDasChaves senha={senha} ocupado={ocupado} rodar={rodar} />
       <TrocarSenha ocupado={ocupado} aoTrocar={async (nova) => { if (await rodar(() => api.cofreTrocarSenha(senha, nova), "Senha do cofre trocada.")) { setSenha(nova); } }} />
       <Cartao titulo="Últimos acessos" descricao="Sem valores de chave, só o que foi feito.">
@@ -85,7 +91,7 @@ export function Cofre() {
 function Linha({ c, ocupado, aoGuardar, aoApagar }: { c: ChaveCofre; ocupado: boolean; aoGuardar: (v: string) => void; aoApagar: () => void }) {
   const [v, setV] = useState("");
   return (
-    <Cartao titulo={c.nome} descricao={c.rotulo || undefined} acao={<div className="flex gap-1.5">{c.noCofre && <Selo tom="ok">no cofre {c.previa}</Selo>}{c.noServidor && <Selo>no servidor</Selo>}</div>}>
+    <Cartao titulo={c.nome} descricao={c.rotulo || undefined} acao={<div className="flex gap-1.5">{c.noCofre && <Selo tom="ok">no cofre {c.previa}</Selo>}{c.noServidor && <Selo>no servidor</Selo>}{!c.noCofre && !c.noServidor && <Selo>pendente</Selo>}</div>}>
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (v.trim()) { aoGuardar(v); setV(""); } }}>
         <input className={campo} type="password" autoComplete="off" placeholder={c.noCofre ? "Colar nova chave (substitui)" : "Colar a chave"} value={v} onChange={(e) => setV(e.target.value)} />
         <Botao variante="primario" disabled={ocupado || !v.trim()}>Guardar</Botao>
