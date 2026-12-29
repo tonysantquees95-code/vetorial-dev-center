@@ -2,7 +2,13 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/tonysantquees95-code/vetorial-dev-center?style=social)](https://github.com/tonysantquees95-code/vetorial-dev-center/stargazers)
 
-⭐ **Curtiu? Deixe uma estrela neste repositório — ajuda muito a Vetorial Tech!**
+⭐ **Curtiu? Deixe uma estrela!** Sou o Toni, desenvolvedor vibecode solo da Vetorial Tech — cada estrela ajuda a divulgar meu trabalho e meus projetos. Obrigado!
+
+⭐ **Liked it? Leave a star!** I'm Toni, a solo vibecode developer behind Vetorial Tech — every star helps spread the word about my work and projects. Thank you!
+
+## English
+
+Vetorial Tech Dev Panel (admin): projects, code metrics, BI, API traffic, diagnostics and devices.
 
 
 Painel Dev da Vetorial Tech (administrador): projetos e fases, métricas de código, BI, tráfego da API, diagnóstico e aparelhos.
