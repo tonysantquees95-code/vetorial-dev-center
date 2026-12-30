@@ -215,7 +215,7 @@ export function LinksDaVenus() {
       { rotulo: "Página de download do Fiado com Limite", detalhe: "Página curta com as 4 caixinhas (só Web liberada por enquanto).", url: `${base}/fiado/baixar`, abrir: true },
     ] },
     { titulo: "Escala Inteligente", itens: [
-      { rotulo: "Escala Inteligente (versão de teste)", detalhe: "Escala de trabalho no navegador. Os dados ficam só no aparelho de quem usa.", url: `${base}/escala/`, abrir: true },
+      { rotulo: "Escala Inteligente (web)", detalhe: "Escala de trabalho no navegador: o coordenador monta e libera com o Vetorial ID, e cada colaborador vê a sua pelo link da equipe. Os dados ficam na conta do coordenador.", url: `${base}/escala/`, abrir: true },
     ] },
     { titulo: "Vetorial Drive", itens: [
       { rotulo: "Vetorial Drive para Android", detalhe: "APK dos seus arquivos na nuvem.", url: `${base}/drive/android` },
