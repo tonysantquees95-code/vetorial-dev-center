@@ -197,7 +197,8 @@ export function LinksDaVenus() {
     { titulo: "15 Browser", itens: [
       { rotulo: "15 Browser para Android", detalhe: "APK do navegador (busca e central gamer).", url: `${base}/velox/android` },
       { rotulo: "15 Browser para Windows", detalhe: "Instalador do 15 Browser.", url: `${base}/velox/windows` },
-      { rotulo: "15 Browser para Linux", detalhe: "AppImage e pacote .deb, na página de versões do GitHub (procure \"15 Browser para Linux\").", url: "https://github.com/tonysantquees95-code/Velox-gaming-search/releases", abrir: true },
+      { rotulo: "15 Browser para Linux (.deb)", detalhe: "Mint, Ubuntu e Debian. Quem já tem o app atualiza por dentro.", url: `${base}/velox/linux` },
+      { rotulo: "15 Browser para Linux (AppImage)", detalhe: "Qualquer Linux, sem instalar.", url: `${base}/velox/appimage` },
       { rotulo: "Página de download do 15 Browser", detalhe: "Página curta com os botões de baixar.", url: `${base}/velox`, abrir: true },
     ] },
     { titulo: "DroidNux", itens: [
