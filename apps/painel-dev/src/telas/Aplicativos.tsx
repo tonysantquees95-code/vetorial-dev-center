@@ -130,6 +130,14 @@ export function LinksDaVenus() {
       { rotulo: "Authentique para Android", detalhe: "APK do segundo código: baixe e toque no arquivo para instalar.", url: `${base}/authentique/android` },
       { rotulo: "Página de download do Authentique", detalhe: "Página curta para mandar a quem vai ligar o segundo código.", url: `${base}/authentique`, abrir: true },
     ] },
+    { titulo: "Wittly", itens: [
+      { rotulo: "Wittly para Windows", detalhe: "Instalador da barra multifunções: tradutor Alt+T, copiados, saúde do PC e personalizador.", url: `${base}/wittly/windows` },
+      { rotulo: "Wittly para Windows sem instalar", detalhe: "Versão portátil: abre direto, sem instalar.", url: `${base}/wittly/portatil` },
+      { rotulo: "Wittly para Linux (.deb)", detalhe: "Ubuntu, Mint, Debian: baixe e dê dois cliques.", url: `${base}/wittly/linux` },
+      { rotulo: "Wittly para Linux (.rpm)", detalhe: "Fedora e openSUSE: baixe e abra com o instalador de programas.", url: `${base}/wittly/rpm` },
+      { rotulo: "Wittly para Linux (AppImage)", detalhe: "Qualquer distro: permita executar e abra.", url: `${base}/wittly/appimage` },
+      { rotulo: "Página de download do Wittly", detalhe: "Página curta com todos os botões do Wittly.", url: `${base}/wittly`, abrir: true },
+    ] },
     { titulo: "Mudanux", itens: [
       { rotulo: "Mudanux para Windows", detalhe: "Instalador do assistente de mudança: no Windows, copia arquivos e favoritos para o pendrive.", url: `${base}/mudanux/windows` },
       { rotulo: "Mudanux para Windows sem instalar", detalhe: "Versão portátil: abre direto, bom para usar uma vez só.", url: `${base}/mudanux/portatil` },
